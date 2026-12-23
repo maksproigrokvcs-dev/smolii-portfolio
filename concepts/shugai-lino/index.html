@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#000000">
-<title>Сергій Смолій, Шугай. Розмова, після якої видно дорогу</title>
+<title>Смолій Сергій, Шугай. Розмова, після якої видно дорогу</title>
 <meta name="description" content="Консультації Сергія Смолія («Шугай»). Допомагає знайти внутрішню опору та спокій і зрозуміти, куди рухатись далі.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-112 -112 224 224'%3E%3Ccircle r='110' fill='%23fff'/%3E%3Cpath id='p' d='M0 0A100 100 0 0 1 0 -100A100 100 0 0 1 0 0Z'/%3E%3Cuse href='%23p' transform='rotate(60)'/%3E%3Cuse href='%23p' transform='rotate(120)'/%3E%3Cuse href='%23p' transform='rotate(180)'/%3E%3Cuse href='%23p' transform='rotate(240)'/%3E%3Cuse href='%23p' transform='rotate(300)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
 :root{--cut:"Dela Gothic One",Impact,sans-serif;--body:Geologica,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--gold:#ffc928}
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip}
-html,body{background:#000;color:#fff}
+html,body{background:#291605;color:#fff}
 body{font:400 19px/1.5 var(--body);font-variant-numeric:lining-nums;overflow-x:hidden}
 a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
 :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
@@ -28,41 +28,48 @@ h3{font:400 clamp(20px,1.8vw,25px)/1.15 var(--cut)}
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;border:3px solid #fff;filter:url(#cut);transition:background .2s,border-color .2s}
 .btn:hover{transform:rotate(-1.2deg) scale(1.03)}.btn:hover::before{background:var(--gold);border-color:var(--gold)}
 .btn:active{transform:scale(.97)}
-.btn.line{color:#fff}.btn.line::before{background:#000}.btn.line:hover{color:#000}
+.btn.line{color:#fff}.btn.line::before{background:rgba(18,9,2,.55)}.btn.line:hover{color:#000}.btn.line:hover::before{background:var(--gold);border-color:var(--gold)}
 .btn.sm{padding:14px 20px 13px;font-size:16px}
 .a{position:absolute;aspect-ratio:var(--r);background:var(--i) 0 0/300% 100% no-repeat;animation:boil 1.1s steps(1) infinite}
 @keyframes boil{0%{background-position:0 0}33.3%{background-position:50% 0}66.6%{background-position:100% 0}}
 
 /* перший екран */
-.hero{position:relative;min-height:min(100svh,980px);overflow:hidden;isolation:isolate;display:flex;flex-direction:column;background:#000}
+.hero{position:relative;min-height:min(100svh,980px);overflow:hidden;isolation:isolate;display:flex;flex-direction:column}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle 78vw at 62% 96%,rgba(255,150,30,.72),rgba(226,104,14,.42) 28%,rgba(140,62,10,.24) 62%,transparent);-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent);animation:glow 2.6s ease-in-out infinite alternate}
+@keyframes glow{0%{opacity:.8}35%{opacity:1}60%{opacity:.86}100%{opacity:.97}}
 .top{z-index:6;display:flex;align-items:center;gap:16px;padding:20px 0}
-.logo{margin-right:auto;display:block;width:218px;height:64px;position:relative}
+.mark{position:relative;width:78px;height:78px;margin:-9px auto -9px -8px}.mark .a{inset:0;width:100%;--r:1;--i:url(img/lino/sign.webp)}
+.logo{position:absolute;left:50%;top:18px;translate:-50% 0;width:230px;height:68px}
 .logo .a{inset:0;width:100%;--r:1600/472;--i:url(img/lino/word.webp)}
 .first{z-index:6;flex:1;display:grid;align-content:center;padding:20px 0 64px;pointer-events:none}
 .first>*{pointer-events:auto;max-width:640px}
-h1{font-size:clamp(40px,5.1vw,76px);line-height:1.02}
+h1{max-width:760px!important;font-size:clamp(40px,5.1vw,74px);line-height:1.02}
 .first .sub{margin:26px 0 34px;font-size:clamp(18px,1.5vw,22px);max-width:27em}
 .first .btn{justify-self:start}
-.pts{list-style:none;display:flex;flex-wrap:wrap;gap:16px 26px;margin-top:38px;max-width:min(720px,50vw)!important}
+.pts{list-style:none;display:flex;flex-wrap:wrap;gap:16px 26px;margin-top:38px;max-width:min(560px,42vw)!important}
 .pts li{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.25}
 .pts svg{flex:none;width:34px;height:34px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;filter:url(#cut)}
 .pts b{display:block;font-weight:600}
 .pts span span{color:#cfcfcf}
-.sergiy{z-index:1;right:max(-9vw,calc(50% - 860px));bottom:0;width:min(64vw,calc((100svh - 110px)*1.24),1040px);--r:900/700;--i:url(img/lino/sergiy.webp);-webkit-mask:linear-gradient(90deg,transparent 4%,#000 30%),linear-gradient(#000 74%,transparent 97%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 4%,#000 30%) intersect,linear-gradient(#000 74%,transparent 97%);animation:boil 1.3s steps(1) infinite,come 1.3s .15s var(--ease) both}
+.face{right:max(-9vw,calc(50% - 860px));bottom:0;width:min(64vw,calc((100svh - 110px)*1.24),1040px);aspect-ratio:900/700;-webkit-mask:linear-gradient(90deg,transparent 12%,#000 36%,#000 88%,transparent 99%),linear-gradient(#000 78%,transparent 99%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 12%,#000 36%,#000 88%,transparent 99%) intersect,linear-gradient(#000 78%,transparent 99%);animation:come 1.3s .15s var(--ease) both}
+.sergiy{inset:0;width:100%;--r:900/700;--i:url(img/lino/sergiy.webp);animation:boil 1.3s steps(1) infinite}
 @keyframes come{from{opacity:0;transform:translateX(7%)}}
 .first>*{animation:up .8s var(--dl,0s) var(--ease) both}
 @keyframes up{from{opacity:0;transform:translateY(26px)}}
-.light{position:absolute;left:0;top:0;z-index:4;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(circle closest-side,#fff 0,#fff 17%,#c4c4c4 32%,#858585 50%,#606060 72%)}
+.face{position:absolute;z-index:1;isolation:isolate}
+.face::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;background:radial-gradient(circle at 27% 104%,#ff9d1f 0,#ffc25a 24%,#ffe7b8 44%,#fff 62%);-webkit-mask:url(img/lino/sergiy.webp) 0 0/300% 100%;mask:url(img/lino/sergiy.webp) 0 0/300% 100%;animation:boilm 1.3s steps(1) infinite,glow 2.6s ease-in-out infinite alternate}
+.fire{z-index:3;width:min(25vw,350px,38svh);--r:520/555;--i:url(img/lino/fire.webp);right:max(33vw,calc(50% - 235px));bottom:14px;animation:boil .42s steps(1) infinite}
+#sparks{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 
 /* думки, бубен і схід сонця */
-.mind{position:relative;padding:110px 0 90px;overflow:hidden;isolation:isolate;--k:0}
-.mind::before{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(ellipse 62% 74% at 74% 36%,rgba(255,176,32,.5),rgba(214,120,10,.2) 45%,transparent 74%);opacity:calc(.12 + var(--k)*.88);transition:opacity 1.6s ease}
+.mind{position:relative;padding:110px 0 90px;overflow-x:clip;isolation:isolate;--k:0}
+.mind::before{content:"";position:absolute;z-index:-2;inset:-150px 0;background:radial-gradient(circle max(105vw,1100px) at 74% 34%,rgba(255,190,60,.74),rgba(240,150,30,.5) 24%,rgba(190,104,16,.36) 55%,rgba(130,66,10,.26) 100%);-webkit-mask:linear-gradient(transparent,#000 24%,#000 78%,transparent);mask:linear-gradient(transparent,#000 24%,#000 78%,transparent);opacity:calc(.3 + var(--k)*.7);transition:opacity 1.6s ease}
 .mg{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center}
 .mg>div:first-child,.fit{position:relative;z-index:2}
 .mind .say{margin:22px 0 34px;max-width:31em}
 .qs{list-style:none;display:grid;gap:14px;max-width:600px}
 .qs button{position:relative;isolation:isolate;display:block;width:100%;padding:18px 26px 17px;transition:color .25s,transform .4s var(--ease)}
-.qs button::before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid #fff;background:#000;filter:url(#cut);transition:background .25s,border-color .25s}
+.qs button::before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid #fff;background:rgba(18,9,2,.62);filter:url(#cut);transition:background .25s,border-color .25s}
 .qs b{display:block;font:400 clamp(20px,2vw,27px)/1.15 var(--cut)}
 .qs span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
 .qs i{overflow:hidden;font-style:normal;font-weight:600;font-size:17.5px;line-height:1.45}
@@ -71,12 +78,9 @@ h1{font-size:clamp(40px,5.1vw,76px);line-height:1.02}
 .qs .on button::before{background:var(--gold);border-color:var(--gold)}
 .qs .on span{grid-template-rows:1fr}
 .sky{position:relative;aspect-ratio:1/1.16;width:100%;max-width:600px;justify-self:end}
-.rise{position:absolute;left:18%;top:2%;width:64%;transform:translateY(calc((1 - var(--k))*62%));transition:transform 1.7s var(--ease)}
+.rise{position:absolute;left:18%;top:2%;width:64%;transform:translateY(calc((1 - var(--k))*64%)) scale(calc(.72 + var(--k)*.28));opacity:calc(.35 + var(--k)*.65);transition:transform 1.7s var(--ease),opacity 1.7s}
 .sun{position:relative;display:block;width:100%;--r:1;--i:url(img/lino/sun.webp);filter:brightness(.78) sepia(1) saturate(4.5) hue-rotate(-10deg);animation:boil 1.1s steps(1) infinite,spin 90s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.hill{position:absolute;left:-28%;right:-60%;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%);top:49%;height:140%;pointer-events:none}
-.hill svg{display:block;width:100%;height:auto;fill:#000;overflow:visible}
-.hill::after{content:"";position:absolute;left:0;right:0;top:max(48px,9%);bottom:0;background:#000}
 .drum{position:absolute;left:50%;bottom:7%;width:43%;translate:-50% 0;aspect-ratio:1;-webkit-tap-highlight-color:transparent}
 .drum .a{inset:0;width:100%;--r:1;--i:url(img/lino/drum.webp)}
 .drum:hover .a{filter:drop-shadow(0 0 16px rgba(255,201,40,.55))}
@@ -91,18 +95,21 @@ h1{font-size:clamp(40px,5.1vw,76px);line-height:1.02}
 .th.gone{opacity:0;translate:var(--gx) var(--gy)}
 .quiet{position:absolute;left:0;right:0;top:-5%;text-align:center;font:400 clamp(17px,1.6vw,22px)/1.2 var(--cut);opacity:0;transition:opacity 1.4s 1s}
 .done .quiet{opacity:1}
-.fit{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:76px}
-.fit div{position:relative;isolation:isolate;padding:28px 32px 30px;transition:transform .4s var(--ease)}
-.fit div::before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid #6b6b6b;background:#000;filter:url(#cut);transition:border-color .25s}
-.fit div:hover{transform:translateY(-6px)}.fit div:hover::before{border-color:var(--gold)}
-.fit h3{color:var(--gold);margin-bottom:10px}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:92px}
+.fit{z-index:3}.fit div{position:relative;padding:4px 0 4px 92px;font-size:20px}
+.fit svg{position:absolute;left:0;top:0;width:66px;height:66px;fill:none;stroke:var(--gold);stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round;filter:url(#cut);transition:transform .5s var(--ease)}
+.fit div:hover svg{transform:rotate(-8deg) scale(1.14)}
+.fit h3{font-size:clamp(25px,2.3vw,33px);margin-bottom:10px}.fit p{max-width:27em}
 
 /* дерево роду під цим сонцем */
-.kinsec{position:relative;background:#000;padding:90px 0 120px;overflow:hidden}
+.kinsec{position:relative;isolation:isolate;padding:90px 0 120px;overflow-x:clip}
 .kg{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
-.treebox{position:relative;isolation:isolate;overflow:hidden;background:#000;cursor:pointer}
-.kin{position:relative;width:100%;--r:720/938;--i:url(img/lino/kin.webp);display:block}
-.tl{position:absolute;left:0;top:0;width:360%;aspect-ratio:1;mix-blend-mode:multiply;pointer-events:none;background:radial-gradient(circle closest-side,#fff6d2 0,#ffd75a 9%,#f2ab14 17%,#6f5a2c 31%,#4a4538 46%,#4a4538 100%);transform:translate(calc(-50% + var(--x,50)*var(--tw,6px)),calc(-50% + var(--y,20)*var(--th,8px)));transition:transform 1.1s var(--ease)}
+.kinsec::before{content:"";position:absolute;inset:-170px 0 0;z-index:-1;background:radial-gradient(circle max(62vw,620px) at 30% 42%,rgba(255,190,60,.62),rgba(236,140,26,.4) 32%,rgba(150,80,14,.24) 70%,transparent);-webkit-mask:linear-gradient(transparent,#000 22%,#000 82%,transparent);mask:linear-gradient(transparent,#000 22%,#000 82%,transparent);animation:glow 4.5s ease-in-out infinite alternate}
+#flies{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.treebox{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:720/938;-webkit-mask:url(img/lino/kin.webp) 0 0/300% 100%;mask:url(img/lino/kin.webp) 0 0/300% 100%;mask-mode:luminance;animation:boilm 1.2s steps(1) infinite}
+@keyframes boilm{0%{-webkit-mask-position:0 0;mask-position:0 0}33.3%{-webkit-mask-position:50% 0;mask-position:50% 0}66.6%{-webkit-mask-position:100% 0;mask-position:100% 0}}
+.kin{position:absolute;inset:0;background:#8d6a35;animation:none}
+.tl{position:absolute;left:0;top:0;width:360%;aspect-ratio:1;pointer-events:none;background:radial-gradient(circle closest-side,#fffbe8 0,#ffe27a 11%,#ffc02e 21%,#c98a2c 36%,#a2793c 50%,#a2793c 100%);transform:translate(calc(-50% + var(--x,50)*var(--tw,6px)),calc(-50% + var(--y,20)*var(--th,8px)));transition:transform 1.1s var(--ease)}
 .lead{margin:14px 0 28px;font-size:20px}
 .parts{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:440px}
 .parts .btn{text-align:center;padding:15px 12px 14px}
@@ -127,17 +134,17 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
 
 @media(max-width:900px){
  body{font-size:18px}.w{width:calc(100% - 36px)}
- .top{padding:14px 0;gap:10px}.logo{width:146px;height:43px}.btn.sm{padding:12px 15px 11px;font-size:15px}
+ .top{padding:14px 0;gap:10px}.mark{width:50px;height:50px;margin:-4px 0 -4px -6px}.logo{position:relative;left:auto;top:auto;translate:none;width:122px;height:36px;margin-right:auto}.btn.sm{padding:12px 15px 11px;font-size:15px}
  .top .num{font-size:0;padding:11px 13px}.top .num svg{display:block}
  .hero{min-height:0}.first{display:block;padding:14px 0 0}
  h1{font-size:clamp(35px,10vw,58px)}.first .sub{margin:18px 0 24px}
  .first .btn{width:100%;padding-inline:12px;font-size:18px}
  .pts{max-width:none!important;margin-top:28px;display:grid;gap:14px}
- .sergiy{position:relative;right:auto;bottom:auto;left:50%;translate:-50% 0;width:118vw;margin-top:18px;-webkit-mask:linear-gradient(#000 74%,transparent 98%);mask:linear-gradient(#000 74%,transparent 98%)}
- .mind{padding:64px 0 60px}.mg,.fit{grid-template-columns:1fr;gap:54px}.fit{gap:16px;margin-top:80px}.fit div{padding:24px}
- .hill::after{top:52px}.sky{justify-self:center;max-width:430px;margin-top:20px}.sky{--tx:.86}.th{font-size:13.5px}.th:nth-child(5),.th:nth-child(8){display:none}
- .mind::before{background:radial-gradient(ellipse 95% 34% at 50% 58%,rgba(255,176,32,.5),rgba(214,120,10,.2) 50%,transparent 78%)}
- .kinsec{padding:60px 0 80px}.kg{grid-template-columns:1fr;gap:34px}.part{min-height:0}
+ .face{position:relative;right:auto;bottom:auto;left:50%;translate:-50% 0;width:118vw;margin:18px 0 0;-webkit-mask:linear-gradient(#000 78%,transparent 99%);mask:linear-gradient(#000 78%,transparent 99%)}.face::after{background:radial-gradient(circle at 50% 112%,#ff9d1f 0,#ffc25a 26%,#ffe7b8 48%,#fff 70%)}
+ .fire{width:44vw;right:auto;left:50%;translate:-50% 0;bottom:10px}.hero{padding-bottom:16vw}.hero::before{background:radial-gradient(ellipse 130vw 62% at 50% 92%,rgba(255,150,30,.72),rgba(226,104,14,.4) 34%,rgba(140,62,10,.2) 68%,transparent)}
+ .mind{padding:64px 0 60px}.mg,.fit{grid-template-columns:1fr;gap:54px}.fit{gap:38px;margin-top:84px}.fit div{padding-left:70px;font-size:18px}.fit svg{width:50px;height:50px}
+ .sky{justify-self:center;max-width:430px;margin-top:20px}.sky{--tx:.86}.th{font-size:13.5px}.th:nth-child(5),.th:nth-child(8){display:none}
+ .kinsec{padding:60px 0 80px}.kinsec::before{background:radial-gradient(ellipse 120vw 46% at 50% 28%,rgba(255,190,60,.6),rgba(236,140,26,.36) 40%,rgba(150,80,14,.18) 74%,transparent)}.kg{grid-template-columns:1fr;gap:34px}.part{min-height:0}
 }
 .num svg{display:none;width:21px;height:21px;fill:currentColor}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -149,13 +156,14 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
 <main>
 <section class="hero" id="hero" data-track="Перший екран">
   <header class="w top">
+    <span class="mark" aria-hidden="true"><span class="a"></span></span>
     <div class="logo" role="img" aria-label="Шугай"><span class="a"></span></div>
     <a class="btn line sm num" href="tel:+380950877834" aria-label="Подзвонити 095 087 78 34">095 087 78 34<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.6L10 7.4 8 10c1.300 2.700 3.300 4.700 6 6l2.600-2 4.800 3.400c-.600 2.400-2.400 4-4.900 3.900C9.300 20.900 3.100 14.700 2.700 7.500 2.600 5 4.200 3.200 6.600 2.600Z"/></svg></a>
     <button class="btn sm" data-open>Написати</button>
   </header>
   <div class="w first">
     <h1>Не знаєш, куди йти далі?</h1>
-    <p class="sub" style="--dl:.12s">Я Сергій Смолій. Допомагаю знайти опору в собі й побачити свій наступний крок.</p>
+    <p class="sub" style="--dl:.12s">Я Смолій Сергій. Допомагаю знайти опору в собі й побачити свій наступний крок.</p>
     <button class="btn" style="--dl:.24s" data-open>Домовитись про розмову</button>
     <ul class="pts" style="--dl:.36s">
       <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 45V22M24 33L14 24M24 29L34 19M24 45L15 47M24 45L33 47"/><path d="M24 26C9 28 6 14 14 9C18 1 31 1 34 9C43 14 39 28 24 26Z"/></svg><span><b>Одна розмова</b><span>здебільшого її досить</span></span></li>
@@ -163,8 +171,9 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
       <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="11"/><path d="M24 3V8M24 40V45M3 24H8M40 24H45M9 9L13 13M35 35L39 39M39 9L35 13M13 35L9 39"/></svg><span><b>2 000 – 5 000 грн</b><span>платиш після розмови</span></span></li>
     </ul>
   </div>
-  <div class="a sergiy" role="img" aria-label="Сергій Смолій, гравюра"></div>
-  <div class="light" id="light"></div>
+  <div class="face"><div class="a sergiy" role="img" aria-label="Смолій Сергій, гравюра"></div></div>
+  <div class="a fire" aria-hidden="true"></div>
+  <canvas id="sparks" aria-hidden="true"></canvas>
 </section>
 
 <section class="mind" id="mind">
@@ -182,19 +191,19 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
       <div class="sky" id="sky">
         <p class="quiet">Тихо. Тепер можна почути себе.</p>
         <div class="rise" aria-hidden="true"><span class="a sun"></span></div>
-        <div class="hill" aria-hidden="true"><svg id="wood" viewBox="0 0 1200 190"></svg></div>
         <div id="ths" aria-hidden="true"></div>
         <button class="drum" id="drum"><span class="a"></span><span class="cap">Вдар у бубен</span></button>
       </div>
     </div>
     <div class="fit">
-      <div><h3>Приходь, якщо</h3><p>втрачаєш рівновагу чи надію. Або зовні все ніби добре, а всередині відчуваєш, що так далі не хочеш.</p></div>
-      <div><h3>Не візьмусь, якщо</h3><p>ти не хочеш брати відповідальність за себе. Я допоможу побачити дорогу, але йти нею маєш ти.</p></div>
+      <div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M33 4C36 18 52 24 51 41C50 54 42 60 32 60C21 60 13 53 13 41C13 32 19 28 21 19C26 23 27 28 27 32C32 26 34 16 33 4ZM32 60C25 55 26 47 33 40C39 47 39 55 32 60"/></svg><h3>Приходь, якщо</h3><p>втрачаєш рівновагу чи надію. Або зовні все ніби добре, а всередині відчуваєш, що так далі не хочеш.</p></div>
+      <div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 12L54 54M52 10L12 55M18 8L22 14M46 58L42 52"/></svg><h3>Не візьмусь, якщо</h3><p>ти не хочеш брати відповідальність за себе. Я допоможу побачити дорогу, але йти нею маєш ти.</p></div>
     </div>
   </div>
 </section>
 
 <section class="kinsec" id="kinsec">
+  <canvas id="flies" aria-hidden="true"></canvas>
   <div class="w kg">
     <div class="treebox" id="treebox"><div class="a kin" role="img" aria-label="Дерево роду: крона, гілки, стовбур і коріння"></div><div class="tl"></div></div>
     <div>
@@ -218,16 +227,15 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
 
 <script>
 (() => {
-  const $ = q => document.querySelector(q), hero = $("#hero"), light = $("#light"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = q => document.querySelector(q), hero = $("#hero"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let sd = 9; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-  // світло на першому екрані йде за мишкою
-  let tx = .68, ty = .4, x = .68, y = .4, last = -1e9;
-  hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; last = performance.now(); }, { passive: true });
-  const put = () => { light.style.transform = `translate(${x * hero.clientWidth}px,${y * hero.clientHeight}px)`; };
-  if (still) put(); else (function loop(n) { if (n - last > 3500) { tx = .66 + .16 * Math.sin(n / 3100); ty = .42 + .14 * Math.cos(n / 2300); } x += (tx - x) * .06; y += (ty - y) * .06; if (scrollY < hero.clientHeight) put(); requestAnimationFrame(loop); })(0);
-  // ліс на обрії
-  const fir = (x, y, a) => `M${x} ${y - a}L${x + a * .2} ${y - a * .66}L${x + a * .1} ${y - a * .68}L${x + a * .28} ${y - a * .36}L${x + a * .13} ${y - a * .4}L${x + a * .36} ${y}H${x - a * .36}L${x - a * .13} ${y - a * .4}L${x - a * .28} ${y - a * .36}L${x - a * .1} ${y - a * .68}L${x - a * .2} ${y - a * .66}Z`;
-  let wd = "M0 190V108C300 96 480 116 600 104S1000 98 1200 110V190Z"; for (let q = -10; q < 1210; q += 18 + R() * 26) wd += fir(q | 0, 120, 34 + R() * 48 + 22 * Math.abs(Math.sin(q / 190)) | 0); $("#wood").innerHTML = `<path d="${wd}"/>`;
+  // іскри з ватри (смужками, як у відео) і золоті вогники біля дерева
+  const dots = (cv, n, make) => { const c = cv.getContext("2d"), P = []; let W, H, D, on = false, raf; const size = () => { D = Math.min(devicePixelRatio || 1, 1.5); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * D; cv.height = H * D; };
+    new ResizeObserver(size).observe(cv); size(); const step = t => { c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H); c.lineCap = "round"; for (let i = 0; i < n; i++) { const p = P[i] && P[i].l < 1 ? P[i] : (P[i] = make(W, H, !P[i])); p.l += p.s; const x0 = p.x, y0 = p.y; p.x += p.vx + Math.sin(t / 420 + p.f) * p.w; p.y += p.vy; const a = Math.min(1, p.l * 8) * Math.min(1, (1 - p.l) * 2.2); if (a <= 0) continue; c.globalAlpha = a; c.strokeStyle = p.c; c.lineWidth = p.r; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x - (p.x - x0) * p.k, p.y - (p.y - y0) * p.k); c.stroke(); } c.globalAlpha = 1; if (on) raf = requestAnimationFrame(step); };
+    new IntersectionObserver(e => { on = e[0].isIntersecting; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(step); }).observe(cv); };
+  if (!still) { const C = ["#ffd98a", "#ffb02e", "#ff8a1f", "#fff1c4"], q = (a, b) => a + Math.random() * (b - a), pick4 = () => C[Math.random() * 4 | 0], fire = $(".fire");
+    dots($("#sparks"), innerWidth < 900 ? 26 : 52, (W, H, first) => { const f = fire.getBoundingClientRect(), z = hero.getBoundingClientRect(); return { x: f.left - z.left + f.width * q(.34, .66), y: f.top - z.top + f.height * q(.05, .4), vx: q(-.5, 1.5), vy: q(-3.4, -1.3), w: q(.2, 1.1), f: q(0, 6), r: q(1, 2.6), k: q(3, 7), s: q(.004, .011) * (W < 900 ? 2.2 : 1), l: first ? Math.random() : 0, c: pick4() }; });
+    dots($("#flies"), innerWidth < 900 ? 16 : 34, (W, H, first) => ({ x: q(0, W * (W < 900 ? 1 : .62)), y: q(H * .1, H * .9), vx: q(-.15, .15), vy: q(-.42, -.08), w: q(.1, .4), f: q(0, 6), r: q(2, 4.4), k: 1, s: q(.0018, .005), l: first ? Math.random() : 0, c: pick4() })); }
   // питання: наводиш або торкаєшся, і видно відповідь
   const qs = [...document.querySelectorAll("#qs li")], open = li => qs.forEach(l => { const s = l === li; l.classList.toggle("on", s); l.firstElementChild.setAttribute("aria-expanded", s); });
   qs.forEach(l => { l.firstElementChild.onclick = () => open(l); l.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") open(l); }); });
