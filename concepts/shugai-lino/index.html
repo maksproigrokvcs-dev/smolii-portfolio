@@ -43,7 +43,7 @@ h3{font:400 clamp(20px,1.8vw,25px)/1.15 var(--cut)}
 .first>*{pointer-events:auto;max-width:640px}
 h1{max-width:none!important;font-size:clamp(56px,min(9.2vw,14.6svh),142px);line-height:.96;letter-spacing:-.01em}
 .first .sub{margin:40px 0 32px;font-size:clamp(21px,1.85vw,28px);line-height:1.35;max-width:21em}.sub b{font-weight:700;color:var(--gold)}
-.first .btn{justify-self:start}.first .btn.hit::before{animation:hit 1.5s ease-out}@keyframes hit{12%{background:var(--gold);border-color:var(--gold);box-shadow:0 0 70px 14px rgba(255,201,40,.65)}}
+.first .btn{justify-self:start}
 .pts{list-style:none;display:flex;flex-wrap:wrap;gap:16px 26px;margin-top:32px;max-width:min(560px,42vw)!important}
 .pts li{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.25}
 .pts svg{flex:none;width:34px;height:34px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;filter:url(#cut)}
@@ -51,11 +51,12 @@ h1{max-width:none!important;font-size:clamp(56px,min(9.2vw,14.6svh),142px);line-
 .pts span span{color:#cfcfcf}
 .who{position:absolute;z-index:1;isolation:isolate;aspect-ratio:900/700;right:max(-9vw,calc(50% - 860px));bottom:0;width:min(64vw,calc((100svh - 110px)*1.24),1040px);animation:come 1.3s .15s var(--ease) both}
 .sergiy{position:absolute;inset:0;background:url(img/lino/sergiy.webp) 0 0/300% 100% no-repeat;mix-blend-mode:screen;-webkit-mask:linear-gradient(90deg,transparent 4%,#000 30%,#000 90%,transparent 99%),linear-gradient(#000 74%,transparent 97%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 4%,#000 30%,#000 90%,transparent 99%) intersect,linear-gradient(#000 74%,transparent 97%)}
-/* крона за плечима: сіра, золоте світло розходиться від плечей */
-.halo{position:absolute;left:-55.556%;top:-37.143%;width:194.444%;height:137.143%;-webkit-mask:linear-gradient(90deg,transparent 6%,#000 46%);mask:linear-gradient(90deg,transparent 6%,#000 46%)}
-.halo i{position:absolute;inset:0;overflow:hidden;background:#3a3733;-webkit-mask:url(img/lino/crown.webp) 0 0/100% 100%;mask:url(img/lino/crown.webp) 0 0/100% 100%;mask-mode:luminance}
-.halo i::before{content:"";position:absolute;left:54.3%;top:79%;width:140%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,#fff0bd,#ffd15a 26%,#ffbe2c 48%,#e79f20 80%,#fff0b8 93%,rgba(255,226,140,.4) 97%,transparent);animation:lit 3.4s .7s cubic-bezier(.3,.1,.3,1) both}
-@keyframes lit{from{transform:scale(0)}}
+/* корені виростають з-за плечей, коли екран уже завантажився */
+.halo{position:absolute;left:-55.556%;top:-37.143%;width:194.444%;height:137.143%;-webkit-mask:linear-gradient(90deg,transparent 21%,rgba(0,0,0,.3) 30%,#000 44%);mask:linear-gradient(90deg,transparent 21%,rgba(0,0,0,.3) 30%,#000 44%)}
+.halo canvas{position:absolute;inset:0;width:100%;height:100%}
+.halo::before{content:"";position:absolute;inset:0;background:radial-gradient(38% 62% at 54.3% 60%,rgba(255,186,54,.3),rgba(255,170,40,.1) 55%,transparent);opacity:0;transition:opacity 4.5s ease}.halo.on::before{opacity:1}
+.bodym{position:absolute;inset:0;width:100%;height:100%}
+
 @keyframes come{from{opacity:0;transform:translateX(7%)}}
 .first>*{animation:up .8s var(--dl,0s) var(--ease) both}
 @keyframes up{from{opacity:0;transform:translateY(26px)}}
@@ -146,7 +147,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
  h1{font-size:clamp(54px,17.6vw,108px)}.first .sub{margin:28px 0 26px;font-size:21px}
  .first .btn{width:100%;padding-inline:12px;font-size:18px}
  .pts{max-width:none!important;margin-top:28px;display:grid;gap:14px}
- .who{position:relative;right:auto;bottom:auto;left:50%;translate:-50% 0;width:118vw;margin-top:84px}.sergiy{-webkit-mask:linear-gradient(#000 74%,transparent 98%);mask:linear-gradient(#000 74%,transparent 98%)}.halo{-webkit-mask:linear-gradient(transparent,#000 26%);mask:linear-gradient(transparent,#000 26%)}#hb,#hs{display:none}
+ .who{position:relative;right:auto;bottom:auto;left:50%;translate:-50% 0;width:118vw;margin-top:84px}.sergiy{-webkit-mask:linear-gradient(#000 74%,transparent 98%);mask:linear-gradient(#000 74%,transparent 98%)}.halo{-webkit-mask:linear-gradient(transparent,#000 26%);mask:linear-gradient(transparent,#000 26%)}
  .mind{padding:64px 0 60px}.mg,.fit{grid-template-columns:1fr;gap:54px}.fit{gap:38px;margin-top:84px}.fit div{padding-left:70px;font-size:18px}.fit svg{width:50px;height:50px}
  .sky{justify-self:center;max-width:430px;margin-top:20px}.sky{--tx:.86}.th{font-size:13.5px}.th:nth-child(5),.th:nth-child(8){display:none}
  .shape{-webkit-mask-image:url(img/lino/tree-tall.webp);mask-image:url(img/lino/tree-tall.webp)}.tree{-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}
@@ -178,8 +179,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
       <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="11"/><path d="M24 3V8M24 40V45M3 24H8M40 24H45M9 9L13 13M35 35L39 39M39 9L35 13M13 35L9 39"/></svg><span><b>2 000 – 5 000 грн</b><span>платиш після розмови</span></span></li>
     </ul>
   </div>
-  <div class="who"><div class="halo" aria-hidden="true"><i></i></div><div class="sergiy" role="img" aria-label="Смолій Сергій, гравюра"></div></div>
-  <canvas class="braid" id="hb" style="z-index:2" aria-hidden="true"></canvas><div class="spark" id="hs" style="z-index:2" aria-hidden="true"></div>
+  <div class="who"><div class="halo" id="halo" aria-hidden="true"><canvas id="rc" width="1750" height="960"></canvas></div><img class="bodym" src="img/lino/body.webp" alt="" aria-hidden="true"><div class="sergiy" role="img" aria-label="Смолій Сергій, гравюра"></div></div>
   <div class="light" id="light"></div>
 </section>
 
@@ -286,9 +286,8 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
     leaves.forEach(l => l.el.remove()); leaves = []; let side = 1, c = 0;
     for (let i = 26; i < N - 26; i += m ? 21 : 29) { const q = P[i]; if (q.hid || P[i + 9].hid || P[i - 9].hid) continue; side = -side; c++; const s = leaf(q, side, c, m, K); ks.insertBefore(s, spark); leaves.push({ el: s, i }); }
   };
-  const main = () => ({ P, K, cx });
   const TINT = [["#8b867c", "#a8a296", "#6d6961"], ["#ffc928", "#fff3cf", "#f2a51c"]];
-  const paint = (from, to, on, G) => { const { P, K, cx } = G || main(); for (let i = Math.max(1, from); i <= to; i++) { const a = P[i - 1], b = P[i], z = P[Math.max(0, i - 2)];
+  const paint = (from, to, on) => { for (let i = Math.max(1, from); i <= to; i++) { const a = P[i - 1], b = P[i], z = P[Math.max(0, i - 2)];
     const S = [0, 1, 2].map(j => { const f = i * STEP * K.k + j * 2.0944; return [Math.sin(2 * f), j, f]; }).sort((u, v) => u[0] - v[0]);
     const at = (q, f, o) => { const d = (Math.sin(f) * K.a + (o || 0)) * q.e; return [q.x + q.nx * d, q.y + q.ny * d]; };
     for (const [, j, f] of S) { const d = STEP * K.k, line = (w, c, o) => { cx.beginPath(); cx.moveTo(...at(z, f - 2 * d, o)); cx.lineTo(...at(a, f - d, o)); cx.lineTo(...at(b, f, o)); cx.lineWidth = w * b.e; cx.strokeStyle = c; cx.stroke(); };
@@ -302,14 +301,18 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   if (!still) { new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if (seen && !was) requestAnimationFrame(flow); }, { rootMargin: "20% 0px" }).observe(ks);
     const flow = () => { const q = ks.getBoundingClientRect(), H = q.height, goal = Math.max(0, Math.min(H * 1.12, (innerHeight * .82 - q.top) * 1.12)); if (goal > front) front += Math.max(.6, (goal - front) * .045); front = Math.min(front, H * 1.12);
       gold.style.transform = `translateY(${(front - H).toFixed(1)}px)`; lv.forEach(l => { if (!l.classList.contains("on") && front > l.offsetTop + Math.min(l.offsetHeight * .45, 160)) { const s = stops.find(s => s[0] === l); if (!s || lit >= s[1] || front > l.offsetTop + l.offsetHeight + 200) l.classList.add("on"); } }); braid(front - 40); if (seen) requestAnimationFrame(flow); }; }
-  // перший екран: косичка від плеча Сергія до кнопки, вогник запалює її після крони
-  const hb = $("#hb"), hs = $("#hs"), go = $(".first .btn"), G = { P: [], K: { a: 11, w: 13.5, k: 2 * Math.PI / 138 }, cx: hb.getContext("2d") }; let hl = 0, hv = [], hz;
-  const hplan = () => { hv.forEach(l => l.el.remove()); hv = []; if (innerWidth <= 900) { G.P = []; return; } fit(hb, G.cx, hero); const raw = [], F = $(".first"), w = $(".who"), b = [F.offsetLeft + go.offsetLeft + go.offsetWidth + 20, F.offsetTop + go.offsetTop + go.offsetHeight / 2], a = [w.offsetLeft + w.offsetWidth * .2, w.offsetTop + w.offsetHeight * .725], D = a[0] - b[0];
-    curve(raw)(a, [a[0] - D * .34, a[1] + 74], [b[0] + D * .42, b[1] + 6], b, D < 300 ? 0 : Math.min(76, D * .185), 1, 0, .07); G.P = even(raw); hl = Math.min(hl, G.P.length - 1); if (still) hl = G.P.length - 1; paint(0, G.P.length - 1, 0, G); paint(0, hl, 1, G);
-    let side = 1, c = 0; for (let i = 24; i < G.P.length - 24; i += 25) { side = -side; const s = leaf(G.P[i], side, ++c, true, G.K); s.style.zIndex = 2; hero.insertBefore(s, hs); s.classList.toggle("on", i <= hl); hv.push({ el: s, i }); } };
-  hplan(); document.fonts.ready.then(hplan); new ResizeObserver(() => { clearTimeout(hz); hz = setTimeout(hplan, 150); }).observe(hero);
-  const hit = () => { go.classList.add("hit"); hs.style.opacity = 0; };
-  if (!still) setTimeout(function run() { if (!G.P.length) return hit(); const to = Math.min(G.P.length - 1, hl + 2); paint(hl, to, 1, G); hl = to; const q = G.P[hl]; hs.style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`; hs.style.opacity = 1; hv.forEach(l => { if (l.i <= hl) l.el.classList.add("on"); }); hl < G.P.length - 1 ? requestAnimationFrame(run) : hit(); }, 1700);
+  // перший екран: кілька золотих коренів виростають з-за Сергія після завантаження
+  const halo = $("#halo"), rc = $("#rc"), rx = rc.getContext("2d"), roots = []; let seed = 77; const Rn = () => (seed = seed * 16807 % 2147483647) / 2147483647, rr = (a, b) => a + Rn() * (b - a);
+  const root = (x, y, a, to, len, w, t0, dep) => { const n = Math.round(len / 4), p = [], f = rr(.011, .016), h = rr(0, 6); for (let i = 0; i <= n; i++) { const t = i / n; p.push({ x, y, w: Math.max(2.2, w * (1 - t) ** .85 * (1 + .1 * Math.sin(i * .31 + h) + rr(-.05, .05))) }); a += (to - a) * (dep ? .03 : .016); const d = a + Math.sin(i * 4 * f + h) * (dep ? .5 : Math.min(1, t * 3.5) * .5); x += Math.cos(d) * 4; y += Math.sin(d) * 4; } roots.push({ p, i: 0, t0, v: len / (dep ? 1500 : 2900), dep });
+    if (dep < 2) for (let k = 0, m = dep ? 1 : 3; k < m; k++) { const j = Math.round(n * (dep ? rr(.35, .55) : .36 + k * .19 + rr(-.04, .04))), q = p[j], z = p[j - 3], d = Math.atan2(q.y - z.y, q.x - z.x), s = (k + dep) % 2 ? 1 : -1; root(q.x, q.y, d + s * .55, d + s * .75, len * rr(.26, .36) * (dep ? 1.3 : 1), q.w * .62, t0 + j * 4 / (len / (dep ? 1500 : 2900)), dep + 1); } };
+  // [бік, старт x, старт y, кут спочатку, кут потім, довжина, товщина]: нижче вух, щоб не було схоже на роги
+  [[-1, 70, 640, 1.2, .42, 900, 38], [1, 70, 650, 1.16, .38, 900, 38], [-1, 130, 720, 1.05, 1.0, 820, 36], [1, 130, 725, 1.1, 1.02, 820, 36], [-1, 170, 760, 1.3, 1.5, 760, 30], [1, 175, 760, 1.32, 1.5, 760, 30]].forEach(([s, x, y, u, v, l, w], k) => root(950 + s * x, y, -Math.PI / 2 + s * u, -Math.PI / 2 + s * v, l, w, k * 280, 0));
+  const line = (r, i, o, w, c) => { const a = r.p[Math.max(0, i - 2)], b = r.p[i - 1], e = r.p[i], l = Math.hypot(e.x - a.x, e.y - a.y) || 1, nx = -(e.y - a.y) / l * o, ny = (e.x - a.x) / l * o; rx.beginPath(); rx.moveTo(a.x + nx * a.w, a.y + ny * a.w); rx.lineTo(b.x + nx * b.w, b.y + ny * b.w); rx.lineTo(e.x + nx * e.w, e.y + ny * e.w); rx.lineWidth = w; rx.strokeStyle = c; rx.stroke(); };
+  const bark = (r, i) => { const w = r.p[i].w; rx.globalCompositeOperation = r.dep ? "destination-over" : "source-over"; if (r.dep) { line(r, i, 0, w, "#ffc22e"); line(r, i, 0, w + 6, "#000"); return; } line(r, i, 0, w + 6, "#000"); line(r, i, 0, w, "#ffc22e"); line(r, i, -.3, w * .22, "#ffe08a"); if (w > 9) { if (i % 46 < 34) line(r, i, .16, 2.2, "#000"); if ((i + 20) % 58 < 30) line(r, i, -.14, 1.8, "#000"); } };
+  // кінчик росте гострим: спершу тонко, далі ширше
+  const tip = (r, i, k) => { rx.globalCompositeOperation = r.dep ? "destination-over" : "source-over"; line(r, i, 0, r.p[i].w * k, "#ffc22e"); };
+  const sprout = ms => { let more = false; for (const r of roots) { const g = Math.min(r.p.length + 40, Math.floor(Math.max(0, ms - r.t0) * r.v / 4)); while (r.i < g) { ++r.i; for (let k = 0; k < 11; k++) { const i = r.i - k * 4; if (i > 0 && i < r.p.length) k < 10 ? tip(r, i, .1 + k * .09) : bark(r, i); } } if (r.i < r.p.length + 40) more = true; } return more; };
+  if (still) { sprout(1e6); halo.classList.add("on"); } else { const go = () => setTimeout(() => { halo.classList.add("on"); let ms = 0, last = performance.now(); (function f(n) { ms += Math.min(50, Math.max(0, n - last)); last = n; if (sprout(ms)) requestAnimationFrame(f); })(last); }, 1300); document.readyState === "complete" ? go() : addEventListener("load", go); }
   // запис
   const dlg = $("#dlg"); document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => dlg.showModal());
   $("[data-close]").onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
