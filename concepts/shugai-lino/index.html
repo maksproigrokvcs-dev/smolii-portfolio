@@ -10,17 +10,17 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-112 -112 224 224'%3E%3Ccircle r='110' fill='%23fff'/%3E%3Cpath id='p' d='M0 0A100 100 0 0 1 0 -100A100 100 0 0 1 0 0Z'/%3E%3Cuse href='%23p' transform='rotate(60)'/%3E%3Cuse href='%23p' transform='rotate(120)'/%3E%3Cuse href='%23p' transform='rotate(180)'/%3E%3Cuse href='%23p' transform='rotate(240)'/%3E%3Cuse href='%23p' transform='rotate(300)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Geologica:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Ruslan+Display&family=Geologica:wght@400;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/lino/sergiy.webp">
 <style>
-:root{--cut:"Dela Gothic One",Impact,sans-serif;--body:Geologica,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--gold:#ffc928}
+:root{--cut:"Dela Gothic One",Impact,sans-serif;--vine:"Ruslan Display","Dela Gothic One",serif;--body:Geologica,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--gold:#ffc928}
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip}
 html,body{background:#000;color:#fff}
 body{font:400 19px/1.5 var(--body);font-variant-numeric:lining-nums;overflow-x:hidden}
 a{color:inherit}p,i{text-wrap:pretty}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
 :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-.w{width:min(1280px,100% - 72px);margin-inline:auto;position:relative}
+.w{width:min(1720px,100% - clamp(72px,12vw,260px));margin-inline:auto;position:relative}
 h1,h2{font-family:var(--cut);font-weight:400;text-wrap:balance}
 h2{font-size:clamp(33px,4.3vw,62px);line-height:1.06}
 h3{font:400 clamp(20px,1.8vw,25px)/1.15 var(--cut)}
@@ -34,29 +34,27 @@ h3{font:400 clamp(20px,1.8vw,25px)/1.15 var(--cut)}
 @keyframes boil{0%{background-position:0 0}33.3%{background-position:50% 0}66.6%{background-position:100% 0}}
 
 /* перший екран */
-.hero{position:relative;min-height:min(100svh,980px);overflow:hidden;isolation:isolate;display:flex;flex-direction:column;background:#000}
+.hero{position:relative;min-height:min(100svh,1240px);overflow:hidden;isolation:isolate;display:flex;flex-direction:column;background:#000}
 .top{z-index:6;display:flex;align-items:center;gap:16px;padding:20px 0}
 .mark{position:relative;width:62px;height:62px;margin:-4px 0 -4px -8px;flex:none}.mark .a{inset:0;width:100%;--r:1;--i:url(img/lino/sign.webp)}
 .logo{margin-right:auto;margin-left:-4px;display:block;width:150px;height:44px;position:relative}
 .logo .a{inset:0;width:100%;--r:1600/472;--i:url(img/lino/word.webp)}
-.first{z-index:6;flex:1;display:grid;align-content:center;padding:12px 0 44px;pointer-events:none}
+.first{z-index:6;flex:1;display:grid;align-content:center;padding:34px 0 30px;pointer-events:none}
 .first>*{pointer-events:auto;max-width:640px}
-h1{max-width:none!important;font-size:clamp(56px,min(9.2vw,14.6svh),142px);line-height:.96;letter-spacing:-.01em}
-.first .sub{margin:40px 0 32px;font-size:clamp(21px,1.85vw,28px);line-height:1.35;max-width:21em}.sub b{font-weight:700;color:var(--gold)}
+h1{max-width:none!important;font-size:clamp(64px,min(10.4vw,15.8svh),200px)}
+.first .sub{margin:30px 0 32px;font-size:clamp(21px,1.85vw,28px);line-height:1.35;max-width:21em}
 .first .btn{justify-self:start}
+/* заголовки, які обростають гілками: літери лишаються текстом, гілки малює скрипт */
+.vine{position:relative;width:fit-content;font-family:var(--vine);font-weight:400;line-height:1;letter-spacing:.012em}h1.vine{line-height:.9}
+.vine canvas{position:absolute;z-index:1;pointer-events:none;max-width:none}
+.mind h2.vine{font-size:clamp(38px,4.7vw,84px);line-height:1.02}.fit h3.vine{font-size:clamp(30px,2.7vw,46px)}.box h2.vine{font-family:var(--vine);font-size:34px;text-align:center;margin-inline:auto}
 .pts{list-style:none;display:flex;flex-wrap:wrap;gap:16px 26px;margin-top:32px;max-width:min(560px,42vw)!important}
 .pts li{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.25}
 .pts svg{flex:none;width:34px;height:34px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;filter:url(#cut)}
 .pts b{display:block;font-weight:600}
 .pts span span{color:#cfcfcf}
-.who{position:absolute;z-index:1;isolation:isolate;aspect-ratio:900/700;right:max(-9vw,calc(50% - 860px));bottom:0;width:min(64vw,calc((100svh - 110px)*1.24),1040px);animation:come 1.3s .15s var(--ease) both}
-.sergiy{position:absolute;inset:0;background:url(img/lino/sergiy.webp) 0 0/300% 100% no-repeat;mix-blend-mode:screen;-webkit-mask:linear-gradient(90deg,transparent 4%,#000 30%,#000 90%,transparent 99%),linear-gradient(#000 74%,transparent 97%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 4%,#000 30%,#000 90%,transparent 99%) intersect,linear-gradient(#000 74%,transparent 97%)}
-/* корені виростають з-за плечей, коли екран уже завантажився */
-.halo{position:absolute;left:-55.556%;top:-37.143%;width:194.444%;height:137.143%;-webkit-mask:linear-gradient(90deg,transparent 21%,rgba(0,0,0,.3) 30%,#000 44%);mask:linear-gradient(90deg,transparent 21%,rgba(0,0,0,.3) 30%,#000 44%)}
-.halo canvas{position:absolute;inset:0;width:100%;height:100%}
-.halo::before{content:"";position:absolute;inset:0;background:radial-gradient(38% 62% at 54.3% 60%,rgba(255,186,54,.3),rgba(255,170,40,.1) 55%,transparent);opacity:0;transition:opacity 4.5s ease}.halo.on::before{opacity:1}
-.bodym{position:absolute;inset:0;width:100%;height:100%}
-
+.who{position:absolute;z-index:1;isolation:isolate;aspect-ratio:900/700;right:max(-9vw,calc(50% - 1130px));bottom:0;width:min(62vw,calc((100svh - 100px)*1.26),1360px);animation:come 1.3s .15s var(--ease) both}
+.sergiy{position:absolute;inset:0;background:url(img/lino/sergiy.webp) 0 0/300% 100% no-repeat;-webkit-mask:linear-gradient(90deg,transparent 4%,#000 30%,#000 90%,transparent 99%),linear-gradient(#000 74%,transparent 97%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 4%,#000 30%,#000 90%,transparent 99%) intersect,linear-gradient(#000 74%,transparent 97%)}
 @keyframes come{from{opacity:0;transform:translateX(7%)}}
 .first>*{animation:up .8s var(--dl,0s) var(--ease) both}
 @keyframes up{from{opacity:0;transform:translateY(26px)}}
@@ -139,15 +137,22 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 .box .x{position:absolute;right:14px;top:14px;width:44px;height:44px;font-size:24px;line-height:1}
 dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:scale(.85) rotate(-2deg);opacity:0}}
 
+@media(min-width:1600px){
+ body{font-size:22px}.btn{font-size:24px;padding:24px 42px 23px}.btn.sm{font-size:19px;padding:17px 26px 16px}.mark{width:78px;height:78px}.logo{width:190px;height:56px}
+ .first .sub{font-size:31px}.pts{gap:20px 34px;max-width:min(760px,44vw)!important}.pts li{font-size:18px;gap:13px}.pts svg{width:42px;height:42px}
+ .mg{gap:100px}.qs{max-width:760px;gap:18px}.qs button{padding:23px 32px 22px}.qs i{font-size:21px}.qs b{font-size:31px}.fit div{font-size:23px;padding-left:112px}.fit svg{width:84px;height:84px}
+ .card{width:500px;padding:32px 36px 34px}.lv b{font-size:21px}.card p{font-size:20px}.lv ul{font-size:19px}.lv h3{font-size:44px}.ttl p{font-size:25px}.tw{height:2300px}
+}
+@media(min-width:901px) and (max-height:820px){.first{padding:16px 0 18px}.first .sub{margin:20px 0 24px}.pts{margin-top:22px;gap:12px 26px}.first .btn{padding:16px 34px 15px}}
 @media(max-width:900px){
  body{font-size:18px}.w{width:calc(100% - 36px)}
  .top{padding:14px 0;gap:10px}.mark{width:48px;height:48px;margin:-3px 0 -3px -6px}.logo{width:112px;height:33px}.btn.sm{padding:12px 15px 11px;font-size:15px}
  .top .num{font-size:0;padding:11px 13px}.top .num svg{display:block}
- .hero{min-height:0}.first{display:block;padding:14px 0 0}
- h1{font-size:clamp(54px,17.6vw,108px)}.first .sub{margin:28px 0 26px;font-size:21px}
- .first .btn{width:100%;padding-inline:12px;font-size:18px}
+ .hero{min-height:0}.first{display:block;padding:26px 0 0}
+ h1{font-size:clamp(60px,19.6vw,124px)}.first .sub{margin:28px 0 26px;font-size:21px}
+ .first .btn{width:100%;padding-inline:12px;font-size:18px}.fit h3.vine{font-size:min(6.1vw,34px)}.box h2.vine{font-size:29px}.box .btn{margin:7px 4px}
  .pts{max-width:none!important;margin-top:28px;display:grid;gap:14px}
- .who{position:relative;right:auto;bottom:auto;left:50%;translate:-50% 0;width:118vw;margin-top:84px}.sergiy{-webkit-mask:linear-gradient(#000 74%,transparent 98%);mask:linear-gradient(#000 74%,transparent 98%)}.halo{-webkit-mask:linear-gradient(transparent,#000 26%);mask:linear-gradient(transparent,#000 26%)}
+ .who{position:relative;right:auto;bottom:auto;left:50%;translate:-50% 0;width:118vw;margin-top:84px}.sergiy{-webkit-mask:linear-gradient(#000 74%,transparent 98%);mask:linear-gradient(#000 74%,transparent 98%)}
  .mind{padding:64px 0 60px}.mg,.fit{grid-template-columns:1fr;gap:54px}.fit{gap:38px;margin-top:84px}.fit div{padding-left:70px;font-size:18px}.fit svg{width:50px;height:50px}
  .sky{justify-self:center;max-width:430px;margin-top:20px}.sky{--tx:.86}.th{font-size:13.5px}.th:nth-child(5),.th:nth-child(8){display:none}
  .shape{-webkit-mask-image:url(img/lino/tree-tall.webp);mask-image:url(img/lino/tree-tall.webp)}.tree{-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}
@@ -170,8 +175,8 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
     <button class="btn sm" data-open>Написати</button>
   </header>
   <div class="w first">
-    <h1>Досить <br>ходити <br>по колу</h1>
-    <p class="sub" style="--dl:.12s"><b>Я Смолій Сергій.</b> Допоможу побачити, що тебе тримає, і зробити перший крок.</p>
+    <h1 class="vine">Досить <br>ходити <br>по колу</h1>
+    <p class="sub" style="--dl:.12s">Я Смолій Сергій. Допоможу побачити, що тебе тримає, і зробити перший крок.</p>
     <button class="btn" style="--dl:.24s" data-open>Домовитись про розмову</button>
     <ul class="pts" style="--dl:.36s">
       <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 45V22M24 33L14 24M24 29L34 19M24 45L15 47M24 45L33 47"/><path d="M24 26C9 28 6 14 14 9C18 1 31 1 34 9C43 14 39 28 24 26Z"/></svg><span><b>Одна розмова</b><span>здебільшого її досить</span></span></li>
@@ -179,7 +184,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
       <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="11"/><path d="M24 3V8M24 40V45M3 24H8M40 24H45M9 9L13 13M35 35L39 39M39 9L35 13M13 35L9 39"/></svg><span><b>2 000 – 5 000 грн</b><span>платиш після розмови</span></span></li>
     </ul>
   </div>
-  <div class="who"><div class="halo" id="halo" aria-hidden="true"><canvas id="rc" width="1750" height="960"></canvas></div><img class="bodym" src="img/lino/body.webp" alt="" aria-hidden="true"><div class="sergiy" role="img" aria-label="Смолій Сергій, гравюра"></div></div>
+  <div class="who"><div class="sergiy" role="img" aria-label="Смолій Сергій, гравюра"></div></div>
   <div class="light" id="light"></div>
 </section>
 
@@ -187,7 +192,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   <div class="w">
     <div class="mg">
       <div>
-        <h2>Коли думок забагато, під ногами наче прірва</h2>
+        <h2 class="vine">Коли думок забагато, під ногами наче прірва</h2>
         <p class="say">Крутиш у голові те саме, а відповіді немає. З цього місця важко зробити крок самотужки. Ось із чим до мене приходять найчастіше.</p>
         <ul class="qs" id="qs">
           <li class="on"><button aria-expanded="true"><b>Як з цього вийти?</b><span><i>Спершу зупинимось і подивимось, де ти зараз. Коли видно, що саме тебе тримає, видно й вихід.</i></span></button></li>
@@ -204,8 +209,8 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
       </div>
     </div>
     <div class="fit">
-      <div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M33 4C36 18 52 24 51 41C50 54 42 60 32 60C21 60 13 53 13 41C13 32 19 28 21 19C26 23 27 28 27 32C32 26 34 16 33 4ZM32 60C25 55 26 47 33 40C39 47 39 55 32 60"/></svg><h3>Приходь, якщо</h3><p>втрачаєш рівновагу чи надію. Або зовні все ніби добре, а всередині відчуваєш, що так далі не хочеш.</p></div>
-      <div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 12L54 54M52 10L12 55M18 8L22 14M46 58L42 52"/></svg><h3>Не візьмусь, якщо</h3><p>ти не хочеш брати відповідальність за себе. Я допоможу побачити дорогу, але йти нею маєш ти.</p></div>
+      <div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M33 4C36 18 52 24 51 41C50 54 42 60 32 60C21 60 13 53 13 41C13 32 19 28 21 19C26 23 27 28 27 32C32 26 34 16 33 4ZM32 60C25 55 26 47 33 40C39 47 39 55 32 60"/></svg><h3 class="vine">Приходь, якщо</h3><p>втрачаєш рівновагу чи надію. Або зовні все ніби добре, а всередині відчуваєш, що так далі не хочеш.</p></div>
+      <div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 12L54 54M52 10L12 55M18 8L22 14M46 58L42 52"/></svg><h3 class="vine">Не візьмусь, якщо</h3><p>ти не хочеш брати відповідальність за себе. Я допоможу побачити дорогу, але йти нею маєш ти.</p></div>
     </div>
   </div>
 </section>
@@ -226,7 +231,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
 
 <dialog id="dlg" aria-labelledby="dt"><div class="box">
   <button class="x" aria-label="Закрити" data-close>✕</button>
-  <h2 id="dt">Подзвони або напиши</h2><p>Відповідаю протягом години.</p>
+  <h2 class="vine" id="dt">Подзвони або напиши</h2><p>Відповідаю протягом години.</p>
   <a class="big" href="tel:+380950877834">095 087 78 34</a>
   <div class="acts"><a class="btn" href="https://t.me/+380950877834" target="_blank" rel="noopener">Telegram</a><a class="btn line" href="viber://chat?number=%2B380950877834">Viber</a></div>
 </div></dialog>
@@ -301,18 +306,47 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   if (!still) { new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if (seen && !was) requestAnimationFrame(flow); }, { rootMargin: "20% 0px" }).observe(ks);
     const flow = () => { const q = ks.getBoundingClientRect(), H = q.height, goal = Math.max(0, Math.min(H * 1.12, (innerHeight * .82 - q.top) * 1.12)); if (goal > front) front += Math.max(.6, (goal - front) * .045); front = Math.min(front, H * 1.12);
       gold.style.transform = `translateY(${(front - H).toFixed(1)}px)`; lv.forEach(l => { if (!l.classList.contains("on") && front > l.offsetTop + Math.min(l.offsetHeight * .45, 160)) { const s = stops.find(s => s[0] === l); if (!s || lit >= s[1] || front > l.offsetTop + l.offsetHeight + 200) l.classList.add("on"); } }); braid(front - 40); if (seen) requestAnimationFrame(flow); }; }
-  // перший екран: кілька золотих коренів виростають з-за Сергія після завантаження
-  const halo = $("#halo"), rc = $("#rc"), rx = rc.getContext("2d"), roots = []; let seed = 77; const Rn = () => (seed = seed * 16807 % 2147483647) / 2147483647, rr = (a, b) => a + Rn() * (b - a);
-  const root = (x, y, a, to, len, w, t0, dep) => { const n = Math.round(len / 4), p = [], f = rr(.011, .016), h = rr(0, 6); for (let i = 0; i <= n; i++) { const t = i / n; p.push({ x, y, w: Math.max(2.2, w * (1 - t) ** .85 * (1 + .1 * Math.sin(i * .31 + h) + rr(-.05, .05))) }); a += (to - a) * (dep ? .03 : .016); const d = a + Math.sin(i * 4 * f + h) * (dep ? .5 : Math.min(1, t * 3.5) * .5); x += Math.cos(d) * 4; y += Math.sin(d) * 4; } roots.push({ p, i: 0, t0, v: len / (dep ? 1500 : 2900), dep });
-    if (dep < 2) for (let k = 0, m = dep ? 1 : 3; k < m; k++) { const j = Math.round(n * (dep ? rr(.35, .55) : .36 + k * .19 + rr(-.04, .04))), q = p[j], z = p[j - 3], d = Math.atan2(q.y - z.y, q.x - z.x), s = (k + dep) % 2 ? 1 : -1; root(q.x, q.y, d + s * .55, d + s * .75, len * rr(.26, .36) * (dep ? 1.3 : 1), q.w * .62, t0 + j * 4 / (len / (dep ? 1500 : 2900)), dep + 1); } };
-  // [бік, старт x, старт y, кут спочатку, кут потім, довжина, товщина]: нижче вух, щоб не було схоже на роги
-  [[-1, 70, 640, 1.2, .42, 900, 38], [1, 70, 650, 1.16, .38, 900, 38], [-1, 130, 720, 1.05, 1.0, 820, 36], [1, 130, 725, 1.1, 1.02, 820, 36], [-1, 170, 760, 1.3, 1.5, 760, 30], [1, 175, 760, 1.32, 1.5, 760, 30]].forEach(([s, x, y, u, v, l, w], k) => root(950 + s * x, y, -Math.PI / 2 + s * u, -Math.PI / 2 + s * v, l, w, k * 280, 0));
-  const line = (r, i, o, w, c) => { const a = r.p[Math.max(0, i - 2)], b = r.p[i - 1], e = r.p[i], l = Math.hypot(e.x - a.x, e.y - a.y) || 1, nx = -(e.y - a.y) / l * o, ny = (e.x - a.x) / l * o; rx.beginPath(); rx.moveTo(a.x + nx * a.w, a.y + ny * a.w); rx.lineTo(b.x + nx * b.w, b.y + ny * b.w); rx.lineTo(e.x + nx * e.w, e.y + ny * e.w); rx.lineWidth = w; rx.strokeStyle = c; rx.stroke(); };
-  const bark = (r, i) => { const w = r.p[i].w; rx.globalCompositeOperation = r.dep ? "destination-over" : "source-over"; if (r.dep) { line(r, i, 0, w, "#ffc22e"); line(r, i, 0, w + 6, "#000"); return; } line(r, i, 0, w + 6, "#000"); line(r, i, 0, w, "#ffc22e"); line(r, i, -.3, w * .22, "#ffe08a"); if (w > 9) { if (i % 46 < 34) line(r, i, .16, 2.2, "#000"); if ((i + 20) % 58 < 30) line(r, i, -.14, 1.8, "#000"); } };
-  // кінчик росте гострим: спершу тонко, далі ширше
-  const tip = (r, i, k) => { rx.globalCompositeOperation = r.dep ? "destination-over" : "source-over"; line(r, i, 0, r.p[i].w * k, "#ffc22e"); };
-  const sprout = ms => { let more = false; for (const r of roots) { const g = Math.min(r.p.length + 40, Math.floor(Math.max(0, ms - r.t0) * r.v / 4)); while (r.i < g) { ++r.i; for (let k = 0; k < 11; k++) { const i = r.i - k * 4; if (i > 0 && i < r.p.length) k < 10 ? tip(r, i, .1 + k * .09) : bark(r, i); } } if (r.i < r.p.length + 40) more = true; } return more; };
-  if (still) { sprout(1e6); halo.classList.add("on"); } else { const go = () => setTimeout(() => { halo.classList.add("on"); let ms = 0, last = performance.now(); (function f(n) { ms += Math.min(50, Math.max(0, n - last)); last = n; if (sprout(ms)) requestAnimationFrame(f); })(last); }, 1300); document.readyState === "complete" ? go() : addEventListener("load", go); }
+  // заголовки обростають гілками: контур кожної літери стає стежкою, по ній плететься гілка з листям
+  const GLY = {}, contour = ch => { // контур найбільшої частини літери, у частках кегля
+    if (GLY[ch]) return GLY[ch]; const E = 150, S = 330, ox = 75, oy = 210, c = document.createElement("canvas"); c.width = c.height = S; const g = c.getContext("2d", { willReadFrequently: true }); g.font = `400 ${E}px "Ruslan Display"`; g.fillText(ch, ox, oy);
+    const d = g.getImageData(0, 0, S, S).data, on = (x, y) => d[(y * S + x) * 4 + 3] > 120, seen = new Uint8Array(S * S); let best = null;
+    for (let y = 1; y < S - 1; y++) for (let x = 1; x < S - 1; x++) if (on(x, y) && !seen[y * S + x]) { const q = [[x, y]]; seen[y * S + x] = 1; let n = 0; while (q.length) { const [a, b] = q.pop(); n++; for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = (b + j) * S + a + i; if (!seen[k] && on(a + i, b + j)) { seen[k] = 1; q.push([a + i, b + j]); } } } if (!best || n > best.n) best = { n, x, y }; }
+    if (!best || best.n < 500) return GLY[ch] = null;
+    const D = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]], p = []; let x = best.x, y = best.y, k = 6; do { p.push([x, y]); let i = 0; for (; i < 8; i++) { const t = (k + 6 + i) % 8; if (on(x + D[t][0], y + D[t][1])) { x += D[t][0]; y += D[t][1]; k = t; break; } } if (i === 8) break; } while ((x !== best.x || y !== best.y) && p.length < 5000);
+    const N = p.length, R = 5, m = p.map((_, i) => { let a = 0, b = 0; for (let j = -R; j <= R; j++) { const q = p[(i + j + N) % N]; a += q[0]; b += q[1]; } return [(a / (2 * R + 1) - ox) / E, (b / (2 * R + 1) - oy) / E]; }); return GLY[ch] = m; };
+  const vine = (el, wait) => {
+    const cv = document.createElement("canvas"), g = cv.getContext("2d"); cv.setAttribute("aria-hidden", "true"); el.append(cv); let V = [], t0 = -1, done = false, sd = 7;
+    const R = () => (sd = sd * 16807 % 2147483647) / 2147483647, rr = (a, b) => a + R() * (b - a);
+    const lay = () => {
+      const fs = parseFloat(getComputedStyle(el).fontSize), pad = Math.round(fs * .42), W = el.offsetWidth + pad * 2, H = el.offsetHeight + pad * 2, z = Math.min(devicePixelRatio || 1, 2), box = el.getBoundingClientRect(), k = el.offsetWidth / box.width; sd = 7 + el.textContent.length; V = [];
+      cv.width = W * z; cv.height = H * z; cv.style.cssText = `left:${-pad}px;top:${-pad}px;width:${W}px;height:${H}px`; g.setTransform(z, 0, 0, z, 0, 0); g.font = `400 ${fs}px "Ruslan Display"`; const asc = g.measureText("Д").fontBoundingBoxAscent;
+      const tw = document.createTreeWalker(el, 4); let n = 0; while (tw.nextNode()) for (let i = 0; i < tw.currentNode.length; i++) { const ch = tw.currentNode.data[i]; if (!/[А-Яа-яІіЇїЄєҐґ]/.test(ch)) continue; const rg = document.createRange(); rg.setStart(tw.currentNode, i); rg.setEnd(tw.currentNode, i + 1); const q = rg.getBoundingClientRect(), C = contour(ch); if (C) letter(C, (q.left - box.left) * k + pad, (q.top - box.top) * k + pad + asc, fs, n++); }
+    };
+    const letter = (C, X, Y, fs, n) => {
+      const N = C.length, at = i => { const q = C[((i % N) + N) % N]; return [X + q[0] * fs, Y + q[1] * fs]; }, nor = i => { const a = at(i - 4), b = at(i + 4), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l]; };
+      // різьба: тонка врізана лінія всередині літери
+      if (fs > 60) { g.strokeStyle = "#000"; g.lineWidth = Math.max(.8, fs * .011); g.lineCap = "round"; for (let i = 0; i < N;) { const L = 14 + R() * 46 | 0; g.beginPath(); for (let j = i; j < i + L && j < N; j += 2) { const a = at(j), o = nor(j), e = fs * .045; j === i ? g.moveTo(a[0] - o[0] * e, a[1] - o[1] * e) : g.lineTo(a[0] - o[0] * e, a[1] - o[1] * e); } g.stroke(); i += L + 10 + R() * 22 | 0; } }
+      const low = Math.max(...C.map(q => q[1])), feet = []; C.forEach((q, i) => { if (q[1] > low - .03 && (!feet.length || i - feet[feet.length - 1] > 30)) feet.push(i); });
+      const make = (i0, dir, part, w, dl) => { const L = Math.round(N * part), ph = rr(0, 6), p = []; for (let i = 0; i <= L; i++) { const a = at(i0 + dir * i), o = nor(i0 + dir * i), e = fs * (-.004 + .05 * Math.sin(i * .078 + ph)); p.push([a[0] + o[0] * e, a[1] + o[1] * e]); }
+        // кінець відривається від літери й закручується вусиком
+        let a = p[p.length - 1], b = p[p.length - 6] || p[0], d = Math.atan2(a[1] - b[1], a[0] - b[0]), o = nor(i0 + dir * L), turn = Math.sign(Math.cos(d) * o[1] - Math.sin(d) * o[0]) || 1, st = fs / 150, x = a[0], y = a[1]; const T = Math.round(rr(50, 78)); for (let i = 0; i < T; i++) { d += turn * (i < 12 ? .055 : -.02 - .2 * (i / T) ** 3); x += Math.cos(d) * st; y += Math.sin(d) * st; p.push([x, y]); }
+        branch(p, w, w * .3, fs, dl, 1000); for (let i = 26 + R() * 14 | 0, s = 1; i < L; i += rr(50, 78) | 0, s = -s) sprig(p, i, i0 + dir * i, fs, dl + i / p.length * 2600, nor, w, s); };
+      const f = feet[R() * feet.length | 0], dir = R() < .5 ? 1 : -1, dl = n * 90; // що дрібніший заголовок, то менше гілок, інакше не прочитати
+      const big = fs > 100; if (!big && n % (fs > 56 ? 2 : fs > 34 ? 3 : 6)) return; make(f, dir, big ? rr(.32, .44) : rr(.2, .3), fs * (big ? .052 : .058), dl); if (big && n % 2) make(feet[feet.length - 1] + (feet.length > 1 ? 0 : 8), -dir, rr(.16, .28), fs * .04, dl + 700);
+    };
+    const branch = (p, a, b, fs, t, d) => V.push({ p, w: i => a + (b - a) * (i / p.length) ** .8, t, d: d === 1000 ? 2600 : d, i: 0 });
+    const sprig = (p, i, ci, fs, t, nor, w, s) => { const o = nor(ci), q = p[i], z = p[Math.max(0, i - 4)], fw = Math.atan2(q[1] - z[1], q[0] - z[0]), out = Math.atan2(o[1], o[0]); let d = out + Math.sin(fw - out) * .75, x = q[0], y = q[1], st = fs / 150; const T = Math.round(rr(5, 12)), b = [[x, y]], c = rr(-.06, .06); for (let j = 0; j < T; j++) { d += c; x += Math.cos(d) * st; y += Math.sin(d) * st; b.push([x, y]); }
+      branch(b, w * .5, w * .4, fs, t, 260); V.push({ leaf: 1, x, y, a: d, z: fs * rr(.1, .155), t: t + 220, d: 700, i: -1, c: R() < .3 ? "#e89f1f" : "#ffc928" }); };
+    const seg = (v, i, w, c) => { const a = v.p[Math.max(0, i - 2)], b = v.p[i - 1], e = v.p[i]; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(e[0], e[1]); g.lineCap = c === "#000" ? "butt" : "round"; g.lineWidth = w; g.strokeStyle = c; g.stroke(); };
+    const leaf = (v, k) => { const z = v.z * k; g.save(); g.translate(v.x, v.y); g.rotate(v.a); g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(z * .25, -z * .42, z * .75, -z * .36, z * 1.15, 0); g.bezierCurveTo(z * .75, z * .32, z * .25, z * .36, 0, 0); g.lineWidth = Math.max(1.6, v.z * .2); g.strokeStyle = "#000"; g.stroke(); g.fillStyle = v.c; g.fill(); if (k > .97) { g.beginPath(); g.moveTo(z * .1, 0); g.lineTo(z * .85, 0); g.lineWidth = Math.max(.8, v.z * .06); g.stroke(); } g.restore(); };
+    // кінчик росте гострим: спершу тонко, далі на повну товщину
+    const grow = ms => { let more = false; g.lineCap = "round"; for (const v of V) { const k = Math.min(1, (ms - v.t) / v.d); if (k < 1) more = true; if (k <= 0) continue; if (v.leaf) { if (v.i < 1) { v.i = k; leaf(v, 1 - (1 - k) ** 3); } continue; }
+        const n = v.p.length - 1, to = Math.round((1 - (1 - k) ** 1.5) * (n + 24)); while (v.i < to) { v.i++; for (let j = 0; j < 7; j++) { const i = v.i - j * 4; if (i < 1 || i > n) continue; const w = v.w(i); if (j < 6) seg(v, i, w * (.15 + j * .13), "#ffc928"); else { seg(v, i, w + Math.max(1.6, w * .5), "#000"); seg(v, i, w, "#ffc928"); if (w > 4 && i % 16 < 9) { const a = v.p[i - 1], b = v.p[i]; g.beginPath(); g.moveTo(a[0], a[1] + w * .16); g.lineTo(b[0], b[1] + w * .16); g.lineWidth = Math.max(.8, w * .14); g.strokeStyle = "#8a5608"; g.stroke(); } } } } } return more; };
+    const run = () => { if (t0 >= 0) return; t0 = 0; if (still) { grow(1e6); done = true; return; } let last = performance.now(); (function f(now) { t0 += Math.min(50, Math.max(0, now - last)); last = now; grow(t0) ? requestAnimationFrame(f) : done = true; })(last); };
+    let w0 = el.offsetWidth, h0 = el.offsetHeight, tm; lay(); new ResizeObserver(() => { if (el.offsetWidth === w0 && el.offsetHeight === h0) return; w0 = el.offsetWidth; h0 = el.offsetHeight; clearTimeout(tm); tm = setTimeout(() => { if (!w0) return; lay(); if (t0 >= 0) grow(done ? 1e6 : t0); }, 120); }).observe(el);
+    if (still) run(); else new IntersectionObserver((e, ob) => { if (e.some(x => x.isIntersecting)) { ob.disconnect(); setTimeout(run, wait); } }, { threshold: .4 }).observe(el);
+  };
+  document.fonts.load('400 100px "Ruslan Display"', "Досить").then(() => new Promise(r => document.readyState === "complete" ? r() : addEventListener("load", r))).then(() => document.querySelectorAll(".vine").forEach(el => vine(el, el.tagName === "H1" ? 900 : 350)));
   // запис
   const dlg = $("#dlg"); document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => dlg.showModal());
   $("[data-close]").onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
