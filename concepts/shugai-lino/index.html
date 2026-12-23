@@ -71,6 +71,7 @@ h1{max-width:760px!important;font-size:clamp(40px,5.1vw,74px);line-height:1.02}
 .qs .on button{color:#000;transform:translateX(10px)}
 .qs .on button::before{background:var(--gold);border-color:var(--gold)}
 .qs .on span{grid-template-rows:1fr}
+.mb{margin-top:30px}
 .sky{position:relative;aspect-ratio:1/1.16;width:100%;max-width:600px;justify-self:end}
 .rise{position:absolute;left:18%;top:2%;width:64%;transform:translateY(calc((1 - var(--k))*66%)) scale(calc(.72 + var(--k)*.28));opacity:calc(.16 + var(--k)*.84);transition:transform 2s var(--ease),opacity 2s}
 .sun{position:relative;display:block;width:100%;--r:1;--i:url(img/lino/sun.webp);filter:brightness(.78) sepia(1) saturate(4.5) hue-rotate(-10deg);animation:boil 1.1s steps(1) infinite,spin 90s linear infinite}
@@ -97,18 +98,22 @@ h1{max-width:760px!important;font-size:clamp(40px,5.1vw,74px);line-height:1.02}
 
 /* дерево роду на весь екран: сіре, світло спускається з прокруткою */
 .kinsec{position:relative;isolation:isolate;overflow:hidden}
-.tree{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#34322f;-webkit-mask:url(img/lino/tree-wide.webp) 50% 0/100% 100%;mask:url(img/lino/tree-wide.webp) 50% 0/100% 100%;mask-mode:luminance}
+.tree{position:absolute;inset:0;z-index:-1;overflow:hidden;-webkit-mask:linear-gradient(transparent 0,rgba(0,0,0,.25) 9%,#000 24%);mask:linear-gradient(transparent 0,rgba(0,0,0,.25) 9%,#000 24%)}
+.shape{position:absolute;inset:0;overflow:hidden;background:#34322f;-webkit-mask:url(img/lino/tree-wide.webp) 50% 0/100% 100%;mask:url(img/lino/tree-wide.webp) 50% 0/100% 100%;mask-mode:luminance}
 .gold{position:absolute;inset:0;transform:translateY(-100%);will-change:transform;background:linear-gradient(transparent 0,transparent 0),linear-gradient(#ffd978,#ffc02e 40%,#e09a22 80%,#fff0b8 90%,rgba(255,226,140,.5) 95%,transparent)}
-.tw{aspect-ratio:auto;height:max(137.5vw,1560px)}
-.lv{position:absolute;width:min(440px,35vw);isolation:isolate;transition:opacity 1.1s ease,transform 1.2s var(--ease)}
-.lv::before{content:"";position:absolute;z-index:-1;inset:-70px -90px;background:radial-gradient(closest-side,rgba(0,0,0,.93) 45%,rgba(0,0,0,.72) 70%,transparent)}
-.lv h3{font-size:clamp(38px,4.4vw,70px);line-height:1;color:var(--gold)}
-.lv b{display:block;font:400 clamp(18px,1.5vw,23px)/1.2 var(--cut);margin:8px 0 14px}
-.lv ul{list-style:none;display:grid;gap:9px;margin-top:18px}
+.tw{height:clamp(1290px,88vw,1440px)}
+.lv{position:absolute;width:min(430px,36vw);isolation:isolate;transition:opacity 1.1s ease,transform 1.2s var(--ease)}
+.card{padding:26px 30px 28px}
+.card::before{content:"";position:absolute;z-index:-1;inset:0;background:#0b0a08;border:3px solid var(--gold);filter:url(#cut)}
+.lv h3{font-size:clamp(28px,2.6vw,38px);line-height:1.1;color:var(--gold)}
+.lv b{display:block;font:600 18px/1.3 var(--body);margin:10px 0 12px}
+.card p{font-size:17.5px}
+.lv ul{list-style:none;display:grid;gap:9px;margin-top:16px;font-size:17px}
 .lv a{font-weight:600;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--gold)}.lv a:hover{color:var(--gold)}
-.ttl{left:50%;top:4.5%;translate:-50% 0;width:min(860px,92%);text-align:center}.ttl p{margin-top:12px;font-size:21px}
-.crown{left:0;top:19%}.boughs{right:0;top:33%}.trunk{left:0;top:53%}.roots{right:0;top:71%}
-.js .lv{opacity:0;transform:translateX(-70px)}.js .boughs,.js .roots{transform:translateX(70px)}.js .ttl{transform:translateY(30px)}
+.ttl{left:50%;top:5%;translate:-50% 0;width:min(860px,92%);text-align:center}.ttl p{margin-top:12px;font-size:21px}.ttl::before{content:"";position:absolute;z-index:-1;inset:-40px -40px -50px;background:radial-gradient(closest-side,rgba(0,0,0,.9) 40%,transparent)}
+.crown{left:0;top:19%}.boughs{right:0;top:30%}.trunk{left:0;top:49%}.roots{right:0;top:60%}
+.end{left:50%;bottom:44px;translate:-50% 0;width:min(620px,92%);text-align:center}.end::before{content:"";position:absolute;z-index:-1;inset:-46px -80px;background:radial-gradient(closest-side,rgba(0,0,0,.95) 50%,rgba(0,0,0,.7) 74%,transparent)}.end p{font:400 clamp(20px,2vw,28px)/1.2 var(--cut);margin-bottom:20px}
+.js .lv{opacity:0;transform:translateX(-70px)}.js .boughs,.js .roots{transform:translateX(70px)}.js .ttl,.js .end{transform:translateY(30px)}
 .js .lv.on{opacity:1;transform:none}
 
 /* вікно запису */
@@ -133,8 +138,8 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
  .sergiy{position:relative;right:auto;bottom:auto;left:50%;translate:-50% 0;width:118vw;margin-top:18px;-webkit-mask:linear-gradient(#000 74%,transparent 98%);mask:linear-gradient(#000 74%,transparent 98%)}
  .mind{padding:64px 0 60px}.mg,.fit{grid-template-columns:1fr;gap:54px}.fit{gap:38px;margin-top:84px}.fit div{padding-left:70px;font-size:18px}.fit svg{width:50px;height:50px}
  .sky{justify-self:center;max-width:430px;margin-top:20px}.sky{--tx:.86}.th{font-size:13.5px}.th:nth-child(5),.th:nth-child(8){display:none}
- .tree{-webkit-mask-image:url(img/lino/tree-tall.webp);mask-image:url(img/lino/tree-tall.webp)}
- .tw{height:auto;padding:70px 0 90px}.lv{position:relative;left:auto!important;right:auto!important;top:auto!important;width:100%;translate:none}.lv+.lv{margin-top:210px}.lv::before{inset:-46px -30px}.ttl{width:100%}.lv h3{font-size:46px}.js .lv,.js .boughs,.js .roots{transform:translateY(40px)}
+ .shape{-webkit-mask-image:url(img/lino/tree-tall.webp);mask-image:url(img/lino/tree-tall.webp)}.tree{-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}
+ .tw{height:auto;padding:60px 0 64px}.lv{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:100%;translate:none}.card{width:88%;margin-top:64px;padding:22px 22px 24px}.boughs,.roots{margin-left:12%}.ttl{width:100%}.lv h3{font-size:30px}.end{margin-top:84px}.end .btn,.mb{width:100%;padding-inline:12px;font-size:18px}.js .lv,.js .boughs,.js .roots{transform:translateY(40px)}
 }
 .num svg{display:none;width:21px;height:21px;fill:currentColor}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -177,6 +182,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
           <li><button aria-expanded="false"><b>Як правильно вчинити?</b><span><i>Рішення за тебе я не прийму. Допоможу почути, чого хочеш саме ти, а не твій страх чи чужі голоси.</i></span></button></li>
           <li><button aria-expanded="false"><b>Що мені робити?</b><span><i>З розмови ти підеш із розумінням, який крок зробити першим.</i></span></button></li>
         </ul>
+        <button class="btn mb" data-open>Домовитись про розмову</button>
       </div>
       <div class="sky" id="sky">
         <p class="quiet">Тихо. Тепер можна почути себе.</p>
@@ -193,13 +199,14 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
 </section>
 
 <section class="kinsec" id="kinsec">
-  <div class="tree" aria-hidden="true"><div class="gold" id="gold"></div></div>
+  <div class="tree" aria-hidden="true"><div class="shape"><div class="gold" id="gold"></div></div></div>
   <div class="w tw">
     <div class="lv ttl"><h2>Людина як дерево</h2><p>Гортай і дивись, де зараз болить.</p></div>
-    <div class="lv crown"><h3>Крона</h3><b>слова і думки</b><p>Те, що видно зовні: як ти говориш, у що віриш, скільки дозволяєш собі відпочинку й достатку.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7719191384573365512" target="_blank" rel="noopener">Чи ти чуєш себе, що ти говориш?</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7707620982034337045" target="_blank" rel="noopener">Чи бувають випадковості?</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7654907391414144276" target="_blank" rel="noopener">Дозволь собі відпочити</a></li></ul></div>
-    <div class="lv boughs"><h3>Гілки</h3><b>стосунки і вибір</b><p>Куди ти тягнешся і з ким поруч ростеш. Кохання, зрада, самотність, рішення, які страшно прийняти.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7705329474333707540" target="_blank" rel="noopener">Чи можливо бути щасливим після зради?</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7676738248927923476" target="_blank" rel="noopener">Сильна жінка і слабкий чоловік</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7706467733134675220" target="_blank" rel="noopener">Чому людина прагне самоти</a></li></ul></div>
-    <div class="lv trunk"><h3>Стовбур</h3><b>опора в собі</b><p>Те, що тримає, коли хитає. Самоцінність, спокій і відповідальність за власне життя.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7718358136075160840" target="_blank" rel="noopener">Тільки ти в праві собі допомогти</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7649986662767807764" target="_blank" rel="noopener">Починай цінити себе</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7716187242590391570" target="_blank" rel="noopener">Чи ти зраджуєш собі?</a></li></ul></div>
-    <div class="lv roots"><h3>Коріння</h3><b>рід і сім’я</b><p>Те, чого не видно, але воно живить усе інше. Батьки, діти, рід, з якого ти вийшов.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7680849579536862484" target="_blank" rel="noopener">Родова сила</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7703292746575957269" target="_blank" rel="noopener">Моя сім’я моя фортеця</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7703560068490480916" target="_blank" rel="noopener">Батьки, діти, жінка або чоловік</a></li></ul></div>
+    <div class="lv card crown"><h3>Крона</h3><b>слова і думки</b><p>Те, що видно зовні: як ти говориш, у що віриш, скільки дозволяєш собі відпочинку й достатку.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7719191384573365512" target="_blank" rel="noopener">Чи ти чуєш себе, що ти говориш?</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7707620982034337045" target="_blank" rel="noopener">Чи бувають випадковості?</a></li></ul></div>
+    <div class="lv card boughs"><h3>Гілки</h3><b>стосунки і вибір</b><p>Куди ти тягнешся і з ким поруч ростеш. Кохання, зрада, самотність, рішення, які страшно прийняти.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7705329474333707540" target="_blank" rel="noopener">Чи можливо бути щасливим після зради?</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7676738248927923476" target="_blank" rel="noopener">Сильна жінка і слабкий чоловік</a></li></ul></div>
+    <div class="lv card trunk"><h3>Стовбур</h3><b>опора в собі</b><p>Те, що тримає, коли хитає. Самоцінність, спокій і відповідальність за власне життя.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7718358136075160840" target="_blank" rel="noopener">Тільки ти в праві собі допомогти</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7716187242590391570" target="_blank" rel="noopener">Чи ти зраджуєш собі?</a></li></ul></div>
+    <div class="lv card roots"><h3>Коріння</h3><b>рід і сім’я</b><p>Те, чого не видно, але воно живить усе інше. Батьки, діти, рід, з якого ти вийшов.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7703292746575957269" target="_blank" rel="noopener">Моя сім’я моя фортеця</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7703560068490480916" target="_blank" rel="noopener">Батьки, діти, жінка або чоловік</a></li></ul></div>
+    <div class="lv end"><p>Знаєш, де болить? Почнемо звідти.</p><button class="btn" data-open>Домовитись про розмову</button></div>
   </div>
 </section>
 </main>
