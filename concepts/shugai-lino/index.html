@@ -18,7 +18,7 @@
 html{overflow-x:clip}
 html,body{background:#000;color:#fff}
 body{font:400 19px/1.5 var(--body);font-variant-numeric:lining-nums;overflow-x:hidden}
-a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+a{color:inherit}p,i{text-wrap:pretty}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
 :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .w{width:min(1280px,100% - 72px);margin-inline:auto;position:relative}
 h1,h2{font-family:var(--cut);font-weight:400;text-wrap:balance}
@@ -95,25 +95,21 @@ h1{max-width:760px!important;font-size:clamp(40px,5.1vw,74px);line-height:1.02}
 .fit div:hover svg{transform:rotate(-8deg) scale(1.14)}
 .fit h3{font-size:clamp(25px,2.3vw,33px);margin-bottom:10px}.fit p{max-width:27em}
 
-/* дерево роду під цим сонцем */
-.kinsec{--g:0;position:relative;isolation:isolate;padding:90px 0 120px;overflow-x:clip}
-.kg{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
-.kinsec::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle max(46vw,460px) at 30% calc(88% - var(--g)*50%),rgba(255,190,60,.42),rgba(226,140,26,.2) 40%,transparent);-webkit-mask:linear-gradient(transparent,#000 24%,#000 80%,transparent);mask:linear-gradient(transparent,#000 24%,#000 80%,transparent);opacity:var(--g)}
-.treebox{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:720/938;-webkit-mask:url(img/lino/kin.webp) 0 0/300% 100%;mask:url(img/lino/kin.webp) 0 0/300% 100%;mask-mode:luminance;animation:boilm 1.2s steps(1) infinite}
-@keyframes boilm{0%{-webkit-mask-position:0 0;mask-position:0 0}33.3%{-webkit-mask-position:50% 0;mask-position:50% 0}66.6%{-webkit-mask-position:100% 0;mask-position:100% 0}}
-.climb{position:absolute;inset:0;pointer-events:none;-webkit-mask:linear-gradient(to top,#000 calc(var(--g)*135% - 35%),transparent calc(var(--g)*135%));mask:linear-gradient(to top,#000 calc(var(--g)*135% - 35%),transparent calc(var(--g)*135%))}
-.kin{position:absolute;inset:0;background:#3c3a36;animation:none}
-.tl{position:absolute;left:0;top:0;width:360%;aspect-ratio:1;pointer-events:none;background:radial-gradient(circle closest-side,#fffbe8 0,#ffe27a 10%,#ffc02e 20%,#b57d27 34%,#7c6238 50%,#7c6238 100%);transform:translate(calc(-50% + var(--x,50)*var(--tw,6px)),calc(-50% + var(--y,20)*var(--th,8px)));transition:transform 1.1s var(--ease)}
-.lead{margin:14px 0 28px;font-size:20px}
-.parts{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:440px}
-.parts .btn{text-align:center;padding:15px 12px 14px}
-.parts [aria-selected=true]{color:#000}.parts [aria-selected=true]::before{background:#ffc928;border-color:#ffc928}
-.part{margin-top:34px;min-height:290px}
-.part h3{color:#ffc928;font-size:30px;margin-bottom:10px}
-.part p{max-width:30em;margin-bottom:18px}
-.part ul{list-style:none;display:grid;gap:11px}
-.part li a{font-weight:600;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:#ffc928}
-.part li a:hover{color:#ffc928}
+/* дерево роду на весь екран: сіре, світло спускається з прокруткою */
+.kinsec{position:relative;isolation:isolate;overflow:hidden}
+.tree{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#34322f;-webkit-mask:url(img/lino/tree-wide.webp) 50% 0/100% 100%;mask:url(img/lino/tree-wide.webp) 50% 0/100% 100%;mask-mode:luminance}
+.gold{position:absolute;inset:0;transform:translateY(-100%);will-change:transform;background:linear-gradient(transparent 0,transparent 0),linear-gradient(#ffd978,#ffc02e 40%,#e09a22 80%,#fff0b8 90%,rgba(255,226,140,.5) 95%,transparent)}
+.tw{aspect-ratio:auto;height:max(137.5vw,1560px)}
+.lv{position:absolute;width:min(440px,35vw);isolation:isolate;transition:opacity 1.1s ease,transform 1.2s var(--ease)}
+.lv::before{content:"";position:absolute;z-index:-1;inset:-70px -90px;background:radial-gradient(closest-side,rgba(0,0,0,.93) 45%,rgba(0,0,0,.72) 70%,transparent)}
+.lv h3{font-size:clamp(38px,4.4vw,70px);line-height:1;color:var(--gold)}
+.lv b{display:block;font:400 clamp(18px,1.5vw,23px)/1.2 var(--cut);margin:8px 0 14px}
+.lv ul{list-style:none;display:grid;gap:9px;margin-top:18px}
+.lv a{font-weight:600;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--gold)}.lv a:hover{color:var(--gold)}
+.ttl{left:50%;top:4.5%;translate:-50% 0;width:min(860px,92%);text-align:center}.ttl p{margin-top:12px;font-size:21px}
+.crown{left:0;top:19%}.boughs{right:0;top:33%}.trunk{left:0;top:53%}.roots{right:0;top:71%}
+.js .lv{opacity:0;transform:translateX(-70px)}.js .boughs,.js .roots{transform:translateX(70px)}.js .ttl{transform:translateY(30px)}
+.js .lv.on{opacity:1;transform:none}
 
 /* вікно запису */
 dialog{margin:auto;border:0;background:none;color:#fff;width:min(480px,92vw);padding:0;overflow:visible}
@@ -137,11 +133,13 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
  .sergiy{position:relative;right:auto;bottom:auto;left:50%;translate:-50% 0;width:118vw;margin-top:18px;-webkit-mask:linear-gradient(#000 74%,transparent 98%);mask:linear-gradient(#000 74%,transparent 98%)}
  .mind{padding:64px 0 60px}.mg,.fit{grid-template-columns:1fr;gap:54px}.fit{gap:38px;margin-top:84px}.fit div{padding-left:70px;font-size:18px}.fit svg{width:50px;height:50px}
  .sky{justify-self:center;max-width:430px;margin-top:20px}.sky{--tx:.86}.th{font-size:13.5px}.th:nth-child(5),.th:nth-child(8){display:none}
- .kinsec{padding:60px 0 80px}.kinsec::before{background:radial-gradient(circle 95vw at 50% calc(52% - var(--g)*24%),rgba(255,190,60,.4),rgba(226,140,26,.18) 42%,transparent)}.kg{grid-template-columns:1fr;gap:34px}.part{min-height:0}
+ .tree{-webkit-mask-image:url(img/lino/tree-tall.webp);mask-image:url(img/lino/tree-tall.webp)}
+ .tw{height:auto;padding:70px 0 90px}.lv{position:relative;left:auto!important;right:auto!important;top:auto!important;width:100%;translate:none}.lv+.lv{margin-top:210px}.lv::before{inset:-46px -30px}.ttl{width:100%}.lv h3{font-size:46px}.js .lv,.js .boughs,.js .roots{transform:translateY(40px)}
 }
 .num svg{display:none;width:21px;height:21px;fill:currentColor}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="cut" x="-4%" y="-12%" width="108%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -195,16 +193,13 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
 </section>
 
 <section class="kinsec" id="kinsec">
-  <div class="w kg">
-    <div class="treebox" id="treebox"><div class="a kin" role="img" aria-label="Дерево роду: крона, гілки, стовбур і коріння"></div><div class="climb"><div class="tl"></div></div></div>
-    <div>
-      <h2>Людина як дерево</h2>
-      <p class="lead">Обери, де зараз болить.</p>
-      <div class="parts" role="tablist" aria-label="Частини дерева">
-        <button class="btn line" role="tab" data-k="crown" aria-controls="part">Крона</button><button class="btn line" role="tab" data-k="branches" aria-controls="part">Гілки</button><button class="btn line" role="tab" data-k="trunk" aria-controls="part">Стовбур</button><button class="btn line" role="tab" data-k="roots" aria-controls="part">Коріння</button>
-      </div>
-      <div class="part" id="part" role="tabpanel" aria-live="polite"></div>
-    </div>
+  <div class="tree" aria-hidden="true"><div class="gold" id="gold"></div></div>
+  <div class="w tw">
+    <div class="lv ttl"><h2>Людина як дерево</h2><p>Гортай і дивись, де зараз болить.</p></div>
+    <div class="lv crown"><h3>Крона</h3><b>слова і думки</b><p>Те, що видно зовні: як ти говориш, у що віриш, скільки дозволяєш собі відпочинку й достатку.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7719191384573365512" target="_blank" rel="noopener">Чи ти чуєш себе, що ти говориш?</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7707620982034337045" target="_blank" rel="noopener">Чи бувають випадковості?</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7654907391414144276" target="_blank" rel="noopener">Дозволь собі відпочити</a></li></ul></div>
+    <div class="lv boughs"><h3>Гілки</h3><b>стосунки і вибір</b><p>Куди ти тягнешся і з ким поруч ростеш. Кохання, зрада, самотність, рішення, які страшно прийняти.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7705329474333707540" target="_blank" rel="noopener">Чи можливо бути щасливим після зради?</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7676738248927923476" target="_blank" rel="noopener">Сильна жінка і слабкий чоловік</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7706467733134675220" target="_blank" rel="noopener">Чому людина прагне самоти</a></li></ul></div>
+    <div class="lv trunk"><h3>Стовбур</h3><b>опора в собі</b><p>Те, що тримає, коли хитає. Самоцінність, спокій і відповідальність за власне життя.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7718358136075160840" target="_blank" rel="noopener">Тільки ти в праві собі допомогти</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7649986662767807764" target="_blank" rel="noopener">Починай цінити себе</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7716187242590391570" target="_blank" rel="noopener">Чи ти зраджуєш собі?</a></li></ul></div>
+    <div class="lv roots"><h3>Коріння</h3><b>рід і сім’я</b><p>Те, чого не видно, але воно живить усе інше. Батьки, діти, рід, з якого ти вийшов.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7680849579536862484" target="_blank" rel="noopener">Родова сила</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7703292746575957269" target="_blank" rel="noopener">Моя сім’я моя фортеця</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7703560068490480916" target="_blank" rel="noopener">Батьки, діти, жінка або чоловік</a></li></ul></div>
   </div>
 </section>
 </main>
@@ -217,6 +212,8 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
 </div></dialog>
 
 <script>
+// коротке слово (я, і, в, не) тримається наступного, а не висить у кінці рядка
+(() => { const t = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (t.nextNode()) { const n = t.currentNode; if (/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) continue; for (let i = 0; i < 2; i++) n.data = n.data.replace(/(^|[\s\u00a0(«])([А-Яа-яІіЇїЄєҐґ]{1,2}) (?=\S)/g, "$1$2\u00a0"); n.data = n.data.replace(/ (\S{1,5})\s*$/, "\u00a0$1"); } })();
 (() => {
   const $ = q => document.querySelector(q), hero = $("#hero"), light = $("#light"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let sd = 9; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
@@ -239,22 +236,12 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   // без дотику бубен тихо б'є сам, поки блок на екрані
   setInterval(() => { const r = sky.getBoundingClientRect(); if (!document.hidden && performance.now() - tap > 4000 && r.top < innerHeight * .7 && r.bottom > innerHeight * .35) beat(); }, 5000);
   if (still) { n = 3; level(); }
-  // дерево роду: сонячне світло переходить на обрану частину
-  const V = "https://www.tiktok.com/@shugai4/video/", D = {
-    crown: [50, 24, "Слова і думки", "Те, що видно зовні: як ти говориш, у що віриш, скільки дозволяєш собі відпочинку й достатку.", [["Чи ти чуєш себе, що ти говориш?", "7719191384573365512"], ["Чи бувають випадковості?", "7707620982034337045"], ["Дозволь собі відпочити", "7654907391414144276"]]],
-    branches: [50, 41, "Стосунки і вибір", "Куди ти тягнешся і з ким поруч ростеш. Кохання, зрада, самотність, рішення, які страшно прийняти.", [["Чи можливо бути щасливим після зради?", "7705329474333707540"], ["Сильна жінка і слабкий чоловік", "7676738248927923476"], ["Чому людина прагне самоти", "7706467733134675220"]]],
-    trunk: [48, 62, "Опора в собі", "Те, що тримає, коли хитає. Самоцінність, спокій і відповідальність за власне життя.", [["Тільки ти в праві собі допомогти", "7718358136075160840"], ["Починай цінити себе", "7649986662767807764"], ["Чи ти зраджуєш собі?", "7716187242590391570"]]],
-    roots: [50, 87, "Рід і сім’я", "Те, чого не видно, але воно живить усе інше. Батьки, діти, рід, з якого ти вийшов.", [["Родова сила", "7680849579536862484"], ["Моя сім’я моя фортеця", "7703292746575957269"], ["Батьки, діти, жінка або чоловік", "7703560068490480916"]]] };
-  const box = $("#treebox"), tabs = [...document.querySelectorAll("[data-k]")], keys = Object.keys(D);
-  const size = () => { box.style.setProperty("--tw", box.clientWidth / 100 + "px"); box.style.setProperty("--th", box.clientHeight / 100 + "px"); }; new ResizeObserver(size).observe(box); size();
-  const pick = k => { const [px, py, t, p, v] = D[k]; box.style.setProperty("--x", px); box.style.setProperty("--y", py); tabs.forEach(b => { const s = b.dataset.k === k; b.setAttribute("aria-selected", s); b.tabIndex = s ? 0 : -1; });
-    $("#part").innerHTML = `<h3>${t}</h3><p>${p}</p><ul>${v.map(a => `<li><a href="${V + a[1]}" target="_blank" rel="noopener">${a[0]}</a></li>`).join("")}</ul>`; };
-  tabs.forEach((b, i) => { b.onclick = () => pick(b.dataset.k); b.onkeydown = e => { const s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!s) return; e.preventDefault(); const q = tabs[(i + s + 4) % 4]; q.focus(); pick(q.dataset.k); }; });
-  box.onclick = e => { const q = box.getBoundingClientRect(), y = (e.clientY - q.top) / q.height; pick(y > .75 ? "roots" : y > .52 ? "trunk" : y > .33 && Math.abs((e.clientX - q.left) / q.width - .5) < .32 ? "branches" : "crown"); };
-  pick("crown");
-  // світло піднімається по дереву, поки гортаєш (назад не гасне)
-  const ks = $("#kinsec"); let g = 0; const climb = () => { const q = box.getBoundingClientRect(), v = Math.min(1, Math.max(0, (innerHeight * .8 - q.top) / (innerHeight * .75))); if (v > g) { g = v; ks.style.setProperty("--g", g.toFixed(3)); } };
-  if (still) ks.style.setProperty("--g", 1); else { addEventListener("scroll", climb, { passive: true }); addEventListener("resize", climb); climb(); }
+  // дерево роду: світло плавно спускається разом із прокруткою, тексти з'являються, коли воно до них дійшло
+  const ks = $("#kinsec"), gold = $("#gold"), lv = [...document.querySelectorAll(".lv")]; let front = 0, seen = false;
+  if (still) { gold.style.transform = "none"; lv.forEach(l => l.classList.add("on")); }
+  else { new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if (seen && !was) requestAnimationFrame(flow); }, { rootMargin: "20% 0px" }).observe(ks);
+    const flow = () => { const q = ks.getBoundingClientRect(), H = q.height, goal = Math.max(0, Math.min(H * 1.12, (innerHeight * .82 - q.top) * 1.12)); if (goal > front) front += Math.max(.6, (goal - front) * .045); front = Math.min(front, H * 1.12);
+      gold.style.transform = `translateY(${(front - H).toFixed(1)}px)`; lv.forEach(l => { if (!l.classList.contains("on") && front > l.offsetTop + Math.min(l.offsetHeight * .45, 160)) l.classList.add("on"); }); if (seen) requestAnimationFrame(flow); }; }
   // запис
   const dlg = $("#dlg"); document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => dlg.showModal());
   $("[data-close]").onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
