@@ -111,12 +111,14 @@ h1{max-width:none!important;font-size:clamp(64px,min(10.4vw,16.4svh),186px)}
 .bird g{transform-origin:0 47px;transform:scaleY(var(--p))}.bird.on g{animation:flap .44s ease-in-out 6 alternate}.bird .cut{fill:none;stroke-width:2}
 @keyframes flap{to{transform:scaleY(-.5)}}
 .bar.min .top{padding:4px 0}.bar.min .emb{width:54px}.bar.min .btn{padding:6px 20px 9px;font-size:20px}.bar.min .logo{width:136px;height:40px}.bar.min .top nav a{padding:8px 0}.bar.min .top nav a::after{bottom:3px}
+/* телефон: бубен у хедері відкриває меню */
+.mbtn,.menu{display:none}
 /* дерево роду на один екран: світло сходить від крони до коріння й косичками доходить до карток */
 .kinsec{position:relative;isolation:isolate;overflow:hidden;--H:clamp(680px,100svh,1180px);height:var(--H)}
 @property --up{syntax:"<percentage>";inherits:false;initial-value:38%}
 .tree{position:absolute;inset:0;z-index:-1;overflow:hidden;-webkit-mask:linear-gradient(transparent 6%,rgba(4,4,4,.3) 19%,#040404 var(--up),#040404 88%,transparent);mask:linear-gradient(transparent 6%,rgba(4,4,4,.3) 19%,#040404 var(--up),#040404 88%,transparent);transition:--up .45s}.kinsec[data-z=crown] .tree{--up:22%}
 .tree::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 74% at 50% 56%,transparent 20%,rgba(4,4,4,.66))}
-.shape{position:absolute;inset:0;overflow:hidden;background:#34322f;-webkit-mask:url(img/lino/tree-one.webp) 50% 0/100% 100%;mask:url(img/lino/tree-one.webp) 50% 0/100% 100%;mask-mode:luminance}
+.shape{position:absolute;inset:0;overflow:hidden;background:#34322f;-webkit-mask:url(img/lino/tree-one-a.webp) 50% 0/100% 100%;mask:url(img/lino/tree-one-a.webp) 50% 0/100% 100%}
 .gold{position:absolute;inset:0;transform:translateY(-100%);background:linear-gradient(#e2a92c,#ffc928 45%,#e09a22 88%,#fff0b8 96%,transparent);transition:opacity .5s}
 /* навів на картку: світиться її косичка і та частина дерева, за яку вона відповідає */
 .hot{position:absolute;inset:0;opacity:0;transition:opacity .45s;background:linear-gradient(var(--e))}
@@ -152,7 +154,7 @@ h1{max-width:none!important;font-size:clamp(64px,min(10.4vw,16.4svh),186px)}
 .about{position:relative;isolation:isolate;overflow:clip;--H:clamp(680px,100svh,1180px);height:var(--H);--vh:min(calc(var(--H) - 150px),860px);--vw:calc(var(--vh)*.5625)}
 .wood{position:absolute;inset:0;z-index:-1;pointer-events:none}.wood i{position:absolute;background:var(--i) 0 0/300% 100% no-repeat}
 .wood::before{content:"";position:absolute;inset:0;background:radial-gradient(circle 46vw at 74% 12%,rgba(214,222,236,.2),rgba(120,134,160,.08) 48%,transparent 72%);-webkit-mask:linear-gradient(transparent,#040404 24%);mask:linear-gradient(transparent,#040404 24%)}
-.wood .moon{--i:url(img/lino/moon.webp?v=5);width:15%;aspect-ratio:330/350;right:12%;top:8.5%;opacity:.9}
+.wood .moon{--i:url(img/lino/moon.webp?v=5);width:11.5%;aspect-ratio:330/350;right:14%;top:8.5%;opacity:.9}
 .wood .s{--i:url(img/lino/spruce.webp?v=5);aspect-ratio:390/1040;bottom:-8%;opacity:.17;-webkit-mask:linear-gradient(transparent 6%,#040404 40%);mask:linear-gradient(transparent 6%,#040404 40%)}.wood .s1{height:112%;left:-9%}.wood .s2{height:118%;left:32%}.wood .s3{height:112%;right:-7%}
 .wood::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#040404)}
 .mos{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) var(--vw) minmax(0,25%);column-gap:clamp(22px,2.6vw,56px);padding:84px 0 34px}
@@ -214,20 +216,26 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
 .ttl br{display:none}
 @media(max-width:900px){
  body{font-size:18px}.w{width:calc(100% - 36px)}
- .top{gap:8px;padding:10px 0 46px}.logo{width:104px;height:31px}.btn.sm{padding:9px 15px 12px;font-size:18.5px}.emb{width:78px}
- .side{justify-content:flex-start}.side:last-child{justify-content:flex-end}.top nav{position:absolute;bottom:0;left:0;width:50%;gap:0;justify-content:space-around}.side:last-child nav{left:50%}.top nav a{font-size:18px;padding:10px 0}
- .hero{min-height:0;padding-top:134px}.bar.min .top{padding:5px 0}.bar.min .emb{width:46px}.bar.min .logo{width:104px;height:31px}.bar.min .btn{padding:6px 14px 9px;font-size:18px}.bar .top nav{transition:opacity .25s,visibility .25s}.bar.min:not(.up) .top nav{opacity:0;visibility:hidden}.bar.min.up .top{padding-bottom:40px}.first{display:block;padding:26px 0 0}
+ .top{gap:8px;padding:10px 0 8px}.logo{width:104px;height:31px}.btn.sm{padding:9px 15px 12px;font-size:18.5px}.emb{width:78px}
+ .side{justify-content:flex-start}.side:last-child{justify-content:flex-end}.top nav,.emb{display:none!important}
+ .mbtn{display:flex;align-items:center;gap:7px;padding:0 4px;color:var(--gold);cursor:pointer;-webkit-tap-highlight-color:transparent}.mbtn span{width:66px;aspect-ratio:1;background:url(img/lino/drum.webp?v=5) 0 0/300% 100% no-repeat;transition:width .35s var(--ease)}.bar.min .mbtn span{width:50px}.mbtn.hit span{animation:hit .5s}
+ .mbtn svg{width:27px;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round}.mbtn path{transform-origin:15px 13px;transition:transform .35s var(--ease),opacity .2s}.mbtn[aria-expanded=true] path:nth-child(1){transform:translateY(8px) rotate(45deg)}.mbtn[aria-expanded=true] path:nth-child(2){opacity:0}.mbtn[aria-expanded=true] path:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+ .menu{position:fixed;z-index:19;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(20px,4.500vh,40px);padding:84px 18px 40px;background:#040404;overflow:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.menu.open{opacity:1;visibility:visible}
+ .menu::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:118vw;aspect-ratio:1;translate:-50% -50%;background:url(img/lino/drum.webp?v=5) 0 0/300% 100% no-repeat;opacity:.07}
+ .menu nav{display:flex;flex-direction:column;align-items:center;gap:clamp(4px,1.500vh,14px)}.menu nav a{padding:8px 20px;font:400 clamp(34px,10.500vw,50px)/1.1 var(--vine);text-decoration:none;transform:translateY(18px);opacity:0;transition:transform .5s var(--ease),opacity .4s,color .2s}.menu.open nav a{transform:none;opacity:1}.menu nav a:active{color:var(--gold)}.menu.open nav a:nth-child(2){transition-delay:.06s}.menu.open nav a:nth-child(3){transition-delay:.12s}.menu.open nav a:nth-child(4){transition-delay:.18s}
+ .menu .btn{width:100%;max-width:400px;padding-inline:12px;font-size:24px}.bar.lock{background:#040404}
+ .hero{min-height:0;padding-top:88px}.bar.min .top{padding:5px 0}.bar.min .emb{width:46px}.bar.min .logo{width:104px;height:31px}.bar.min .btn{padding:6px 14px 9px;font-size:18px}.first{display:block;padding:26px 0 0}
  h1{font-size:clamp(60px,19.6vw,124px)}.first .sub{margin:28px 0 26px;font-size:21px}
  .first .sub{font-size:24px!important}.first .sub,.say p{filter:none!important}.first .btn{width:100%;padding-inline:12px;font-size:24px}.box h2.vine{font-size:29px}.box .btn{margin:7px 4px}
  .who{position:relative;right:auto;bottom:auto;left:50%;translate:-50% 0;width:118vw;margin-top:34px}.sergiy{-webkit-mask:linear-gradient(#040404 74%,transparent 98%);mask:linear-gradient(#040404 74%,transparent 98%)}
  .mind{height:auto;padding:78px 0 0}.mind>.w{height:auto}.hd{position:static;width:auto}.hd br{display:none}.mind h2.vine{white-space:normal;font-size:clamp(33px,9.6vw,60px)}.say{font-size:21.5px;gap:0 14px}.say br{display:none}.say .quiet{font-size:1.2em}.say svg{width:58px}
  .th{white-space:normal;max-width:6.6em;line-height:1.25}.sky{position:relative;top:0;width:100%;height:290px;margin-top:8px}.drum{height:122px;bottom:36px}.rise{height:160px;top:4px}.cap{font-size:20px}
  .pit{position:relative;width:100%;height:290px;margin-top:-290px;top:0}.th{font-size:15.5px}.th:nth-child(n+5){display:none}.th:nth-child(1){left:0!important;top:14%!important}.th:nth-child(2){left:auto!important;right:2px;top:7%!important}.th:nth-child(3){left:auto!important;right:0;top:42%!important}.th:nth-child(4){left:0!important;top:52%!important}
- .stairs{position:relative;grid-template-columns:1fr;margin-top:10px}.stairs li{height:auto;padding:18px 14px 26px 16px;gap:0 14px}.stairs li:nth-child(2){margin-left:5%}.stairs li:nth-child(3){margin-left:10%;padding-bottom:60px}.stairs li:hover{transform:none}.stairs li::before{inset:0 -40px 0 0}.stairs li:last-child::before{right:-40px}.stairs li::after{display:none}.stairs li:last-child::after{display:block}.stairs em{font-size:46px}.stairs b{font-size:23px}.stairs p{font-size:18.5px;margin-top:6px}
- .shape{-webkit-mask-image:url(img/lino/tree-tall.webp);mask-image:url(img/lino/tree-tall.webp)}.tree{-webkit-mask-image:linear-gradient(transparent,#040404 12%,#040404 94%,transparent);mask-image:linear-gradient(transparent,#040404 12%,#040404 94%,transparent)}.tree::after{background:rgba(4,4,4,.35)}
- .kinsec{height:auto}.tw{padding:78px 0 60px}.ttl,.card,.end{position:relative;inset:auto!important;translate:none}.ttl h2{white-space:normal;font-size:clamp(33px,9.6vw,60px)}.ttl p{font-size:21.5px}.card{width:91%;margin-top:150px;padding:20px 20px 22px}.card.boughs,.card.roots{margin-left:9%}.card h3{font-size:31px}.card b,.card p{font-size:19px}.card ul{font-size:18.5px;gap:10px;margin-top:14px}.card .no{font-size:76px;right:22px}.card:hover{transform:none}.end{width:100%;margin-top:64px}.end p{font-size:22px}.end .btn{width:100%;padding-inline:12px;font-size:24px}
+ .stairs{position:relative;grid-template-columns:1fr;gap:14px;margin-top:10px;padding-bottom:56px}.stairs li{height:auto;padding:18px 16px 22px;gap:0 14px}.stairs li:hover{transform:none}.stairs li::before,.stairs li:last-child::before{inset:0;border-width:4px}.stairs li::after{display:none}.stairs em{font-size:46px}.stairs b{font-size:23px}.stairs p{font-size:18.5px;margin-top:6px}
+ .shape{-webkit-mask-image:url(img/lino/tree-tall-a.webp);mask-image:url(img/lino/tree-tall-a.webp)}.tree{-webkit-mask-image:linear-gradient(transparent,#040404 12%,#040404 94%,transparent);mask-image:linear-gradient(transparent,#040404 12%,#040404 94%,transparent)}.tree::after{background:rgba(4,4,4,.35)}
+ .kinsec{height:auto}.tw{padding:78px 0 60px}.ttl,.card,.end{position:relative;inset:auto!important;translate:none}.ttl h2{white-space:normal;font-size:clamp(33px,9.6vw,60px)}.ttl p{font-size:21.5px}.card{width:100%;margin-top:136px;padding:20px 20px 22px}.card h3{font-size:31px}.card b,.card p{font-size:19px}.card ul{font-size:18.5px;gap:10px;margin-top:14px}.card .no{font-size:76px;right:22px}.card:hover{transform:none}.end{width:100%;margin-top:64px}.end p{font-size:22px}.end .btn{width:100%;padding-inline:12px;font-size:24px}
 }
-@media(max-width:900px){.about{height:auto}.mos{display:flex;flex-direction:column;gap:34px;padding:78px 0 64px}.me{display:contents}.me>div:last-child{order:3}.me h2.vine{white-space:normal;font-size:clamp(33px,9.6vw,60px)}.me .in{font-size:21px}.film{width:100%;max-width:420px;height:auto;aspect-ratio:9/16;align-self:center}.film button b{font-size:26px}.film button svg{width:84px}.side2{padding:0;gap:26px}.side2 blockquote{font-size:33px}.fitc.yes{margin:0 7% 0 0}.fitc.no2{margin:44px 0 0 7%}.fitc h3,.me h3{font-size:min(27px,6.7vw)}.fitc p{font-size:19px}.owl2{width:72px}.revs{--rh:270px;margin:-64px -18px 0;padding:70px 18px 8px}.rev{width:152px;scroll-margin-left:18px}.rh{gap:6px}.rh h3{font-size:min(25px,6.5vw)!important}.ar{gap:0}.ar button{width:40px}.ar svg{width:28px}.pic .box{gap:2px}.pic .go{width:40px}.wood .moon{width:120px;top:20px;right:-26px;opacity:.5}.wood .s1,.wood .moon{display:none}.wood .s2,.wood .s3{height:720px}}
+@media(max-width:900px){.about{height:auto}.mos{display:flex;flex-direction:column;gap:34px;padding:78px 0 64px}.me{display:contents}.me>div:last-child{order:3}.me h2.vine{white-space:normal;font-size:clamp(33px,9.6vw,60px)}.me .in{font-size:21px}.film{width:100%;max-width:420px;height:auto;aspect-ratio:9/16;align-self:center}.film button b{font-size:26px}.film button svg{width:84px}.side2{padding:0;gap:16px}.side2 blockquote{margin-bottom:10px}.side2 blockquote{font-size:33px}.fitc.yes,.fitc.no2{margin:0}.fitc h3,.me h3{font-size:min(27px,6.7vw)}.fitc p{font-size:19px}.owl2{width:72px}.revs{--rh:270px;margin:-64px -18px 0;padding:70px 18px 8px}.rev{width:152px;scroll-margin-left:18px}.rh{gap:6px}.rh h3{font-size:min(25px,6.5vw)!important}.ar{gap:0}.ar button{width:40px}.ar svg{width:28px}.pic .box{gap:2px}.pic .go{width:40px}.wood .moon{width:120px;top:20px;right:-26px;opacity:.5}.wood .s1,.wood .moon{display:none}.wood .s2,.wood .s3{height:720px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
@@ -240,9 +248,11 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   <header class="w top">
     <div class="side"><a class="logo" href="#hero" aria-label="Шугай, на початок"><span class="a"></span></a><nav aria-label="Меню"><a href="#mind">Питання</a><a href="#kinsec">Дерево</a></nav></div>
     <a class="emb" href="#hero" aria-label="Шугай, на початок"></a>
+    <button class="mbtn" id="mbtn" aria-label="Меню" aria-expanded="false" aria-controls="menu"><span></span><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M3 5C10 4 18 6 27 4.5"/><path d="M3 13C11 12 19 14 27 13"/><path d="M3 21C9 22 18 20 27 21.5"/></svg></button>
     <div class="side"><nav aria-label="Меню, продовження"><a href="#about">Про мене</a><a href="#talk" data-open>Контакти</a></nav><button class="btn sm" data-open>Написати</button></div>
   </header>
 </div>
+<div class="menu" id="menu"><nav aria-label="Меню сайту"><a href="#mind">Питання</a><a href="#kinsec">Дерево</a><a href="#about">Про мене</a><a href="#talk" data-open>Контакти</a></nav><button class="btn" data-open>Домовитись про розмову</button></div>
 <section class="hero" id="hero" data-track="Перший екран">
   <div class="w first">
     <h1 class="vine">Досить <br>ходити <br>по колу</h1>
@@ -301,7 +311,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
     <div class="side2">
       <blockquote>Маєш тільки те, в&nbsp;що ти віриш</blockquote>
       <div class="fitc yes"><h3>Приходь, якщо</h3><p>втрачаєш рівновагу чи надію. Або зовні все ніби добре, а&nbsp;всередині відчуваєш, що так далі не&nbsp;хочеш.</p></div>
-      <div class="fitc no2"><h3>Не&nbsp;візьмусь, якщо</h3><p>ти не&nbsp;хочеш брати відповідальність за&nbsp;себе. Я&nbsp;допоможу побачити дорогу, але йти нею маєш ти.</p></div>
+      <div class="fitc no2"><h3>Не&nbsp;візьмусь, якщо</h3><p>ти не&nbsp;хочеш брати відповідальність за&nbsp;себе. Я&nbsp;допоможу побачити дорогу, але йти нею маєш ти.</p><p>Або шукаєш діагноз: це до&nbsp;лікаря, тут я&nbsp;не&nbsp;допоможу.</p></div>
     </div>
   </div>
 </section>
@@ -324,7 +334,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   // світло на першому екрані йде за мишкою
   let tx = .68, ty = .4, x = .68, y = .4, last = -1e9;
   // хедер: стискається, щойно зрушили; на телефоні пункти меню вертаються, коли гортають угору
-  const bar = $("#bar"); let y0 = scrollY; const slide = () => { const y = scrollY; bar.classList.toggle("min", y > 30); if (Math.abs(y - y0) > 6) { bar.classList.toggle("up", y < y0); y0 = y; } }; addEventListener("scroll", slide, { passive: true }); slide();
+  const bar = $("#bar"); const slide = () => { const y = scrollY; bar.classList.toggle("min", y > 30); }; addEventListener("scroll", slide, { passive: true }); slide();
   hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; last = performance.now(); }, { passive: true });
   const put = () => { light.style.transform = `translate(${x * hero.clientWidth}px,${y * hero.clientHeight}px)`; };
   if (still) put(); else (function loop(n) { if (n - last > 3500) { tx = .66 + .16 * Math.sin(n / 3100); ty = .42 + .14 * Math.cos(n / 2300); } x += (tx - x) * .06; y += (ty - y) * .06; if (scrollY < hero.clientHeight) put(); requestAnimationFrame(loop); })(0);
@@ -431,6 +441,10 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   revs.addEventListener("scroll", edge, { passive: true }); new ResizeObserver(edge).observe(revs); edge();
   const show = i => { at = (i + rv.length) % rv.length; fig.replaceChildren(rv[at].querySelector("img,.ph").cloneNode(true)); }; rv.forEach((b, i) => b.onclick = () => { show(i); gL.hidden = gR.hidden = rv.length < 2; pic.showModal(); });
   gL.onclick = () => show(at - 1); gR.onclick = () => show(at + 1); pic.querySelector(".x").onclick = () => pic.close(); pic.onclick = e => { if (e.target === pic || e.target.className === "box") pic.close(); }; pic.onkeydown = e => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); };
+  // меню на телефоні
+  const mb = $("#mbtn"), menu = $("#menu"), fold = v => { mb.setAttribute("aria-expanded", v); mb.setAttribute("aria-label", v ? "Закрити меню" : "Меню"); menu.classList.toggle("open", v); bar.classList.toggle("lock", v); document.documentElement.style.overflow = v ? "hidden" : ""; };
+  mb.onclick = () => { mb.classList.remove("hit"); void mb.offsetWidth; mb.classList.add("hit"); fold(!menu.classList.contains("open")); };
+  menu.addEventListener("click", e => { if (e.target.closest("a,button")) fold(false); }); addEventListener("keydown", e => { if (e.key === "Escape") fold(false); }); matchMedia("(max-width:900px)").addEventListener("change", () => fold(false)); bar.querySelector(".logo").addEventListener("click", () => fold(false));
   // запис
   const dlg = $("#dlg"); document.querySelectorAll("[data-open]").forEach(b => b.onclick = e => { if (b.hash && $(b.hash)) return; /* є футер #talk: ведемо туди, поки нема: віконце */ e.preventDefault(); dlg.showModal(); });
   $("[data-close]").onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
