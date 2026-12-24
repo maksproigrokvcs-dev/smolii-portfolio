@@ -179,7 +179,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
 <main>
 <div class="bar" id="bar">
   <header class="w top">
-    <div class="side"><div class="logo" role="img" aria-label="Шугай"><span class="a"></span></div><nav aria-label="Меню"><a href="#mind">Питання</a><a href="#kinsec">Дерево</a></nav></div>
+    <div class="side"><a class="logo" href="#hero" aria-label="Шугай, на початок"><span class="a"></span></a><nav aria-label="Меню"><a href="#mind">Питання</a><a href="#kinsec">Дерево</a></nav></div>
     <a class="emb" href="#hero" aria-label="Шугай, на початок"></a>
     <div class="side"><nav aria-label="Меню, продовження"><a href="#about">Про мене</a><a href="#talk" data-open>Контакти</a></nav><button class="btn sm" data-open>Написати</button></div>
   </header>
@@ -294,7 +294,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   };
   document.fonts.load('400 100px "Ruslan Display"', "Досить").then(() => new Promise(r => document.readyState === "complete" ? r() : addEventListener("load", r))).then(() => document.querySelectorAll(".vine").forEach(el => vine(el, el.tagName === "H1" ? 900 : 350)));
   // запис
-  const dlg = $("#dlg"); document.querySelectorAll("[data-open]").forEach(b => b.onclick = e => { e.preventDefault(); dlg.showModal(); });
+  const dlg = $("#dlg"); document.querySelectorAll("[data-open]").forEach(b => b.onclick = e => { if (b.hash && $(b.hash)) return; /* є футер #talk: ведемо туди, поки нема: віконце */ e.preventDefault(); dlg.showModal(); });
   $("[data-close]").onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
 })();
 </script>
