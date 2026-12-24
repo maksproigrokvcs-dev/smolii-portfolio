@@ -39,21 +39,24 @@ h3{font:400 clamp(20px,1.8vw,25px)/1.15 var(--cut)}
 .mark{position:relative;width:62px;height:62px;margin:-4px 0 -4px -8px;flex:none}.mark .a{inset:0;width:100%;--r:1;--i:url(img/lino/sign.webp)}
 .logo{margin-right:auto;margin-left:-4px;display:block;width:150px;height:44px;position:relative}
 .logo .a{inset:0;width:100%;--r:1600/472;--i:url(img/lino/word.webp)}
-.first{z-index:6;flex:1;display:grid;align-content:center;padding:34px 0 30px;pointer-events:none}
+.first{z-index:6;flex:1;display:grid;align-content:center;padding:20px 0 22px;pointer-events:none}
 .first>*{pointer-events:auto;max-width:640px}
-h1{max-width:none!important;font-size:clamp(64px,min(10.4vw,15.8svh),200px)}
-.first .sub{margin:30px 0 32px;font-size:clamp(21px,1.85vw,28px);line-height:1.35;max-width:21em}
+h1{max-width:none!important;font-size:clamp(64px,min(10.4vw,13.7svh),176px)}
+.first .sub{margin:26px 0 28px;font-size:clamp(21px,1.75vw,28px);line-height:1.35;max-width:21em}
 .first .btn{justify-self:start}
 /* заголовки, які обростають гілками: літери лишаються текстом, гілки малює скрипт */
 .vine{position:relative;width:fit-content;font-family:var(--vine);font-weight:400;line-height:1;letter-spacing:.012em}h1.vine{line-height:.9}
 .vine canvas{position:absolute;z-index:1;pointer-events:none;max-width:none}
 .mind h2.vine{font-size:clamp(38px,4.7vw,84px);line-height:1.02}.fit h3.vine{font-size:clamp(30px,2.7vw,46px)}.box h2.vine{font-family:var(--vine);font-size:34px;text-align:center;margin-inline:auto}
-.pts{list-style:none;display:flex;flex-wrap:wrap;gap:16px 26px;margin-top:32px;max-width:min(560px,42vw)!important}
-.pts li{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.25}
-.pts svg{flex:none;width:34px;height:34px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;filter:url(#cut)}
-.pts b{display:block;font-weight:600}
-.pts span span{color:#cfcfcf}
-.who{position:absolute;z-index:1;isolation:isolate;aspect-ratio:900/700;right:max(-9vw,calc(50% - 1130px));bottom:0;width:min(62vw,calc((100svh - 100px)*1.26),1360px);animation:come 1.3s .15s var(--ease) both}
+.fine{margin-top:20px;font-size:clamp(15px,1.15vw,20px);color:#cfcfcf}
+/* що людина отримає */
+.gets{list-style:none;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:28px}
+.gets li{position:relative;isolation:isolate;display:flex;gap:18px;align-items:flex-start;padding:24px 24px 25px;animation:up .8s calc(.45s + var(--n,0)*.12s) var(--ease) both;transition:translate .4s var(--ease)}.gets li:nth-child(2){--n:1}.gets li:nth-child(3){--n:2}
+.gets li::before{content:"";position:absolute;z-index:-1;inset:0;background:#0b0a08;border:3px solid #fff;filter:url(#cut);transition:border-color .25s}
+.gets svg{flex:none;width:52px;height:52px;fill:none;stroke:var(--gold);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;filter:url(#cut);transition:transform .5s var(--ease)}
+.gets b{display:block;font:400 clamp(19px,1.5vw,27px)/1.15 var(--cut);margin-bottom:8px}.gets span{display:block;font-size:clamp(16px,1.12vw,20px);line-height:1.4;text-wrap:pretty}
+.gets li:hover{translate:0 -6px}.gets li:hover::before{border-color:var(--gold)}.gets li:hover svg{transform:rotate(-8deg) scale(1.14)}
+.who{position:absolute;z-index:1;isolation:isolate;aspect-ratio:900/700;--pw:min(62vw,calc((min(100svh,1240px) - 200px)*1.26),1240px);right:calc(var(--at,35%) - var(--pw)/2);bottom:90px;width:var(--pw);animation:come 1.3s .15s var(--ease) both}
 .sergiy{position:absolute;inset:0;background:url(img/lino/sergiy.webp) 0 0/300% 100% no-repeat;-webkit-mask:linear-gradient(90deg,transparent 4%,#000 30%,#000 90%,transparent 99%),linear-gradient(#000 74%,transparent 97%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 4%,#000 30%,#000 90%,transparent 99%) intersect,linear-gradient(#000 74%,transparent 97%)}
 @keyframes come{from{opacity:0;transform:translateX(7%)}}
 .first>*{animation:up .8s var(--dl,0s) var(--ease) both}
@@ -139,11 +142,12 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
 
 @media(min-width:1600px){
  body{font-size:22px}.btn{font-size:24px;padding:24px 42px 23px}.btn.sm{font-size:19px;padding:17px 26px 16px}.mark{width:78px;height:78px}.logo{width:190px;height:56px}
- .first .sub{font-size:31px}.pts{gap:20px 34px;max-width:min(760px,44vw)!important}.pts li{font-size:18px;gap:13px}.pts svg{width:42px;height:42px}
+ .first .sub{font-size:31px}.first>*{max-width:720px}.gets{gap:28px}.gets li{padding:30px 30px 31px}.gets svg{width:64px;height:64px}
  .mg{gap:100px}.qs{max-width:760px;gap:18px}.qs button{padding:23px 32px 22px}.qs i{font-size:21px}.qs b{font-size:31px}.fit div{font-size:23px;padding-left:112px}.fit svg{width:84px;height:84px}
  .card{width:500px;padding:32px 36px 34px}.lv b{font-size:21px}.card p{font-size:20px}.lv ul{font-size:19px}.lv h3{font-size:44px}.ttl p{font-size:25px}.tw{height:2300px}
 }
-@media(min-width:901px) and (max-height:820px){.first{padding:16px 0 18px}.first .sub{margin:20px 0 24px}.pts{margin-top:22px;gap:12px 26px}.first .btn{padding:16px 34px 15px}}
+@media(min-width:901px) and (max-height:820px){.first{padding:16px 0 18px}.first .sub{margin:20px 0 24px}.fine{margin-top:14px}.first .btn{padding:16px 34px 15px}.gets{padding-bottom:22px}.gets li{padding:17px 20px 18px}}
+@media(min-width:901px) and (max-width:1200px){.who{--at:27%}.gets li{padding:18px 16px;gap:12px}.gets svg{width:40px;height:40px}}
 @media(max-width:900px){
  body{font-size:18px}.w{width:calc(100% - 36px)}
  .top{padding:14px 0;gap:10px}.mark{width:48px;height:48px;margin:-3px 0 -3px -6px}.logo{width:112px;height:33px}.btn.sm{padding:12px 15px 11px;font-size:15px}
@@ -151,8 +155,8 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
  .hero{min-height:0}.first{display:block;padding:26px 0 0}
  h1{font-size:clamp(60px,19.6vw,124px)}.first .sub{margin:28px 0 26px;font-size:21px}
  .first .btn{width:100%;padding-inline:12px;font-size:18px}.fit h3.vine{font-size:min(6.1vw,34px)}.box h2.vine{font-size:29px}.box .btn{margin:7px 4px}
- .pts{max-width:none!important;margin-top:28px;display:grid;gap:14px}
- .who{position:relative;right:auto;bottom:auto;left:50%;translate:-50% 0;width:118vw;margin-top:84px}.sergiy{-webkit-mask:linear-gradient(#000 74%,transparent 98%);mask:linear-gradient(#000 74%,transparent 98%)}
+ .fine{font-size:16px;text-align:center}.gets{grid-template-columns:1fr;gap:16px;margin-top:-34px;padding-bottom:56px;order:3}.gets b{font-size:20px}.gets span{font-size:16.5px}
+ .who{position:relative;right:auto;bottom:auto;left:50%;translate:-50% 0;width:118vw;margin-top:34px}.sergiy{-webkit-mask:linear-gradient(#000 74%,transparent 98%);mask:linear-gradient(#000 74%,transparent 98%)}
  .mind{padding:64px 0 60px}.mg,.fit{grid-template-columns:1fr;gap:54px}.fit{gap:38px;margin-top:84px}.fit div{padding-left:70px;font-size:18px}.fit svg{width:50px;height:50px}
  .sky{justify-self:center;max-width:430px;margin-top:20px}.sky{--tx:.86}.th{font-size:13.5px}.th:nth-child(5),.th:nth-child(8){display:none}
  .shape{-webkit-mask-image:url(img/lino/tree-tall.webp);mask-image:url(img/lino/tree-tall.webp)}.tree{-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}
@@ -176,57 +180,19 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   </header>
   <div class="w first">
     <h1 class="vine">Досить <br>ходити <br>по колу</h1>
-    <p class="sub" style="--dl:.12s">Я Смолій Сергій. Допоможу побачити, що тебе тримає, і зробити перший крок.</p>
+    <p class="sub" style="--dl:.12s">Запишись до мене на розмову й отримай ясність, з чого почати зміни.</p>
     <button class="btn" style="--dl:.24s" data-open>Домовитись про розмову</button>
-    <ul class="pts" style="--dl:.36s">
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 45V22M24 33L14 24M24 29L34 19M24 45L15 47M24 45L33 47"/><path d="M24 26C9 28 6 14 14 9C18 1 31 1 34 9C43 14 39 28 24 26Z"/></svg><span><b>Одна розмова</b><span>здебільшого її досить</span></span></li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 44C10 26 20 10 41 4C42 24 32 38 14 38M8 44C16 34 24 24 33 14M20 29L19 18M26 22L36 23"/></svg><span><b>Відповім за годину</b><span>Telegram, Viber, дзвінок</span></span></li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="11"/><path d="M24 3V8M24 40V45M3 24H8M40 24H45M9 9L13 13M35 35L39 39M39 9L35 13M13 35L9 39"/></svg><span><b>2 000 – 5 000 грн</b><span>платиш після розмови</span></span></li>
-    </ul>
+    <p class="fine" style="--dl:.36s">2 000 – 5 000 грн, платиш після розмови.</p>
   </div>
+  <ul class="w gets">
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 45V22M24 33L14 24M24 29L34 19M24 45L15 47M24 45L33 47"/><path d="M24 26C9 28 6 14 14 9C18 1 31 1 34 9C43 14 39 28 24 26Z"/></svg><div><b>Побачиш причину</b><span>Дійдемо до кореня: що саме не дає тобі рухатись далі.</span></div></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 44C10 26 20 10 41 4C42 24 32 38 14 38M8 44C16 34 24 24 33 14M20 29L19 18M26 22L36 23"/></svg><div><b>Знатимеш перший крок</b><span>Підеш із розумінням, що робити, а не з новими сумнівами.</span></div></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="11"/><path d="M24 3V8M24 40V45M3 24H8M40 24H45M9 9L13 13M35 35L39 39M39 9L35 13M13 35L9 39"/></svg><div><b>Відчуєш легкість</b><span>І впевненість, що можеш спертися на себе.</span></div></li>
+  </ul>
   <div class="who"><div class="sergiy" role="img" aria-label="Смолій Сергій, гравюра"></div></div>
   <div class="light" id="light"></div>
 </section>
 
-<section class="mind" id="mind">
-  <div class="w">
-    <div class="mg">
-      <div>
-        <h2 class="vine">Коли думок забагато, під ногами наче прірва</h2>
-        <p class="say">Крутиш у голові те саме, а відповіді немає. З цього місця важко зробити крок самотужки. Ось із чим до мене приходять найчастіше.</p>
-        <ul class="qs" id="qs">
-          <li class="on"><button aria-expanded="true"><b>Як з цього вийти?</b><span><i>Спершу зупинимось і подивимось, де ти зараз. Коли видно, що саме тебе тримає, видно й вихід.</i></span></button></li>
-          <li><button aria-expanded="false"><b>Як правильно вчинити?</b><span><i>Рішення за тебе я не прийму. Допоможу почути, чого хочеш саме ти, а не твій страх чи чужі голоси.</i></span></button></li>
-          <li><button aria-expanded="false"><b>Що мені робити?</b><span><i>З розмови ти підеш із розумінням, який крок зробити першим.</i></span></button></li>
-        </ul>
-        <button class="btn mb" data-open>Домовитись про розмову</button>
-      </div>
-      <div class="sky" id="sky">
-        <p class="quiet">Тихо. Тепер можна почути себе.</p>
-        <div class="rise" aria-hidden="true"><span class="a sun"></span></div>
-        <div id="ths" aria-hidden="true"></div>
-        <button class="drum" id="drum"><span class="a"></span><span class="cap">Вдар у бубен</span></button>
-      </div>
-    </div>
-    <div class="fit">
-      <div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M33 4C36 18 52 24 51 41C50 54 42 60 32 60C21 60 13 53 13 41C13 32 19 28 21 19C26 23 27 28 27 32C32 26 34 16 33 4ZM32 60C25 55 26 47 33 40C39 47 39 55 32 60"/></svg><h3 class="vine">Приходь, якщо</h3><p>втрачаєш рівновагу чи надію. Або зовні все ніби добре, а всередині відчуваєш, що так далі не хочеш.</p></div>
-      <div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 12L54 54M52 10L12 55M18 8L22 14M46 58L42 52"/></svg><h3 class="vine">Не візьмусь, якщо</h3><p>ти не хочеш брати відповідальність за себе. Я допоможу побачити дорогу, але йти нею маєш ти.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="kinsec" id="kinsec">
-  <div class="tree" aria-hidden="true"><div class="shape"><div class="gold" id="gold"></div></div></div>
-  <canvas class="braid" id="braid" aria-hidden="true"></canvas><div class="spark" id="spark" aria-hidden="true"></div>
-  <div class="w tw">
-    <div class="lv ttl"><h2>Людина як дерево</h2><p>Гортай і дивись, де зараз болить.</p></div>
-    <div class="lv card crown"><h3>Крона</h3><b>слова і думки</b><p>Те, що видно зовні: як ти говориш, у що віриш, скільки дозволяєш собі відпочинку й достатку.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7719191384573365512" target="_blank" rel="noopener">Чи ти чуєш себе, що ти говориш?</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7707620982034337045" target="_blank" rel="noopener">Чи бувають випадковості?</a></li></ul></div>
-    <div class="lv card boughs"><h3>Гілки</h3><b>стосунки і вибір</b><p>Куди ти тягнешся і з ким поруч ростеш. Кохання, зрада, самотність, рішення, які страшно прийняти.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7705329474333707540" target="_blank" rel="noopener">Чи можливо бути щасливим після зради?</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7676738248927923476" target="_blank" rel="noopener">Сильна жінка і слабкий чоловік</a></li></ul></div>
-    <div class="lv card trunk"><h3>Стовбур</h3><b>опора в собі</b><p>Те, що тримає, коли хитає. Самоцінність, спокій і відповідальність за власне життя.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7718358136075160840" target="_blank" rel="noopener">Тільки ти в праві собі допомогти</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7716187242590391570" target="_blank" rel="noopener">Чи ти зраджуєш собі?</a></li></ul></div>
-    <div class="lv card roots"><h3>Коріння</h3><b>рід і сім’я</b><p>Те, чого не видно, але воно живить усе інше. Батьки, діти, рід, з якого ти вийшов.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7703292746575957269" target="_blank" rel="noopener">Моя сім’я моя фортеця</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7703560068490480916" target="_blank" rel="noopener">Батьки, діти, жінка або чоловік</a></li></ul></div>
-    <div class="lv end"><p>Знаєш, де болить? Почнемо звідти.</p><button class="btn" data-open>Домовитись про розмову</button></div>
-  </div>
-</section>
 </main>
 
 <dialog id="dlg" aria-labelledby="dt"><div class="box">
@@ -247,65 +213,6 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; last = performance.now(); }, { passive: true });
   const put = () => { light.style.transform = `translate(${x * hero.clientWidth}px,${y * hero.clientHeight}px)`; };
   if (still) put(); else (function loop(n) { if (n - last > 3500) { tx = .66 + .16 * Math.sin(n / 3100); ty = .42 + .14 * Math.cos(n / 2300); } x += (tx - x) * .06; y += (ty - y) * .06; if (scrollY < hero.clientHeight) put(); requestAnimationFrame(loop); })(0);
-  // питання: наводиш або торкаєшся, і видно відповідь
-  const qs = [...document.querySelectorAll("#qs li")], open = li => qs.forEach(l => { const s = l === li; l.classList.toggle("on", s); l.firstElementChild.setAttribute("aria-expanded", s); });
-  qs.forEach(l => { l.firstElementChild.onclick = () => open(l); l.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") open(l); }); });
-  // думки навколо голови; кожен удар розганяє частину, і сонце піднімається
-  const mind = $("#mind"), sky = $("#sky"), d = $("#drum"), T = [["а якщо не вийде?", 2, 9], ["чому знову я?", 62, 3], ["треба було інакше", 54, 21], ["що скажуть люди?", -3, 27], ["я так більше не можу", 27, 14], ["а раптом пошкодую?", 58, 38], ["уже запізно", 4, 43], ["нікому не розкажу", 24, 33]];
-  $("#ths").innerHTML = T.map((t, i) => `<span class="th" style="left:calc(${t[1]}% * var(--tx,1));top:${t[2]}%;--t:${(3.4 + R() * 2.6).toFixed(1)}s;--gx:${(t[1] - 30) * 5}px;--gy:-${60 + i * 12}px">${t[0]}</span>`).join("");
-  const th = [...document.querySelectorAll(".th")]; let n = 0, ac;
-  const level = () => { mind.style.setProperty("--k", (n / 3).toFixed(2)); th.forEach((e, i) => e.classList.toggle("gone", i < Math.ceil(n * T.length / 3))); sky.classList.toggle("done", n >= 3); };
-  const sound = () => { try { ac = ac || new (window.AudioContext || webkitAudioContext)(); ac.resume(); const t = ac.currentTime + .01, hit = (f0, f1, v, len) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + .16); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len); }; hit(128, 64, .6, 1.5); hit(205, 124, .16, .7); } catch (e) {} };
-  const beat = () => { if (n < 3) { n++; level(); } if (still) return; d.classList.remove("hit"); void d.offsetWidth; d.classList.add("hit"); const w = document.createElement("span"); w.className = "wave"; d.append(w); setTimeout(() => w.remove(), 1750); };
-  let tap = 0; d.onclick = () => { tap = performance.now(); sound(); beat(); };
-  // без дотику бубен тихо б'є сам, поки блок на екрані
-  setInterval(() => { const r = sky.getBoundingClientRect(); if (!document.hidden && performance.now() - tap > 4000 && r.top < innerHeight * .7 && r.bottom > innerHeight * .35) beat(); }, 5000);
-  if (still) { n = 3; level(); }
-  // дерево роду: світло плавно спускається разом із прокруткою, тексти з'являються, коли воно до них дійшло
-  // косичка: три пасма вздовж шляху заголовок → крона → гілки → стовбур → коріння → запис
-  const cv = $("#braid"), spark = $("#spark"), cx = cv.getContext("2d"), tw = $(".tw"), STEP = 3;
-  let P = [], lit = 0, leaves = [], stops = [], K = {};
-  const curve = raw => (a, b, c, d, r, side, hid, from = .2) => { const n = 400; for (let i = 0; i < n; i++) { const t = i / n, u = 1 - t, f = j => u * u * u * a[j] + 3 * u * u * t * b[j] + 3 * u * t * t * c[j] + t * t * t * d[j], g = j => 3 * u * u * (b[j] - a[j]) + 6 * u * t * (c[j] - b[j]) + 3 * t * t * (d[j] - c[j]);
-      let x = f(0), y = f(1); if (r) { let gx = g(0), gy = g(1); const l = Math.hypot(gx, gy) || 1; gx /= l; gy /= l; const v = Math.max(0, Math.min(1, (t - from) / .6)), th = 2 * Math.PI * v * v * (3 - 2 * v), q = r * side; x += gx * r * Math.sin(th) - gy * q * (1 - Math.cos(th)); y += gy * r * Math.sin(th) + gx * q * (1 - Math.cos(th)); }
-      raw.push([x, y, hid]); } };
-  const even = raw => { const out = []; let px = raw[0], acc = 0; out.push([...px]); for (const q of raw) { let d = Math.hypot(q[0] - px[0], q[1] - px[1]); while (acc + d >= STEP) { const t = (STEP - acc) / d; px = [px[0] + (q[0] - px[0]) * t, px[1] + (q[1] - px[1]) * t]; out.push([px[0], px[1], q[2]]); d = Math.hypot(q[0] - px[0], q[1] - px[1]); acc = 0; } acc += d; px = q; }
-    const N = out.length; let top = 0; return out.map((q, i) => { const a = out[Math.max(0, i - 2)], b = out[Math.min(N - 1, i + 2)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, e = Math.min(1, i / 34, (N - 1 - i) / 60); top = Math.max(top, q[1]); return { x: q[0], y: q[1], nx: -(b[1] - a[1]) / l, ny: (b[0] - a[0]) / l, hid: q[2], top, e: Math.max(.12, e) }; }); };
-  const leaf = (q, side, c, m, K) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), an = Math.atan2(q.ny * side, q.nx * side) * 180 / Math.PI - side * 38; s.setAttribute("viewBox", "0 0 46 24"); s.setAttribute("class", "leaf" + (c % 3 ? "" : " pale")); s.setAttribute("aria-hidden", "true"); s.innerHTML = '<path d="M2 12C10 1 27 0 44 11C29 24 11 23 2 12Z"/><path d="M4 12L34 11.6M14 11.8l6-5M22 11.7l6-4M15 12l6 5M23 12l6 4" fill="none" stroke-width="2"/>';
-      s.style.cssText = `left:${q.x + q.nx * side * K.a}px;top:${q.y + q.ny * side * K.a}px;--a:${an.toFixed(0)}deg;--z:${(m ? .8 : 1.05) + (c % 4) * .1}`; return s; };
-  const fit = (cv, cx, box) => { const H = box.offsetHeight, W = box.offsetWidth, z = Math.min(devicePixelRatio || 1, 2, Math.sqrt(14e6 / (W * H))); cv.width = W * z; cv.height = H * z; cv.style.width = W + "px"; cv.style.height = H + "px"; cx.setTransform(z, 0, 0, z, 0, 0); cx.lineCap = "butt"; };
-  const plan = () => {
-    const box = c => { const e = $(c); return { x: tw.offsetLeft + e.offsetLeft - (c === ".ttl" || c === ".end" ? (getComputedStyle(e).translate !== "none" ? e.offsetWidth / 2 : 0) : 0), y: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight }; };
-    const m = innerWidth <= 900, C = [".ttl", ".crown", ".boughs", ".trunk", ".roots", ".end"].map(box), raw = [];
-    K = m ? { a: 8, w: 10.5, k: 2 * Math.PI / 104 } : { a: 14, w: 17, k: 2 * Math.PI / 172 };
-    const seg = curve(raw);
-    for (let i = 0; i < 5; i++) { const A = C[i], B = C[i + 1], a = [A.x + A.w / 2, A.y + A.h + (i ? -14 : m ? 14 : 26)], left = B.x + B.w / 2 < a[0];
-      if (m) { const b = [B.x + B.w / 2, B.y + (i === 4 ? -22 : 14)], d = (b[1] - a[1]) * .5; seg(a, [a[0], a[1] + d], [b[0], b[1] - d], b, i ? 50 : 34, i % 2 ? 1 : -1); if (i < 4) { const o = [b[0], B.y + B.h - 14]; seg(b, [b[0], b[1] + 60], [o[0], o[1] - 60], o, 0, 1, 1); } }
-      else if (i < 4) { const b = [left ? B.x + B.w - 14 : B.x + 14, B.y + B.h * .55], o = [B.x + B.w / 2, B.y + B.h - 14], sx = left ? -1 : 1, D = Math.abs(b[0] - a[0]);
-        seg(a, [a[0], a[1] + Math.max(60, (b[1] - a[1]) * 1.15)], [b[0] - sx * D * .5, b[1]], b, i ? Math.min(108, D * .24) : 0, left ? 1 : -1); seg(b, [b[0] + sx * 120, b[1]], [o[0], o[1] - 90], o, 0, 1, 1); }
-      else { const b = [B.x + B.w / 2, B.y - 34]; seg(a, [a[0], a[1] + 130], [b[0] + 10, b[1] - 130], b, 0, 1); } }
-    // рівний крок уздовж шляху
-    P = even(raw); const N = P.length;
-    fit(cv, cx, ks);
-    paint(0, N - 1, 0);
-    stops = [".boughs", ".trunk", ".roots"].map((c, j) => { let n = -1; for (let i = 1; i < N; i++) if (P[i].hid && !P[i - 1].hid && ++n === j + 1) return [$(c), i - 26]; return [$(c), 0]; });
-    leaves.forEach(l => l.el.remove()); leaves = []; let side = 1, c = 0;
-    for (let i = 26; i < N - 26; i += m ? 21 : 29) { const q = P[i]; if (q.hid || P[i + 9].hid || P[i - 9].hid) continue; side = -side; c++; const s = leaf(q, side, c, m, K); ks.insertBefore(s, spark); leaves.push({ el: s, i }); }
-  };
-  const TINT = [["#8b867c", "#a8a296", "#6d6961"], ["#ffc928", "#fff3cf", "#f2a51c"]];
-  const paint = (from, to, on) => { for (let i = Math.max(1, from); i <= to; i++) { const a = P[i - 1], b = P[i], z = P[Math.max(0, i - 2)];
-    const S = [0, 1, 2].map(j => { const f = i * STEP * K.k + j * 2.0944; return [Math.sin(2 * f), j, f]; }).sort((u, v) => u[0] - v[0]);
-    const at = (q, f, o) => { const d = (Math.sin(f) * K.a + (o || 0)) * q.e; return [q.x + q.nx * d, q.y + q.ny * d]; };
-    for (const [, j, f] of S) { const d = STEP * K.k, line = (w, c, o) => { cx.beginPath(); cx.moveTo(...at(z, f - 2 * d, o)); cx.lineTo(...at(a, f - d, o)); cx.lineTo(...at(b, f, o)); cx.lineWidth = w * b.e; cx.strokeStyle = c; cx.stroke(); };
-      line(K.w + 7, "#000"); line(K.w, TINT[on][j]); if ((i + j * 9) % 27 < 17) line(1.9, "#000", K.w * .17); if ((i + j * 13) % 31 < 12) line(1.5, "#000", -K.w * .2); } } };
-  const braid = f => { let g = lit; while (g < P.length - 1 && P[g + 1].top < f) g++; if (g <= lit) { if (lit >= P.length - 1) spark.style.opacity = 0; return; }
-    const to = Math.min(g, lit + Math.min(16, Math.max(1, Math.ceil((g - lit) * .07)))); paint(lit, to, 1); lit = to; const q = P[lit]; spark.style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`; spark.style.opacity = 1; leaves.forEach(l => { if (l.i <= lit) l.el.classList.add("on"); }); };
-  const ks = $("#kinsec"), gold = $("#gold"), lv = [...document.querySelectorAll(".lv")]; let front = 0, seen = false;
-  if (still) { gold.style.transform = "none"; lv.forEach(l => l.classList.add("on")); }
-  let rz; const lay = () => { const k = P.length ? lit / (P.length - 1) : 0; plan(); lit = still ? P.length - 1 : Math.round(k * (P.length - 1)); paint(0, lit, 1); leaves.forEach(l => l.el.classList.toggle("on", l.i <= lit)); };
-  lay(); new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(lay, 150); }).observe(ks);
-  if (!still) { new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if (seen && !was) requestAnimationFrame(flow); }, { rootMargin: "20% 0px" }).observe(ks);
-    const flow = () => { const q = ks.getBoundingClientRect(), H = q.height, goal = Math.max(0, Math.min(H * 1.12, (innerHeight * .82 - q.top) * 1.12)); if (goal > front) front += Math.max(.6, (goal - front) * .045); front = Math.min(front, H * 1.12);
-      gold.style.transform = `translateY(${(front - H).toFixed(1)}px)`; lv.forEach(l => { if (!l.classList.contains("on") && front > l.offsetTop + Math.min(l.offsetHeight * .45, 160)) { const s = stops.find(s => s[0] === l); if (!s || lit >= s[1] || front > l.offsetTop + l.offsetHeight + 200) l.classList.add("on"); } }); braid(front - 40); if (seen) requestAnimationFrame(flow); }; }
   // заголовки обростають гілками: контур кожної літери стає стежкою, по ній плететься гілка з листям
   const GLY = {}, contour = ch => { // контур найбільшої частини літери, у частках кегля
     if (GLY[ch]) return GLY[ch]; const E = 150, S = 330, ox = 75, oy = 210, c = document.createElement("canvas"); c.width = c.height = S; const g = c.getContext("2d", { willReadFrequently: true }); g.font = `400 ${E}px "Ruslan Display"`; g.fillText(ch, ox, oy);
