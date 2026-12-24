@@ -15,7 +15,7 @@
 <style>
 :root{--cut:"Dela Gothic One",Impact,sans-serif;--vine:"Ruslan Display","Dela Gothic One",serif;--body:Geologica,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--gold:#ffc928}
 *{box-sizing:border-box;margin:0;padding:0}
-html{overflow-x:clip}
+html{overflow-x:clip;scroll-behavior:smooth}
 html,body{background:#000;color:#fff}
 body{font:400 19px/1.5 var(--body);font-variant-numeric:lining-nums;overflow-x:hidden}
 a{color:inherit}p,i{text-wrap:pretty}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
@@ -141,7 +141,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
 @media(min-width:1600px){
  body{font-size:22px}.btn{font-size:24px;padding:24px 42px 23px}.btn.sm{font-size:19px;padding:17px 26px 16px}.logo{width:190px;height:56px}
  .first .sub{font-size:31px}.first>*{max-width:720px}
- .mg{gap:100px}.qs{max-width:760px;gap:18px}.qs button{padding:23px 32px 22px}.qs i{font-size:21px}.qs b{font-size:31px}.fit div{font-size:23px;padding-left:112px}.fit svg{width:84px;height:84px}
+ .mg{gap:100px}.sky{max-width:760px}.qs{max-width:760px;gap:18px}.qs button{padding:23px 32px 22px}.qs i{font-size:21px}.qs b{font-size:31px}.fit div{font-size:23px;padding-left:112px}.fit svg{width:84px;height:84px}
  .card{width:500px;padding:32px 36px 34px}.lv b{font-size:21px}.card p{font-size:20px}.lv ul{font-size:19px}.lv h3{font-size:44px}.ttl p{font-size:25px}.tw{height:2300px}
 }
 @media(min-width:901px) and (max-height:820px){.first{padding:16px 0 18px}.first .sub{margin:20px 0 24px}.first .btn{padding:16px 34px 15px}}
@@ -182,6 +182,33 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   <div class="light" id="light"></div>
 </section>
 
+<section class="mind" id="mind">
+  <div class="w">
+    <div class="mg">
+      <div>
+        <h2 class="vine">Коли думок забагато, під ногами наче прірва</h2>
+        <p class="say">Крутиш у голові те саме, а відповіді немає. З цього місця важко зробити крок самотужки. Ось із чим до мене приходять найчастіше.</p>
+        <ul class="qs" id="qs">
+          <li class="on"><button aria-expanded="true"><b>Як з цього вийти?</b><span><i>Спершу зупинимось і подивимось, де ти зараз. Коли видно, що саме тебе тримає, видно й вихід.</i></span></button></li>
+          <li><button aria-expanded="false"><b>Як правильно вчинити?</b><span><i>Рішення за тебе я не прийму. Допоможу почути, чого хочеш саме ти, а не твій страх чи чужі голоси.</i></span></button></li>
+          <li><button aria-expanded="false"><b>Що мені робити?</b><span><i>З розмови ти підеш із розумінням, який крок зробити першим.</i></span></button></li>
+        </ul>
+        <button class="btn mb" data-open>Домовитись про розмову</button>
+      </div>
+      <div class="sky" id="sky">
+        <p class="quiet">Тихо. Тепер можна почути себе.</p>
+        <div class="rise" aria-hidden="true"><span class="a sun"></span></div>
+        <div id="ths" aria-hidden="true"></div>
+        <button class="drum" id="drum"><span class="a"></span><span class="cap">Вдар у бубен</span></button>
+      </div>
+    </div>
+    <div class="fit">
+      <div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M33 4C36 18 52 24 51 41C50 54 42 60 32 60C21 60 13 53 13 41C13 32 19 28 21 19C26 23 27 28 27 32C32 26 34 16 33 4ZM32 60C25 55 26 47 33 40C39 47 39 55 32 60"/></svg><h3 class="vine">Приходь, якщо</h3><p>втрачаєш рівновагу чи надію. Або зовні все ніби добре, а всередині відчуваєш, що так далі не хочеш.</p></div>
+      <div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 12L54 54M52 10L12 55M18 8L22 14M46 58L42 52"/></svg><h3 class="vine">Не візьмусь, якщо</h3><p>ти не хочеш брати відповідальність за себе. Я допоможу побачити дорогу, але йти нею маєш ти.</p></div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <dialog id="dlg" aria-labelledby="dt"><div class="box">
@@ -202,6 +229,20 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; last = performance.now(); }, { passive: true });
   const put = () => { light.style.transform = `translate(${x * hero.clientWidth}px,${y * hero.clientHeight}px)`; };
   if (still) put(); else (function loop(n) { if (n - last > 3500) { tx = .66 + .16 * Math.sin(n / 3100); ty = .42 + .14 * Math.cos(n / 2300); } x += (tx - x) * .06; y += (ty - y) * .06; if (scrollY < hero.clientHeight) put(); requestAnimationFrame(loop); })(0);
+  // питання: наводиш або торкаєшся, і видно відповідь
+  const qs = [...document.querySelectorAll("#qs li")], open = li => qs.forEach(l => { const s = l === li; l.classList.toggle("on", s); l.firstElementChild.setAttribute("aria-expanded", s); });
+  qs.forEach(l => { l.firstElementChild.onclick = () => open(l); l.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") open(l); }); });
+  // думки навколо голови; кожен удар розганяє частину, і сонце піднімається
+  const mind = $("#mind"), sky = $("#sky"), d = $("#drum"), T = [["а якщо не вийде?", 2, 9], ["чому знову я?", 62, 3], ["треба було інакше", 54, 21], ["що скажуть люди?", -3, 27], ["я так більше не можу", 27, 14], ["а раптом пошкодую?", 58, 38], ["уже запізно", 4, 43], ["нікому не розкажу", 24, 33]];
+  $("#ths").innerHTML = T.map((t, i) => `<span class="th" style="left:calc(${t[1]}% * var(--tx,1));top:${t[2]}%;--t:${(3.4 + R() * 2.6).toFixed(1)}s;--gx:${(t[1] - 30) * 5}px;--gy:-${60 + i * 12}px">${t[0]}</span>`).join("");
+  const th = [...document.querySelectorAll(".th")]; let n = 0, ac;
+  const level = () => { mind.style.setProperty("--k", (n / 3).toFixed(2)); th.forEach((e, i) => e.classList.toggle("gone", i < Math.ceil(n * T.length / 3))); sky.classList.toggle("done", n >= 3); };
+  const sound = () => { try { ac = ac || new (window.AudioContext || webkitAudioContext)(); ac.resume(); const t = ac.currentTime + .01, hit = (f0, f1, v, len) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + .16); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len); }; hit(128, 64, .6, 1.5); hit(205, 124, .16, .7); } catch (e) {} };
+  const beat = () => { if (n < 3) { n++; level(); } if (still) return; d.classList.remove("hit"); void d.offsetWidth; d.classList.add("hit"); const w = document.createElement("span"); w.className = "wave"; d.append(w); setTimeout(() => w.remove(), 1750); };
+  let tap = 0; d.onclick = () => { tap = performance.now(); sound(); beat(); };
+  // без дотику бубен тихо б'є сам, поки блок на екрані
+  setInterval(() => { const r = sky.getBoundingClientRect(); if (!document.hidden && performance.now() - tap > 4000 && r.top < innerHeight * .7 && r.bottom > innerHeight * .35) beat(); }, 5000);
+  if (still) { n = 3; level(); }
   // заголовки обростають гілками: контур кожної літери стає стежкою, по ній плететься гілка з листям
   const GLY = {}, contour = ch => { // контур найбільшої частини літери, у частках кегля
     if (GLY[ch]) return GLY[ch]; const E = 150, S = 330, ox = 75, oy = 210, c = document.createElement("canvas"); c.width = c.height = S; const g = c.getContext("2d", { willReadFrequently: true }); g.font = `400 ${E}px "Ruslan Display"`; g.fillText(ch, ox, oy);
