@@ -7,6 +7,8 @@
 
 import { json, esc, ipKey, memLimit, kvLimit, readBody, tooMany } from "../_lib.js";
 
+const CLIENTS = { shugai: "Шугай" };
+
 export async function onRequestPost({ request, env }) {
   const token = env.TELEGRAM_BOT_TOKEN;
   const chatId = env.TELEGRAM_CHAT_ID;
@@ -28,12 +30,15 @@ export async function onRequestPost({ request, env }) {
   const contact = esc(d.contact, 120);
   if (!contact) return json(400, { ok: false, error: "no_contact" });
 
+  // заявки з клієнтських сайтів, які поки лежать на smolii.pages.dev
+  const client = Object.hasOwn(CLIENTS, d.site) ? CLIENTS[d.site] : "";
+
   const lines = [
-    "🆕 <b>Нова заявка з сайту SMOLII</b>",
+    `🆕 <b>Нова заявка з сайту ${client || "SMOLII"}</b>`,
     "—",
     d.name && `👤 <b>Ім’я:</b> ${esc(d.name, 80)}`,
     `📱 <b>Контакт:</b> ${contact}`,
-    d.type && `🧩 <b>Тип сайту:</b> ${esc(d.type, 60)}`,
+    d.type && !client && `🧩 <b>Тип сайту:</b> ${esc(d.type, 60)}`,
     d.niche && `🏷 <b>Ніша:</b> ${esc(d.niche, 120)}`,
     d.speed && `⏱ <b>Терміни:</b> ${esc(d.speed, 40)}`,
     d.calc && `🧮 <b>Калькулятор:</b> ${esc(d.calc, 200)}`,
@@ -61,7 +66,7 @@ export async function onRequestPost({ request, env }) {
       const id = `l:${String(1e13 - now).padStart(13, "0")}:${crypto.randomUUID().slice(0, 8)}`;
       const lead = {
         at: now, status: "new", memo: "",
-        name: esc(d.name, 80), contact, type: esc(d.type, 60), niche: esc(d.niche, 120),
+        name: esc(d.name, 80), contact, type: client ? "Сайт " + client : esc(d.type, 60), niche: esc(d.niche, 120),
         speed: esc(d.speed, 40), calc: esc(d.calc, 200), gift: !!d.gift, note: esc(d.note, 1500), lang: esc(d.lang, 5),
       };
       await env.DB.put(id, JSON.stringify(lead));

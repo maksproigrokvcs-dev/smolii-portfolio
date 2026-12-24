@@ -205,6 +205,11 @@ dialog::backdrop{background:rgba(4,4,4,.82)}
 .box .btn{margin:0 7px}
 .box .big:hover{text-decoration:underline;text-underline-offset:8px}
 .box .x{position:absolute;right:14px;top:14px;width:44px;height:44px;font-size:24px;line-height:1}
+#ask{display:grid;gap:16px;text-align:left}#ask[hidden]{display:none}#done{padding:22px 0 6px}#dlg .x{right:6px;top:6px}#ask h2,#ask>p{text-align:center;margin-inline:auto}#ask>p{margin-top:-14px}#ask>label,legend{font-weight:700;font-size:19px;line-height:1.2}
+#ask>label input{display:block;width:100%;margin-top:7px;padding:12px 14px 13px;border:3px solid #8b867c;border-radius:0;background:#0a0907;color:#f7f4ee;font:500 22px/1.2 var(--body);transition:border-color .2s}#ask input::placeholder{color:#8b867c}#ask>label input:focus{outline:0;border-color:var(--gold)}#ask>label input.bad{border-color:#e2562f}
+fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}legend{margin-bottom:7px}fieldset label{position:relative;cursor:pointer}fieldset input{position:absolute;inset:0;opacity:0;cursor:pointer}fieldset span{display:block;padding:10px 4px 12px;text-align:center;border:3px solid #34322f;font-weight:700;font-size:19px;line-height:1.1;transition:border-color .2s,color .2s}fieldset :checked+span{border-color:var(--gold);color:var(--gold)}fieldset :focus-visible+span{outline:2px solid #f7f4ee;outline-offset:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}#ask .er{margin:0;color:#ff8a5c;font-size:18px;line-height:1.25}#ask .er:empty{display:none}#ask .btn{width:100%;margin:4px 0 0}#ask .btn:disabled{opacity:.6}.or{margin-top:18px;font-size:18px;color:#a8a296}.or a{color:#f7f4ee;white-space:nowrap}
+@media(max-height:620px){dialog#dlg{max-height:96vh;overflow:auto}}
 dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:scale(.85) rotate(-2deg);opacity:0}}
 
 @media(min-width:1600px){
@@ -229,7 +234,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
  .menu .btn{width:100%;max-width:400px;padding-inline:12px;font-size:24px}
  .hero{min-height:0;padding-top:88px}.bar.min .top{padding:10px 0 8px}.bar.min .logo{width:104px;height:31px}.bar.min .btn{padding:9px 15px 12px;font-size:18.5px}.first{display:block;padding:26px 0 0}
  h1{font-size:clamp(60px,19.6vw,124px)}.first .sub{margin:28px 0 26px;font-size:21px}
- .first .sub{font-size:24px!important}.first .sub,.say p{filter:none!important}.first .btn{width:100%;padding-inline:12px;font-size:24px}.box h2.vine{font-size:29px}.box .btn{margin:7px 4px}
+ .first .sub{font-size:24px!important}.first .sub,.say p{filter:none!important}.first .btn{width:100%;padding-inline:12px;font-size:24px}.box h2.vine{font-size:min(29px,7.2vw)}#dlg .box{padding:48px 24px 28px}.box .btn{margin:7px 4px}
  .who{position:relative;right:auto;bottom:auto;left:50%;translate:-50% 0;width:118vw;margin-top:34px}.sergiy{-webkit-mask:linear-gradient(#040404 74%,transparent 98%);mask:linear-gradient(#040404 74%,transparent 98%)}
  .mind{height:auto;padding:78px 0 0}.mind>.w{height:auto}.hd{position:static;width:auto}.hd br{display:none}.mind h2.vine{white-space:normal;font-size:clamp(33px,9.6vw,60px)}.say{font-size:21.5px;gap:0 14px}.say br{display:none}.say .quiet{font-size:1.2em}.say svg{width:58px}
  .th{white-space:normal;max-width:6.6em;line-height:1.25}.sky{position:relative;top:0;width:100%;height:290px;margin-top:8px}.drum{height:122px;bottom:36px}.rise{height:160px;top:4px}.cap{font-size:20px}
@@ -254,6 +259,14 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
 .pr .btn{display:block;width:100%;margin-top:auto;padding-inline:8px;font-size:clamp(18px,1.35vw,27px)}
 @media(min-width:901px) and (max-width:1200px){.stops h3{font-size:1.7vw}.stops p{font-size:16.5px}.pr .btn{font-size:17px}.pr p,.pr li{font-size:16.5px}}
 @media(max-width:900px){.pr{min-height:0}.road{height:auto;--b:88px}.rw{height:auto;padding:78px 0 64px}.rt,.stops,.fin{position:relative;inset:auto;width:auto;height:auto}.road h2.vine{white-space:normal;font-size:clamp(33px,9.6vw,60px)}.road h2 br{display:none}.rt p{font-size:21.5px;line-height:1.2}.stops{display:block;margin-top:120px}.stops li{display:flex;align-items:center;gap:15px;padding:0!important;min-height:112px;margin-bottom:44px}.stops .oc{flex:none}.stops h3{margin:0;font-size:min(26px,6.1vw)}.stops p{font-size:19px;margin-top:5px}.fin{margin-top:250px}.up{height:220px;width:100%}.up i{width:300px}.dawn{background:radial-gradient(circle 80vw at 50% 76%,rgba(255,190,50,.2),rgba(190,110,20,.07) 52%,transparent 76%)}.pr{padding:22px 20px 24px}.pr .sum{font-size:min(54px,13.4vw)}.pr p,.pr li{font-size:19px}.pr h3{font-size:25px;margin-top:20px}.pr .btn{font-size:23px;margin-top:8px}}
+/* футер: ліс, який уже освітило сонце */
+.foot{position:relative;isolation:isolate;overflow:clip;--fh:clamp(230px,min(21vw,38svh),460px);padding:clamp(56px,9vh,110px) 0 0}
+.fw{display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px}.foot h2.vine{font-size:clamp(38px,min(4.7vw,9.6vh),92px);line-height:1.05;white-space:nowrap}.fl p{margin-top:clamp(12px,1.8vh,22px);font-weight:700;font-size:clamp(19px,1.5vw,30px);line-height:1.2}
+.num{display:block;font:400 clamp(38px,min(4.3vw,9vh),84px)/1 var(--vine);color:var(--gold);text-decoration:none;white-space:nowrap;transition:color .2s}.num:hover{color:#f7f4ee}.go3{display:flex;gap:14px;margin-top:clamp(18px,2.8vh,34px)}.go3 .btn{flex:1;padding-inline:clamp(14px,1.5vw,34px);font-size:clamp(19px,1.35vw,27px)}
+#wood2{display:block;width:100%;height:var(--fh);margin-top:clamp(20px,4vh,54px)}
+.owl3{position:absolute;left:var(--ox);top:var(--oy);width:var(--ow);aspect-ratio:170/216;translate:-50% -96%;background:url(img/lino/owl.webp?v=5) 0 0/300% 100% no-repeat}
+.sig{display:flex;justify-content:space-between;gap:20px;padding:16px 0 22px;font-size:clamp(17px,1.05vw,21px);color:#a8a296}.sig a{color:#f7f4ee;text-underline-offset:4px;text-decoration-color:#8b867c;transition:color .2s}.sig a:hover{color:var(--gold)}
+@media(max-width:900px){.foot{--fh:210px;padding-top:64px}.fw{display:block}.foot h2.vine{white-space:normal;font-size:clamp(38px,11.6vw,72px)}.fl p{font-size:21.5px}.num{margin-top:34px;font-size:min(56px,11.9vw)}.go3{flex-wrap:wrap}.go3 .btn{font-size:23px;padding-inline:8px;flex:1 1 40%}.go3 .btn.line{flex-basis:100%}#wood2{margin-top:44px}.sig{font-size:17px;padding-bottom:26px}}
 @media(max-width:900px){.about{height:auto}.mos{display:flex;flex-direction:column;gap:34px;padding:78px 0 64px}.me{display:contents}.me>div:last-child{order:3}.me h2.vine{white-space:normal;font-size:clamp(33px,9.6vw,60px)}.me .in{font-size:21px}.film{width:100%;max-width:420px;height:auto;aspect-ratio:9/16;align-self:center}.film button b{font-size:26px}.film button svg{width:84px}.side2{padding:0;gap:16px}.side2 blockquote{margin-bottom:10px}.side2 blockquote{font-size:33px}.fitc.yes,.fitc.no2{margin:0}.fitc h3,.me h3{font-size:min(27px,6.7vw)}.fitc p{font-size:19px}.owl2{width:72px}.revs{--rh:270px;margin:-64px -18px 0;padding:70px 18px 8px}.rev{width:152px;scroll-margin-left:18px}.rh{gap:6px}.rh h3{font-size:min(25px,6.5vw)!important}.ar{gap:0}.ar button{width:40px}.ar svg{width:28px}.pic .box{gap:2px}.pic .go{width:40px}.wood .moon{width:120px;top:20px;right:-26px;opacity:.5}.wood .s1,.wood .moon{display:none}.wood .s2,.wood .s3{height:720px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -268,15 +281,15 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
     <div class="side"><a class="logo" href="#hero" aria-label="Шугай, на початок"><span class="a"></span></a><nav aria-label="Меню"><a href="#mind">Питання</a><a href="#kinsec">Дерево</a></nav></div>
     <a class="emb" href="#hero" aria-label="Шугай, на початок"></a>
     <button class="mbtn" id="mbtn" aria-label="Меню" aria-expanded="false" aria-controls="menu"><span></span><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 5C11 11 19 19 26 25M26 4C19 11 11 19 4 26"/></svg></button>
-    <div class="side"><nav aria-label="Меню, продовження"><a href="#about">Про мене</a><a href="#talk" data-open>Контакти</a></nav><button class="btn sm" data-open>Написати</button></div>
+    <div class="side"><nav aria-label="Меню, продовження"><a href="#about">Про мене</a><a href="#talk">Контакти</a></nav><a class="btn sm" href="#road">Написати</a></div>
   </header>
 </div>
-<div class="menu" id="menu"><nav aria-label="Меню сайту"><a href="#mind">Питання</a><a href="#kinsec">Дерево</a><a href="#about">Про мене</a><a href="#talk" data-open>Контакти</a></nav><button class="btn" data-open>Написати</button></div>
+<div class="menu" id="menu"><nav aria-label="Меню сайту"><a href="#mind">Питання</a><a href="#kinsec">Дерево</a><a href="#about">Про мене</a><a href="#talk">Контакти</a></nav><a class="btn" href="#road">Написати</a></div>
 <section class="hero" id="hero" data-track="Перший екран">
   <div class="w first">
     <h1 class="vine">Досить <br>ходити <br>по колу</h1>
     <p class="sub" style="--dl:.12s">Запишись до мене на розмову й отримай ясність, з чого почати зміни.</p>
-    <button class="btn" style="--dl:.24s" data-open>Домовитись про розмову</button>
+    <a class="btn" style="--dl:.24s" href="#road">Домовитись про розмову</a>
   </div>
   <div class="who"><div class="sergiy" role="img" aria-label="Смолій Сергій, гравюра"></div></div>
   <div class="light" id="light"></div>
@@ -312,7 +325,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
     <div class="card boughs" data-part="boughs"><span class="no" aria-hidden="true">2</span><h3>Гілки</h3><b>стосунки і&nbsp;вибір</b><p>Кохання, зрада, самотність, рішення, які страшно прийняти.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7705329474333707540">Чи можливо бути щасливим після зради?</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7676738248927923476">Сильна жінка і&nbsp;слабкий чоловік</a></li></ul></div>
     <div class="card trunk" data-part="trunk"><span class="no" aria-hidden="true">3</span><h3>Стовбур</h3><b>опора в&nbsp;собі</b><p>Те, що тримає, коли хитає: самоцінність, спокій, відповідальність за&nbsp;своє життя.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7718358136075160840">Тільки ти в&nbsp;праві собі допомогти</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7716187242590391570">Чи ти зраджуєш собі?</a></li></ul></div>
     <div class="card roots" data-part="roots"><span class="no" aria-hidden="true">4</span><h3>Коріння</h3><b>рід і&nbsp;сім’я</b><p>Чого не&nbsp;видно, але воно живить усе інше: батьки, діти, рід, з&nbsp;якого ти вийшов.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7703292746575957269">Моя сім’я моя фортеця</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7703560068490480916">Батьки, діти, жінка або чоловік</a></li></ul></div>
-    <div class="end"><p>Знаєш, де болить? Почнемо звідти.</p><button class="btn" data-open>Домовитись про розмову</button></div>
+    <div class="end"><p>Знаєш, де болить? Почнемо звідти.</p><a class="btn" href="#road">Домовитись про розмову</a></div>
   </div>
 </section>
 <section class="about" id="about" data-track="Про мене">
@@ -351,13 +364,29 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   </div>
 </section>
 </main>
+<footer class="foot" id="talk" data-track="Контакти">
+  <div class="w fw">
+    <div class="fl"><h2 class="vine few">Далі твій крок</h2><p>Подзвони або напиши. Відповім протягом години.</p></div>
+    <div class="fr"><a class="num" href="tel:+380950877834">095 087 78 34</a>
+      <div class="go3"><a class="btn" href="https://t.me/+380950877834" target="_blank" rel="noopener">Telegram</a><a class="btn" href="viber://chat?number=%2B380950877834">Viber</a><a class="btn line" href="https://www.tiktok.com/@shugai4" target="_blank" rel="noopener">TikTok</a></div></div>
+  </div>
+  <canvas id="wood2" aria-hidden="true"></canvas><span class="owl3" aria-hidden="true"></span>
+  <div class="w sig"><span>Смолій Сергій, «Шугай»</span><a href="https://smolii.pages.dev/" target="_blank" rel="noopener">Сайт зробив SMOLII</a></div>
+</footer>
 
 <dialog class="pic" id="pic" aria-label="Відгук"><div class="box"><button class="x" aria-label="Закрити">✕</button><button class="go" aria-label="Попередній"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M31 12.5C22 11 13 13 4 12M12 3L3 12L13 21"/></svg></button><figure></figure><button class="go" aria-label="Наступний"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M3 12.5C12 11 21 13 30 12M22 3L31 12L21 21"/></svg></button></div></dialog>
 <dialog id="dlg" aria-labelledby="dt"><div class="box">
   <button class="x" aria-label="Закрити" data-close>✕</button>
-  <h2 class="vine" id="dt">Подзвони або напиши</h2><p>Відповідаю протягом години.</p>
-  <a class="big" href="tel:+380950877834">095 087 78 34</a>
-  <div class="acts"><a class="btn" href="https://t.me/+380950877834" target="_blank" rel="noopener">Telegram</a><a class="btn line" href="viber://chat?number=%2B380950877834">Viber</a></div>
+  <form id="ask" novalidate>
+    <h2 class="vine" id="dt">Залиш заявку</h2><p>Відповім протягом години.</p>
+    <label>Як тебе звати<input name="name" autocomplete="given-name" maxlength="60"></label>
+    <label>Номер телефону<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="0__ ___ __ __"></label>
+    <fieldset><legend>Як зручніше</legend><label><input type="radio" name="way" value="Подзвонити" checked><span>Дзвінок</span></label><label><input type="radio" name="way" value="Telegram"><span>Telegram</span></label><label><input type="radio" name="way" value="Viber"><span>Viber</span></label></fieldset>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="er" role="alert"></p><button class="btn">Надіслати заявку</button>
+  </form>
+  <div id="done" hidden><h2 class="vine">Заявка в&nbsp;мене</h2><p>Відповім протягом години.</p></div>
+  <p class="or">або подзвони: <a href="tel:+380950877834">095&nbsp;087&nbsp;78&nbsp;34</a></p>
 </div></dialog>
 
 <script>
@@ -436,7 +465,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
       const last = col ? [[mid[3][0] + 4, mid[3][1] + 90], [W * .5, b.y - o.y - 150], [W * .5, b.y - o.y + 16]] : [[(mid[3][0] + b.x - o.x) / 2 + W * .02, Math.max(mid[3][1] - H * .012, b.y - o.y + 34)], [b.x - o.x + 30, Math.max(mid[3][1], b.y - o.y + 44)]];
       const T = [...knot, ...go, ...last], raw = []; for (let i = 0; i < T.length - 1; i++) { const a = T[Math.max(0, i - 1)], u = T[i], v = T[i + 1], d = T[Math.min(T.length - 1, i + 2)]; for (let j = 0; j < 40; j++) { const t = j / 40, f = n => .5 * (2 * u[n] + (v[n] - a[n]) * t + (2 * a[n] - 5 * u[n] + 4 * v[n] - d[n]) * t * t + (3 * u[n] - a[n] - 3 * v[n] + d[n]) * t * t * t); raw.push([f(0), f(1)]); } } raw.push(T.at(-1));
       P = walk(raw); const near = (m, from) => { let k = from, best = 1e9; for (let i = from; i < P.length; i++) { const e = Math.hypot(P[i].x - m[0], P[i].y - m[1]); if (e < best) best = e, k = i; } return k; }, k0 = near(knot.at(-1), Math.round(P.length * .1)); stop = mid.map(m => near(m, 0)).map((k, i) => i ? k : near(mid[0], k0 >> 1));
-      [base, hot].forEach(v => { v.width = W * z; v.height = H * z; v.style.width = W + "px"; v.style.height = H + "px"; }); cx = base.getContext("2d"); hx = hot.getContext("2d"); cx.setTransform(z, 0, 0, z, 0, 0); hx.setTransform(z, 0, 0, z, 0, 0);
+      [base, hot].forEach(v => { if (v === hot && col) { v.width = v.height = 0; return; } v.width = W * z; v.height = H * z; v.style.width = W + "px"; v.style.height = H + "px"; }); cx = base.getContext("2d"); hx = hot.getContext("2d"); cx.setTransform(z, 0, 0, z, 0, 0); hx.setTransform(z, 0, 0, z, 0, 0);
       if (!col) { // пагорб, яким іде стежка: врізані лінії повторюють її вигин
         const from = P.findIndex(q => q.x > c[0]), top = [[-20, c[1] + H * .03]]; for (let i = stop[0] - 60; i < P.length; i += 6) top.push([P[i].x, P[i].y]); const e = top.at(-1); top.push([W + 20, e[1] - H * .02]);
         let sd = 11; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647, g = cx.createLinearGradient(0, H * .45, 0, H); g.addColorStop(0, "#14120e"); g.addColorStop(.8, "#090806"); g.addColorStop(1, "#040404"); cx.beginPath(); top.forEach((q, i) => i ? cx.lineTo(q[0], q[1] + 6) : cx.moveTo(q[0], q[1] + 6)); cx.lineTo(W + 20, H); cx.lineTo(-20, H); cx.fillStyle = g; cx.fill();
@@ -448,6 +477,19 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
     lay(); new ResizeObserver(() => { if (rd.offsetWidth === w0 && rd.offsetHeight === h0) return; clearTimeout(tm); tm = setTimeout(lay, 150); }).observe(rd);
     if (still) step(1e6); else { const run = () => { if (!on || end) return; const q = rd.getBoundingClientRect(); if (col) { let g = lit; while (g < P.length - 1 && (P[g].y + q.top < innerHeight * .7 || g < stop[0] - 40 && q.top < innerHeight * .4)) g++; if (g > lit) step(Math.min(g - lit, 6)); } else if (q.top < innerHeight * .45) step(Math.max(3, P.length / 230 | 0)); requestAnimationFrame(run); };
       new IntersectionObserver(e => { const was = on; on = e[0].isIntersecting; if (on && !was) requestAnimationFrame(run); }).observe(rd); } }
+  // ліс у футері: ялини з трьох планів, справа по краю світло
+  { const ft = $("#talk"), v = $("#wood2"); let w0 = 0, tm;
+    const grow = () => { const W = w0 = v.offsetWidth, H = v.offsetHeight, z = Math.min(devicePixelRatio || 1, 2), g = v.getContext("2d"); v.width = W * z; v.height = H * z; g.setTransform(z, 0, 0, z, 0, 0); g.lineJoin = g.lineCap = "round"; let sd = 23; const R = (a, b) => a + (b - a) * ((sd = sd * 16807 % 2147483647) / 2147483647);
+      const tree = (x, h, fill, dim, gold) => { const y0 = H + 6, n = Math.max(6, Math.round(h / 24)), hw = h * R(.2, .25), y = y0 - h, side = d => { const p = []; for (let i = 0; i < n; i++) { const t = (i + 1) / n, o = hw * t ** .85 * R(.86, 1.14), yy = y + h * (t * .97); p.push([x + d * o, yy + h * .012], [x + d * o * .5, yy - h * .022]); } return p; }, L = side(-1), Q = side(1);
+        g.beginPath(); g.moveTo(x, y); Q.forEach(q => g.lineTo(...q)); L.reverse().forEach(q => g.lineTo(...q)); g.closePath(); g.lineWidth = 7; g.strokeStyle = "#040404"; g.stroke(); g.fillStyle = fill; g.fill();
+        // кожна лапа: світлий нижній край і врізані штрихи-голки, як на гравюрі
+        const cut = (P, d, c) => { for (let i = 0; i < P.length; i += 2) { const [a, b] = P[i], len = Math.abs(a - x), up = i ? P[i - 1][1] : y; g.strokeStyle = c; g.lineWidth = Math.max(1.8, h * .009); g.beginPath(); g.moveTo(...(i ? P[i - 1] : [x, y])); g.lineTo(a, b); g.lineTo(...P[i + 1]); g.stroke(); const N = Math.floor(len / 7); for (let k = 1; k < N; k++) { const f = k / N, px = x + d * len * f, py = b - (1 - f) * h * .03 - 3, l = (b - up) * (.75 - f * .5) * R(.7, 1.1); g.lineWidth = Math.max(1.3, h * .0075) * (1.15 - f * .4); g.beginPath(); g.moveTo(px, py); g.lineTo(px - d * l * .3, py - l); g.stroke(); } } };
+        cut(L.reverse(), -1, dim); cut(Q, 1, gold); return y; };
+      const m = W < 900, row = (gap, a, b, ...c) => { for (let x = R(-gap, 0); x < W + gap; x += gap * R(.7, 1.25)) tree(x, H * R(a, b), ...c); };
+      row(m ? 58 : W / 22, .62, .86, "#0d0c0a", "#1c1a16", "#3a2f10"); row(m ? 84 : W / 13, .5, .72, "#0b0a08", "#34322f", "#8f6812");
+      const ox = m ? W * .74 : W * .5, ow = m ? 54 : Math.max(58, W * .042), oy = tree(ox, H * (m ? .74 : .78), "#0a0907", "#6d6961", "#ffc928"); row(m ? 130 : W / 7.5, .34, .52, "#0a0907", "#6d6961", "#ffc928");
+      const f = g.createLinearGradient(0, H * .72, 0, H); f.addColorStop(0, "rgba(4,4,4,0)"); f.addColorStop(1, "#040404"); g.fillStyle = f; g.fillRect(0, H * .72, W, H); ft.style.setProperty("--ox", ox + "px"); ft.style.setProperty("--oy", v.offsetTop + oy + 8 + "px"); ft.style.setProperty("--ow", ow + "px"); };
+    grow(); v.addEventListener("contextrestored", grow); new ResizeObserver(() => { clearTimeout(tm); tm = setTimeout(grow, 120); }).observe(ft); }
   // заголовки обростають гілками: контур кожної літери стає стежкою, по ній плететься гілка з листям
   const GLY = {}, contour = ch => { // контур найбільшої частини літери, у частках кегля
     if (GLY[ch]) return GLY[ch]; const E = 150, S = 330, ox = 75, oy = 210, c = document.createElement("canvas"); c.width = c.height = S; const g = c.getContext("2d", { willReadFrequently: true }); g.font = `400 ${E}px "Ruslan Display"`; g.fillText(ch, ox, oy);
@@ -505,7 +547,13 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   mb.onclick = () => { mb.classList.remove("hit"); void mb.offsetWidth; mb.classList.add("hit"); fold(!menu.classList.contains("open")); };
   menu.addEventListener("click", e => { fold(false); }); addEventListener("keydown", e => { if (e.key === "Escape") fold(false); }); matchMedia("(max-width:900px)").addEventListener("change", () => fold(false)); bar.querySelector(".logo").addEventListener("click", () => fold(false));
   // запис
-  const dlg = $("#dlg"); document.querySelectorAll("[data-open]").forEach(b => b.onclick = e => { if (b.hash && $(b.hash)) return; /* є футер #talk: ведемо туди, поки нема: віконце */ e.preventDefault(); dlg.showModal(); });
+  const dlg = $("#dlg"), ask = $("#ask"), er = ask.querySelector(".er"), go = ask.querySelector(".btn"); $("#road [data-open]").onclick = () => { ask.hidden = false; $("#done").hidden = true; er.textContent = ""; dlg.showModal(); };
+  ask.oninput = e => { e.target.classList.remove("bad"); er.textContent = ""; };
+  ask.onsubmit = async e => { e.preventDefault(); const f = ask.elements, no = (el, t) => { el.classList.add("bad"); er.textContent = t; el.focus(); }, num = f.phone.value.replace(/\D/g, "");
+    if (!f.name.value.trim()) return no(f.name, "Напиши, як тебе звати."); if (num.length < 9 || num.length > 15) return no(f.phone, "Перевір номер: здається, бракує цифр.");
+    go.disabled = true; go.textContent = "Надсилаю…";
+    try { const q = await fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ site: "shugai", name: f.name.value.trim(), contact: f.phone.value.trim(), type: "Розмова", note: "Зручно: " + f.way.value, website: f.website.value }) }), j = await q.json(); if (!q.ok || !j.ok) throw 0; ask.reset(); ask.hidden = true; $("#done").hidden = false; }
+    catch { er.textContent = "Не вдалося надіслати. Подзвони або спробуй ще раз."; } go.disabled = false; go.textContent = "Надіслати заявку"; };
   $("[data-close]").onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
 })();
 </script>
