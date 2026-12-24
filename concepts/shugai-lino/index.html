@@ -117,17 +117,17 @@ h1{max-width:none!important;font-size:clamp(64px,min(10.4vw,16.4svh),186px)}
 .tree::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 74% at 50% 56%,transparent 20%,rgba(0,0,0,.66))}
 .shape{position:absolute;inset:0;overflow:hidden;background:#34322f;-webkit-mask:url(img/lino/tree-one.webp) 50% 0/100% 100%;mask:url(img/lino/tree-one.webp) 50% 0/100% 100%;mask-mode:luminance}
 .gold{position:absolute;inset:0;transform:translateY(-100%);background:linear-gradient(#e2a92c,#ffc928 45%,#e09a22 88%,#fff0b8 96%,transparent);transition:opacity .5s}
-.hot{position:absolute;inset:0;opacity:0;transition:opacity .5s;background:radial-gradient(ellipse var(--e),#fff6d8 30%,rgba(255,214,96,.8) 60%,transparent)}
-.kinsec[data-z] .gold{opacity:.3}
-.kinsec[data-z=crown] .hot.crown,.kinsec[data-z=boughs] .hot.boughs,.kinsec[data-z=trunk] .hot.trunk,.kinsec[data-z=roots] .hot.roots{opacity:1}
-.hot.crown{--e:60% 30% at 50% 14%}.hot.boughs{--e:62% 17% at 50% 39%}.hot.trunk{--e:9% 20% at 50% 62%}.hot.roots{--e:62% 20% at 50% 88%}
+/* навів на картку: світиться лише косичка, що веде до неї */
+.kinsec[data-z] .gold{opacity:.16}
+.braid,.leaf{transition:filter .45s}.kinsec[data-z] :is(.braid,.leaf){filter:grayscale(1) brightness(.42)}
+.kinsec[data-z=crown] [data-b=crown],.kinsec[data-z=boughs] [data-b=boughs],.kinsec[data-z=trunk] [data-b=trunk],.kinsec[data-z=roots] [data-b=roots]{filter:brightness(1.08) drop-shadow(0 0 12px rgba(255,201,40,.65))!important}
 .tw{position:relative;height:100%}
-.braid{position:absolute;left:0;top:0;z-index:-1;pointer-events:none}
-.leaf{position:absolute;z-index:-1;width:40px;height:21px;margin:-10px 0 0;transform-origin:0 50%;transform:rotate(var(--a)) scale(.5);fill:#77726a;stroke:#000;stroke-width:3;transition:transform .9s cubic-bezier(.3,1.7,.5,1),fill .5s;pointer-events:none}
+.braid{position:absolute;z-index:-1;pointer-events:none}
+.leaf{position:absolute;z-index:-1;width:40px;height:21px;margin:-10px 0 0;transform-origin:0 50%;transform:rotate(var(--a)) scale(.5);fill:#77726a;stroke:#000;stroke-width:3;transition:transform .9s cubic-bezier(.3,1.7,.5,1),fill .5s,filter .45s;pointer-events:none}
 .leaf.on{transform:rotate(var(--a)) scale(var(--z));fill:var(--gold)}.leaf.pale.on{fill:#fff3cf}
 .ttl{position:absolute;z-index:2;left:0;right:0;top:max(var(--H)*.085,82px);text-align:center;isolation:isolate}
 .ttl::before{content:"";position:absolute;z-index:-1;inset:-30px 6% -40px;background:radial-gradient(closest-side,#000 50%,transparent)}
-.ttl h2{font:400 clamp(34px,min(3.65vw,calc(var(--H)*.08)),82px)/1.06 var(--vine);white-space:nowrap}
+.ttl h2{font:400 clamp(34px,min(3.65vw,calc(var(--H)*.08)),82px)/1.06 var(--vine);white-space:nowrap;letter-spacing:0;margin-inline:auto}
 .ttl p{margin-top:10px;font-weight:700;font-size:clamp(20px,1.55vw,32px);line-height:1.2}
 .card{position:absolute;isolation:isolate;width:clamp(290px,26vw,540px);padding:clamp(14px,2vh,26px) clamp(18px,1.6vw,34px) clamp(16px,2.2vh,28px);transition:transform .5s var(--ease)}
 .card::before{content:"";position:absolute;z-index:-1;inset:0;background:#0a0907;border:4px solid #8b867c;filter:url(#cut);transition:border-color .8s}
@@ -225,10 +225,9 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
 </section>
 
 <section class="kinsec" id="kinsec" data-track="Дерево">
-  <div class="tree" aria-hidden="true"><div class="shape"><div class="gold" id="gold"></div><i class="hot crown"></i><i class="hot boughs"></i><i class="hot trunk"></i><i class="hot roots"></i></div></div>
-  <canvas class="braid" id="braid" aria-hidden="true"></canvas>
+  <div class="tree" aria-hidden="true"><div class="shape"><div class="gold" id="gold"></div></div></div>
   <div class="w tw">
-    <div class="ttl"><h2>Болить у&nbsp;гілках, <br>а&nbsp;причина в&nbsp;корінні</h2><p>Людина як дерево. Подивись, де зараз болить у&nbsp;тебе.</p></div>
+    <div class="ttl"><h2 class="vine few">Болить у&nbsp;гілках, <br>а&nbsp;причина в&nbsp;корінні</h2><p>Людина як дерево. Подивись, де зараз болить у&nbsp;тебе.</p></div>
     <div class="card crown" data-part="crown"><span class="no" aria-hidden="true">1</span><h3>Крона</h3><b>слова і&nbsp;думки</b><p>Як ти говориш, у&nbsp;що віриш, скільки дозволяєш собі відпочинку й&nbsp;достатку.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7719191384573365512">Чи ти чуєш себе, що ти говориш?</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7707620982034337045">Чи бувають випадковості?</a></li></ul></div>
     <div class="card boughs" data-part="boughs"><span class="no" aria-hidden="true">2</span><h3>Гілки</h3><b>стосунки і&nbsp;вибір</b><p>Кохання, зрада, самотність, рішення, які страшно прийняти.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7705329474333707540">Чи можливо бути щасливим після зради?</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7676738248927923476">Сильна жінка і&nbsp;слабкий чоловік</a></li></ul></div>
     <div class="card trunk" data-part="trunk"><span class="no" aria-hidden="true">3</span><h3>Стовбур</h3><b>опора в&nbsp;собі</b><p>Те, що тримає, коли хитає: самоцінність, спокій, відповідальність за&nbsp;своє життя.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7718358136075160840">Тільки ти в&nbsp;праві собі допомогти</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7716187242590391570">Чи ти зраджуєш собі?</a></li></ul></div>
@@ -274,7 +273,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   setInterval(() => { const r = sky.getBoundingClientRect(); if (n < 3 && !document.hidden && performance.now() - tap > 4000 && r.top < innerHeight * .7 && r.bottom > innerHeight * .35) beat(); }, 5000);
   if (still) { n = 3; level(); }
   // дерево: світло один раз сходить від крони до коріння, від нього косички доростають до карток і запалюють їх
-  const ks = $("#kinsec"), cv = $("#braid"), cx = cv.getContext("2d"), gold = $("#gold"), tw = $(".tw"), cards = [...document.querySelectorAll(".card")], STEP = 3;
+  const ks = $("#kinsec"), gold = $("#gold"), tw = $(".tw"), cards = [...document.querySelectorAll(".card")], STEP = 3;
   cards.forEach(c => { c.querySelectorAll("a").forEach(a => { a.target = "_blank"; a.rel = "noopener"; a.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 10 11" aria-hidden="true"><path d="M0 0L10 5.5L0 11Z"/></svg>'); });
     const on = () => ks.dataset.z = c.dataset.part, off = () => delete ks.dataset.z; c.onpointerenter = e => e.pointerType === "mouse" && on(); c.onpointerleave = off; c.onfocusin = on; c.onfocusout = off; });
   let K = {}, B3 = [], front = 0, tall = false;
@@ -283,23 +282,25 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
     const out = [raw[0]]; let px = raw[0], acc = 0; for (const q of raw) { let d = Math.hypot(q[0] - px[0], q[1] - px[1]); while (acc + d >= STEP) { const t = (STEP - acc) / d; px = [px[0] + (q[0] - px[0]) * t, px[1] + (q[1] - px[1]) * t]; out.push(px); d = Math.hypot(q[0] - px[0], q[1] - px[1]); acc = 0; } acc += d; px = q; }
     const N = out.length; return out.map((q, i) => { const a = out[Math.max(0, i - 2)], b = out[Math.min(N - 1, i + 2)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return { x: q[0], y: q[1], nx: -(b[1] - a[1]) / l, ny: (b[0] - a[0]) / l, e: Math.max(.15, Math.min(1, i / 30)) }; }); };
   const TINT = [["#8b867c", "#a8a296", "#6d6961"], ["#ffc928", "#fff3cf", "#f2a51c"]];
-  const paint = (P, from, to, on) => { for (let i = Math.max(1, from); i <= to; i++) { const a = P[i - 1], b = P[i], z = P[Math.max(0, i - 2)], S = [0, 1, 2].map(j => { const f = i * STEP * K.k + j * 2.0944; return [Math.sin(2 * f), j, f]; }).sort((u, v) => u[0] - v[0]);
+  const paint = (cx, P, from, to, on) => { for (let i = Math.max(1, from); i <= to; i++) { const a = P[i - 1], b = P[i], z = P[Math.max(0, i - 2)], S = [0, 1, 2].map(j => { const f = i * STEP * K.k + j * 2.0944; return [Math.sin(2 * f), j, f]; }).sort((u, v) => u[0] - v[0]);
     const at = (q, f, o) => { const d = (Math.sin(f) * K.a + (o || 0)) * q.e; return [q.x + q.nx * d, q.y + q.ny * d]; };
     for (const [, j, f] of S) { const d = STEP * K.k, line = (w, c, o) => { cx.beginPath(); cx.moveTo(...at(z, f - 2 * d, o)); cx.lineTo(...at(a, f - d, o)); cx.lineTo(...at(b, f, o)); cx.lineWidth = w * b.e; cx.strokeStyle = c; cx.stroke(); };
       line(K.w + 6, "#000"); line(K.w, TINT[on][j]); if ((i + j * 9) % 27 < 17) line(1.7, "#000", K.w * .17); } } };
-  const leaf = (q, side, c) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), an = Math.atan2(q.ny * side, q.nx * side) * 180 / Math.PI - side * 38; s.setAttribute("viewBox", "0 0 46 24"); s.setAttribute("class", "leaf" + (c % 3 ? "" : " pale")); s.setAttribute("aria-hidden", "true"); s.innerHTML = '<path d="M2 12C10 1 27 0 44 11C29 24 11 23 2 12Z"/><path d="M4 12L34 11.6M14 11.8l6-5M22 11.7l6-4M15 12l6 5M23 12l6 4" fill="none" stroke-width="2"/>';
+  const leaf = (q, side, c, part) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), an = Math.atan2(q.ny * side, q.nx * side) * 180 / Math.PI - side * 38; s.setAttribute("viewBox", "0 0 46 24"); s.setAttribute("class", "leaf" + (c % 3 ? "" : " pale")); s.setAttribute("aria-hidden", "true"); s.dataset.b = part; s.innerHTML = '<path d="M2 12C10 1 27 0 44 11C29 24 11 23 2 12Z"/><path d="M4 12L34 11.6M14 11.8l6-5M22 11.7l6-4M15 12l6 5M23 12l6 4" fill="none" stroke-width="2"/>';
     s.style.cssText = `left:${q.x + q.nx * side * K.a}px;top:${q.y + q.ny * side * K.a}px;--a:${an.toFixed(0)}deg;--z:${.8 + (c % 4) * .1}`; ks.insertBefore(s, tw); return s; };
-  const plan = () => { const W = ks.offsetWidth, H = ks.offsetHeight, z = Math.min(devicePixelRatio || 1, 2, Math.sqrt(12e6 / (W * H))), was = B3; tall = innerWidth <= 900;
-    cv.width = W * z; cv.height = H * z; cv.style.width = W + "px"; cv.style.height = H + "px"; cx.setTransform(z, 0, 0, z, 0, 0); was.forEach(b => b.leaves.forEach(l => l.el.remove()));
+  const plan = () => { const W = ks.offsetWidth, H = ks.offsetHeight, z = Math.min(devicePixelRatio || 1, 2), was = B3; tall = innerWidth <= 900;
+    was.forEach(b => b.leaves.forEach(l => l.el.remove()));
     K = tall ? { a: 8, w: 10.5, k: 2 * Math.PI / 104 } : { a: Math.min(13, W / 142), w: Math.min(15, W / 122), k: 2 * Math.PI / (W < 1200 ? 104 : 150) };
     const box = e => ({ x: tw.offsetLeft + e.offsetLeft, y: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight }), FROM = [[.487, .47], [.513, .47], [.467, .64], [.53, .75]];
     B3 = cards.map((el, i) => { const b = box(el); let P;
       if (tall) { const p = box(i ? cards[i - 1] : $(".ttl")), a = [p.x + p.w / 2, p.y + p.h + (i ? -8 : 10)], d = [b.x + b.w / 2, b.y + 10], m = (d[1] - a[1]) * .5; P = curve(a, [a[0], a[1] + m], [d[0], d[1] - m], d, i ? 30 : 22, i % 2 ? 1 : -1); }
       else { const s = i % 2 ? 1 : -1, a = [W * FROM[i][0], H * FROM[i][1]], d = [s < 0 ? b.x + b.w - 8 : b.x + 8, b.y + b.h * [.62, .62, .3, .34][i]], D = Math.abs(d[0] - a[0]); P = curve(a, i < 2 ? [a[0] + s * D * .1, a[1] - H * .1] : [a[0] + s * D * .4, a[1]], [d[0] - s * D * .5, d[1]], d, D > 200 ? Math.min(46, D * .15) : 0, i < 2 ? s : -s); }
-      const N = P.length, o = was[i], lit = o ? Math.round(o.lit / (o.P.length - 1) * (N - 1)) : 0, leaves = []; paint(P, 0, N - 1, 0); paint(P, 0, lit, 1);
-      for (let j = 18, c = 1, sd = 1; j < N - 14; j += 24, c++, sd = -sd) { const l = { el: leaf(P[j], sd, c + i), i: j }; l.el.classList.toggle("on", j <= lit); leaves.push(l); }
-      return { el, P, lit, leaves }; }); };
-  const shine = f => { const H = ks.offsetHeight; gold.style.transform = `translateY(${(f - 1) * 100}%)`; let busy = false; B3.forEach(b => { const N = b.P.length - 1; if (b.lit >= N) return; busy = true; if (f * H < b.P[0].y) return; const to = Math.min(N, b.lit + 3); paint(b.P, b.lit, to, 1); b.lit = to; b.leaves.forEach(l => l.i <= to && l.el.classList.add("on")); if (to >= N) b.el.classList.add("on"); }); return busy; };
+      const xs = P.map(q => q.x), ys = P.map(q => q.y), x0 = Math.floor(Math.min(...xs)) - 30, y0 = Math.floor(Math.min(...ys)) - 30, w = Math.ceil(Math.max(...xs)) + 30 - x0, h = Math.ceil(Math.max(...ys)) + 30 - y0, cv = was[i] ? was[i].cv : ks.insertBefore(document.createElement("canvas"), tw), cx = cv.getContext("2d"); if (!was[i]) { cv.className = "braid"; cv.dataset.b = el.dataset.part; cv.setAttribute("aria-hidden", "true"); cv.addEventListener("contextrestored", () => plan()); }
+      cv.width = w * z; cv.height = h * z; cv.style.cssText = `left:${x0}px;top:${y0}px;width:${w}px;height:${h}px`; cx.setTransform(z, 0, 0, z, -x0 * z, -y0 * z);
+      const N = P.length, o = was[i], lit = o ? Math.round(o.lit / (o.P.length - 1) * (N - 1)) : 0, leaves = []; paint(cx, P, 0, N - 1, 0); paint(cx, P, 0, lit, 1);
+      for (let j = 18, c = 1, sd = 1; j < N - 14; j += 24, c++, sd = -sd) { const l = { el: leaf(P[j], sd, c + i, el.dataset.part), i: j }; l.el.classList.toggle("on", j <= lit); leaves.push(l); }
+      return { el, cv, cx, P, lit, leaves }; }); };
+  const shine = f => { const H = ks.offsetHeight; gold.style.transform = `translateY(${(f - 1) * 100}%)`; let busy = false; B3.forEach(b => { const N = b.P.length - 1; if (b.lit >= N) return; busy = true; if (f * H < b.P[0].y) return; const to = Math.min(N, b.lit + 3); paint(b.cx, b.P, b.lit, to, 1); b.lit = to; b.leaves.forEach(l => l.i <= to && l.el.classList.add("on")); if (to >= N) b.el.classList.add("on"); }); return busy; };
   plan(); let rz, seen = false, t0 = 0; new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(plan, 150); }).observe(ks);
   if (still) { B3.forEach(b => { b.lit = b.P.length - 1; b.el.classList.add("on"); }); plan(); gold.style.transform = "none"; }
   else { const flow = now => { const q = ks.getBoundingClientRect();
@@ -316,12 +317,12 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
     const D = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]], p = []; let x = best.x, y = best.y, k = 6; do { p.push([x, y]); let i = 0; for (; i < 8; i++) { const t = (k + 6 + i) % 8; if (on(x + D[t][0], y + D[t][1])) { x += D[t][0]; y += D[t][1]; k = t; break; } } if (i === 8) break; } while ((x !== best.x || y !== best.y) && p.length < 5000);
     const N = p.length, R = 5, m = p.map((_, i) => { let a = 0, b = 0; for (let j = -R; j <= R; j++) { const q = p[(i + j + N) % N]; a += q[0]; b += q[1]; } return [(a / (2 * R + 1) - ox) / E, (b / (2 * R + 1) - oy) / E]; }); return GLY[ch] = m; };
   const vine = (el, wait) => {
-    const cv = document.createElement("canvas"), g = cv.getContext("2d"); cv.setAttribute("aria-hidden", "true"); el.append(cv); let V = [], t0 = -1, done = false, sd = 7;
+    const cv = document.createElement("canvas"), g = cv.getContext("2d"); cv.setAttribute("aria-hidden", "true"); el.append(cv); const few = el.classList.contains("few"); let V = [], t0 = -1, done = false, sd = 7;
     const R = () => (sd = sd * 16807 % 2147483647) / 2147483647, rr = (a, b) => a + R() * (b - a);
     const lay = () => {
       const fs = parseFloat(getComputedStyle(el).fontSize), pad = Math.round(fs * .42), W = el.offsetWidth + pad * 2, H = el.offsetHeight + pad * 2, z = Math.min(devicePixelRatio || 1, 2), box = el.getBoundingClientRect(), k = el.offsetWidth / box.width; sd = 7 + el.textContent.length; V = [];
       cv.width = W * z; cv.height = H * z; cv.style.cssText = `left:${-pad}px;top:${-pad}px;width:${W}px;height:${H}px`; g.setTransform(z, 0, 0, z, 0, 0); g.font = `400 ${fs}px "Ruslan Display"`; const asc = g.measureText("Д").fontBoundingBoxAscent;
-      const tw = document.createTreeWalker(el, 4); let n = 0; while (tw.nextNode()) for (let i = 0; i < tw.currentNode.length; i++) { const ch = tw.currentNode.data[i]; if (!/[А-Яа-яІіЇїЄєҐґ]/.test(ch)) continue; const rg = document.createRange(); rg.setStart(tw.currentNode, i); rg.setEnd(tw.currentNode, i + 1); const q = rg.getBoundingClientRect(), C = contour(ch); if (C) letter(C, (q.left - box.left) * k + pad, (q.top - box.top) * k + pad + asc, fs, n++); }
+      const tw = document.createTreeWalker(el, 4); let n = 0; while (tw.nextNode()) for (let i = 0; i < tw.currentNode.length; i++) { const ch = tw.currentNode.data[i]; if (!/[А-Яа-яІіЇїЄєҐґ]/.test(ch)) continue; const rg = document.createRange(); rg.setStart(tw.currentNode, i); rg.setEnd(tw.currentNode, i + 1); const q = rg.getBoundingClientRect(), C = contour(ch); if (C) letter(C, (q.left - box.left) * k + pad, (q.top - box.top) * k + pad + asc, fs, few && /[бгіркьу]/i.test(ch) ? -1 : n++); }
     };
     const letter = (C, X, Y, fs, n) => {
       const N = C.length, at = i => { const q = C[((i % N) + N) % N]; return [X + q[0] * fs, Y + q[1] * fs]; }, nor = i => { const a = at(i - 4), b = at(i + 4), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l]; };
@@ -333,7 +334,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
         let a = p[p.length - 1], b = p[p.length - 6] || p[0], d = Math.atan2(a[1] - b[1], a[0] - b[0]), o = nor(i0 + dir * L), turn = Math.sign(Math.cos(d) * o[1] - Math.sin(d) * o[0]) || 1, st = fs / 150, x = a[0], y = a[1]; const T = Math.round(rr(50, 78)); for (let i = 0; i < T; i++) { d += turn * (i < 12 ? .055 : -.02 - .2 * (i / T) ** 3); x += Math.cos(d) * st; y += Math.sin(d) * st; p.push([x, y]); }
         branch(p, w, w * .3, fs, dl, 1000); for (let i = 26 + R() * 14 | 0, s = 1; i < L; i += rr(50, 78) | 0, s = -s) sprig(p, i, i0 + dir * i, fs, dl + i / p.length * 2600, nor, w, s); };
       const f = feet[R() * feet.length | 0], dir = R() < .5 ? 1 : -1, dl = n * 90; // що дрібніший заголовок, то менше гілок, інакше не прочитати
-      const big = fs > 100; if (!big && n % (fs > 56 ? 2 : fs > 34 ? 3 : 6)) return; make(f, dir, big ? rr(.32, .44) : rr(.2, .3), fs * (big ? .052 : .058), dl); if (big && n % 2) make(feet[feet.length - 1] + (feet.length > 1 ? 0 : 8), -dir, rr(.16, .28), fs * .04, dl + 700);
+      const big = fs > 100; if (n < 0) return; /* few: вузькі літери не чіпаємо, інакше не прочитати */ if (!big && n % (few ? 3 : fs > 56 ? 2 : fs > 34 ? 3 : 6)) return; make(f, dir, big ? rr(.32, .44) : few ? rr(.13, .2) : rr(.2, .3), fs * (big ? .052 : few && fs < 60 ? .042 : .058), dl); if (big && n % 2) make(feet[feet.length - 1] + (feet.length > 1 ? 0 : 8), -dir, rr(.16, .28), fs * .04, dl + 700);
     };
     const branch = (p, a, b, fs, t, d) => V.push({ p, w: i => a + (b - a) * (i / p.length) ** .8, t, d: d === 1000 ? 2600 : d, i: 0 });
     const sprig = (p, i, ci, fs, t, nor, w, s) => { const o = nor(ci), q = p[i], z = p[Math.max(0, i - 4)], fw = Math.atan2(q[1] - z[1], q[0] - z[0]), out = Math.atan2(o[1], o[0]); let d = out + Math.sin(fw - out) * .75, x = q[0], y = q[1], st = fs / 150; const T = Math.round(rr(5, 12)), b = [[x, y]], c = rr(-.06, .06); for (let j = 0; j < T; j++) { d += c; x += Math.cos(d) * st; y += Math.sin(d) * st; b.push([x, y]); }
@@ -344,6 +345,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
     const grow = ms => { let more = false; g.lineCap = "round"; for (const v of V) { const k = Math.min(1, (ms - v.t) / v.d); if (k < 1) more = true; if (k <= 0) continue; if (v.leaf) { if (v.i < 1) { v.i = k; leaf(v, 1 - (1 - k) ** 3); } continue; }
         const n = v.p.length - 1, to = Math.round((1 - (1 - k) ** 1.5) * (n + 24)); while (v.i < to) { v.i++; for (let j = 0; j < 7; j++) { const i = v.i - j * 4; if (i < 1 || i > n) continue; const w = v.w(i); if (j < 6) seg(v, i, w * (.15 + j * .13), "#ffc928"); else { seg(v, i, w + Math.max(1.6, w * .5), "#000"); seg(v, i, w, "#ffc928"); if (w > 4 && i % 16 < 9) { const a = v.p[i - 1], b = v.p[i]; g.beginPath(); g.moveTo(a[0], a[1] + w * .16); g.lineTo(b[0], b[1] + w * .16); g.lineWidth = Math.max(.8, w * .14); g.strokeStyle = "#8a5608"; g.stroke(); } } } } } return more; };
     const run = () => { if (t0 >= 0) return; t0 = 0; if (still) { grow(1e6); done = true; return; } let last = performance.now(); (function f(now) { t0 += Math.min(50, Math.max(0, now - last)); last = now; grow(t0) ? requestAnimationFrame(f) : done = true; })(last); };
+    cv.addEventListener("contextrestored", () => { lay(); if (t0 >= 0) grow(done ? 1e6 : t0); });
     let w0 = el.offsetWidth, h0 = el.offsetHeight, tm; lay(); new ResizeObserver(() => { if (el.offsetWidth === w0 && el.offsetHeight === h0) return; w0 = el.offsetWidth; h0 = el.offsetHeight; clearTimeout(tm); tm = setTimeout(() => { if (!w0) return; lay(); if (t0 >= 0) grow(done ? 1e6 : t0); }, 120); }).observe(el);
     if (still) run(); else new IntersectionObserver((e, ob) => { if (e.some(x => x.isIntersecting)) { ob.disconnect(); setTimeout(run, wait); } }, { threshold: .4 }).observe(el);
   };
