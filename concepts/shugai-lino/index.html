@@ -149,7 +149,7 @@ h1{max-width:none!important;font-size:clamp(64px,min(10.4vw,16.4svh),186px)}
 .end p{font-weight:700;font-size:clamp(19px,1.45vw,29px);line-height:1.15;margin-bottom:12px}
 
 /* про мене: мозаїка з карток різної висоти в нічному лісі */
-.about{position:relative;isolation:isolate;overflow:hidden;--H:clamp(680px,100svh,1180px);height:var(--H);--vh:min(calc(var(--H) - 150px),860px);--vw:calc(var(--vh)*.5625)}
+.about{position:relative;isolation:isolate;overflow:clip;--H:clamp(680px,100svh,1180px);height:var(--H);--vh:min(calc(var(--H) - 150px),860px);--vw:calc(var(--vh)*.5625)}
 .wood{position:absolute;inset:0;z-index:-1;pointer-events:none}.wood i{position:absolute;background:var(--i) 0 0/300% 100% no-repeat}
 .wood::before{content:"";position:absolute;inset:0;background:radial-gradient(circle 46vw at 74% 12%,rgba(214,222,236,.2),rgba(120,134,160,.08) 48%,transparent 72%);-webkit-mask:linear-gradient(transparent,#040404 24%);mask:linear-gradient(transparent,#040404 24%)}
 .wood .moon{--i:url(img/lino/moon.webp?v=5);width:15%;aspect-ratio:330/350;right:12%;top:8.5%;opacity:.9}
@@ -159,13 +159,22 @@ h1{max-width:none!important;font-size:clamp(64px,min(10.4vw,16.4svh),186px)}
 .me{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:6px 0 10px}
 .me h2.vine{font-size:clamp(34px,min(3.7vw,calc(var(--H)*.082)),73px);line-height:1.05;white-space:nowrap}
 .me .in{margin-top:clamp(12px,1.9vh,22px);font-size:clamp(19px,1.6vw,32px);line-height:1.31;max-width:27em}.me .in b{display:block;margin-top:.5em;font-weight:700;font-size:1.14em}.me .in b em{font-style:normal;color:var(--gold)}
-.me h3{font:400 clamp(22px,1.75vw,36px)/1.05 var(--vine);margin-bottom:14px}
-.revs{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(12px,1.1vw,22px);align-items:end}
-.rev{position:relative;isolation:isolate;height:clamp(138px,calc(var(--H)*.265),310px);padding:clamp(14px,1.2vw,26px);display:flex;flex-direction:column;justify-content:flex-end;color:#a8a296;font-size:clamp(17px,1.2vw,23px);line-height:1.25;transition:color .3s,transform .5s var(--ease)}
-.rev:nth-child(2){height:clamp(112px,calc(var(--H)*.195),230px)}
-.rev::before{content:"";position:absolute;z-index:-1;inset:0;background:#0a0907;border:3px dashed #6d6961;filter:url(#cut);transition:border-color .3s}
-.rev::after{content:"„";position:absolute;left:clamp(12px,1.1vw,24px);top:0;font:400 clamp(64px,5vw,104px)/.35 var(--vine);color:#6d6961;transition:color .3s}
-.rev:hover{color:#f7f4ee;transform:translateY(-6px)}.rev:hover::before{border-color:var(--gold)}.rev:hover::after{color:var(--gold)}
+.me h3{font:400 clamp(22px,1.75vw,36px)/1.05 var(--vine)}
+/* відгуки скрінами: стрічка, гортається стрілками, тачпадом або пальцем */
+.rh{position:relative;z-index:2;display:flex;align-items:center;gap:20px;margin-bottom:12px;pointer-events:none}.rh>*{pointer-events:auto}
+.ar{display:flex;gap:8px;margin-left:auto}.ar button,.pic .go{width:48px;height:44px;display:grid;place-items:center;color:var(--gold);cursor:pointer;transition:opacity .3s,transform .2s}.ar button:hover{transform:scale(1.12)}.ar button:disabled{opacity:.25;transform:none;cursor:default}.ar[hidden]{display:none}
+.ar svg,.pic .go svg{width:34px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.revs{display:flex;align-items:flex-end;gap:clamp(12px,1vw,20px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;margin:-64px -8px 0;padding:70px 8px 8px;--rh:clamp(150px,calc(var(--H)*.29),340px)}.revs::-webkit-scrollbar{display:none}
+.revs.more{-webkit-mask:linear-gradient(90deg,#040404 86%,transparent);mask:linear-gradient(90deg,#040404 86%,transparent)}
+.rev{position:relative;isolation:isolate;flex:none;scroll-snap-align:start;scroll-margin-left:8px;width:clamp(140px,11.4vw,226px);height:calc(var(--rh)*var(--z,1));padding:0;text-align:left;cursor:zoom-in;transition:transform .4s var(--ease)}
+.rev:nth-child(4n+2){--z:.76}.rev:nth-child(4n+3){--z:.92}.rev:nth-child(4n+4){--z:.7}
+.rev::before{content:"";position:absolute;z-index:-1;inset:0;background:#0a0907;border:3px solid #8b867c;filter:url(#cut);transition:border-color .3s}.rev:hover{transform:translateY(-6px)}.rev:hover::before,.rev:focus-visible::before{border-color:var(--gold)}
+.rev>img,.rev>.ph{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);object-fit:cover;object-position:50% 0;overflow:hidden}
+.ph{display:flex;flex-direction:column;gap:9px;padding:12px 9px;font-size:16px;line-height:1.2;color:#a8a296}.ph i{flex:none;height:26px;width:68%;border-radius:12px 12px 12px 3px;background:#23211d}.ph i:nth-of-type(2n){align-self:flex-end;width:54%;border-radius:12px 12px 3px 12px;background:#4a3b12}.ph i:nth-of-type(3){height:44px;width:78%}.ph b{order:-1;font-weight:700}
+.pic{width:min(92vw,900px)}.pic .box{display:flex;align-items:center;justify-content:center;gap:14px;padding:0}.pic .box::before{display:none}
+.pic figure{position:relative;isolation:isolate;padding:10px}.pic figure::before{content:"";position:absolute;z-index:-1;inset:0;background:#0a0907;border:4px solid var(--gold);filter:url(#cut)}
+.pic img{display:block;max-width:min(100%,520px);max-height:82vh;object-fit:contain}.pic .ph{width:min(56vw,330px);height:min(74vh,600px);gap:16px;padding:22px 18px;font-size:21px}.pic .ph i{height:42px}.pic .ph i:nth-of-type(3){height:78px}
+.pic .box .x{position:fixed;right:clamp(10px,2vw,36px);top:16px;width:56px;height:56px;font-size:30px;background:#040404}
 .film{position:relative;isolation:isolate;align-self:start;height:var(--vh);transition:transform .5s var(--ease)}
 .film::before{content:"";position:absolute;z-index:-1;inset:-6px;background:#f7f4ee;filter:url(#cut);transition:background-color .35s}
 .film:hover::before,.film.play::before{background:var(--gold)}
@@ -201,7 +210,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
  .first .sub{font-size:38px}.first>*{max-width:720px}
 }
 @media(min-width:901px) and (max-height:820px){.first{padding:16px 0 18px}.first .sub{margin:20px 0 24px}.first .btn{padding:14px 34px 17px}}
-@media(min-width:901px) and (max-width:1200px){.about{--vh:min(calc(var(--H) - 150px),48vw)}.mos{grid-template-columns:minmax(0,1fr) var(--vw) minmax(0,28%)}.film{align-self:center}.me h2.vine{font-size:3.45vw}.me .in{font-size:18.5px}.fitc h3{font-size:1.85vw}.fitc.yes{margin-left:0}.fitc.no2{margin-right:0}.side2 blockquote{font-size:2.05vw}.end p{font-size:18px}.end .btn{font-size:20px;padding:12px 20px 15px}.card.trunk{left:0}.card.roots{right:0}.who{--at:27%}}
+@media(min-width:901px) and (max-width:1200px){.about{--vh:min(calc(var(--H) - 150px),48vw)}.mos{grid-template-columns:minmax(0,1fr) var(--vw) minmax(0,28%)}.film{align-self:center}.me h2.vine{font-size:3.45vw}.me .in{font-size:18.5px}.fitc h3{font-size:1.85vw}.rh{gap:8px}.ar{gap:0}.ar button{width:38px}.ar svg{width:26px}.fitc.yes{margin-left:0}.fitc.no2{margin-right:0}.side2 blockquote{font-size:2.05vw}.end p{font-size:18px}.end .btn{font-size:20px;padding:12px 20px 15px}.card.trunk{left:0}.card.roots{right:0}.who{--at:27%}}
 .ttl br{display:none}
 @media(max-width:900px){
  body{font-size:18px}.w{width:calc(100% - 36px)}
@@ -218,7 +227,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
  .shape{-webkit-mask-image:url(img/lino/tree-tall.webp);mask-image:url(img/lino/tree-tall.webp)}.tree{-webkit-mask-image:linear-gradient(transparent,#040404 12%,#040404 94%,transparent);mask-image:linear-gradient(transparent,#040404 12%,#040404 94%,transparent)}.tree::after{background:rgba(4,4,4,.35)}
  .kinsec{height:auto}.tw{padding:78px 0 60px}.ttl,.card,.end{position:relative;inset:auto!important;translate:none}.ttl h2{white-space:normal;font-size:clamp(33px,9.6vw,60px)}.ttl p{font-size:21.5px}.card{width:91%;margin-top:150px;padding:20px 20px 22px}.card.boughs,.card.roots{margin-left:9%}.card h3{font-size:31px}.card b,.card p{font-size:19px}.card ul{font-size:18.5px;gap:10px;margin-top:14px}.card .no{font-size:76px;right:22px}.card:hover{transform:none}.end{width:100%;margin-top:64px}.end p{font-size:22px}.end .btn{width:100%;padding-inline:12px;font-size:24px}
 }
-@media(max-width:900px){.about{height:auto}.mos{display:flex;flex-direction:column;gap:34px;padding:78px 0 64px}.me{display:contents}.me>div:last-child{order:3}.me h2.vine{white-space:normal;font-size:clamp(33px,9.6vw,60px)}.me .in{font-size:21px}.film{width:100%;max-width:420px;height:auto;aspect-ratio:9/16;align-self:center}.film button b{font-size:26px}.film button svg{width:84px}.side2{padding:0;gap:26px}.side2 blockquote{font-size:33px}.fitc.yes{margin:0 7% 0 0}.fitc.no2{margin:44px 0 0 7%}.fitc h3,.me h3{font-size:27px}.fitc p{font-size:19px}.owl2{width:72px}.rev{height:170px;font-size:18px}.rev:nth-child(2){height:136px}.wood .moon{width:120px;top:20px;right:-26px;opacity:.5}.wood .s1,.wood .moon{display:none}.wood .s2,.wood .s3{height:720px}}
+@media(max-width:900px){.about{height:auto}.mos{display:flex;flex-direction:column;gap:34px;padding:78px 0 64px}.me{display:contents}.me>div:last-child{order:3}.me h2.vine{white-space:normal;font-size:clamp(33px,9.6vw,60px)}.me .in{font-size:21px}.film{width:100%;max-width:420px;height:auto;aspect-ratio:9/16;align-self:center}.film button b{font-size:26px}.film button svg{width:84px}.side2{padding:0;gap:26px}.side2 blockquote{font-size:33px}.fitc.yes{margin:0 7% 0 0}.fitc.no2{margin:44px 0 0 7%}.fitc h3,.me h3{font-size:min(27px,6.7vw)}.fitc p{font-size:19px}.owl2{width:72px}.revs{--rh:270px;margin:-64px -18px 0;padding:70px 18px 8px}.rev{width:152px;scroll-margin-left:18px}.rh{gap:6px}.rh h3{font-size:min(25px,6.5vw)!important}.ar{gap:0}.ar button{width:40px}.ar svg{width:28px}.pic .box{gap:2px}.pic .go{width:40px}.wood .moon{width:120px;top:20px;right:-26px;opacity:.5}.wood .s1,.wood .moon{display:none}.wood .s2,.wood .s3{height:720px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
@@ -284,7 +293,9 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
       <div><h2 class="vine">Дорогу покажу, <br>а&nbsp;йти маєш ти</h2>
       <p class="in">Я&nbsp;Смолій Сергій. Вчився в&nbsp;різних майстрів, наставників і&nbsp;провідників. Багато часу проводжу в&nbsp;лісі: там знімаю відео про життєві ситуації та&nbsp;даю поради. <b>Чому мені довіряють? <em>Шосте чуття.</em></b></p></div>
       <!-- ЗАГЛУШКИ: замінити справжніми відгуками перед запуском -->
-      <div><h3>Що кажуть люди</h3><div class="revs"><div class="rev">Тут буде відгук</div><div class="rev"><span class="owl2" aria-hidden="true"></span>І&nbsp;тут буде відгук</div></div></div>
+      <!-- справжній відгук: <button class="rev"><img src="img/vidguky/1.jpg" alt="Відгук, скрін переписки"></button> -->
+      <div><div class="rh"><h3>Що кажуть люди</h3><div class="ar" id="ar"><button aria-label="Попередні відгуки"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M31 12.5C22 11 13 13 4 12M12 3L3 12L13 21"/></svg></button><button aria-label="Наступні відгуки"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M3 12.5C12 11 21 13 30 12M22 3L31 12L21 21"/></svg></button></div></div>
+      <div class="revs" id="revs"><button class="rev" aria-label="Місце для відгуку 1"><span class="ph"><b>Тут буде скрін</b><i></i><i></i><i></i><i></i><i></i></span></button><button class="rev" aria-label="Місце для відгуку 2"><span class="owl2" aria-hidden="true"></span><span class="ph"><b>Тут буде скрін</b><i></i><i></i><i></i><i></i><i></i></span></button><button class="rev" aria-label="Місце для відгуку 3"><span class="ph"><b>Тут буде скрін</b><i></i><i></i><i></i><i></i><i></i></span></button><button class="rev" aria-label="Місце для відгуку 4"><span class="ph"><b>Тут буде скрін</b><i></i><i></i><i></i><i></i><i></i></span></button><button class="rev" aria-label="Місце для відгуку 5"><span class="ph"><b>Тут буде скрін</b><i></i><i></i><i></i><i></i><i></i></span></button></div></div>
     </div>
     <div class="film" id="film"><video src="img/slovo.mp4" poster="img/slovo.jpg" preload="none" playsinline></video><button aria-label="Увімкнути відео Сергія"><svg viewBox="0 0 80 80" aria-hidden="true"><path fill-rule="evenodd" d="M40 2A38 38 0 1 1 39.9 2ZM31 22V58L61 40Z"/></svg><b>Послухай, як я&nbsp;говорю<small>Відео на 2 хвилини</small></b></button></div>
     <div class="side2">
@@ -296,6 +307,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
 </section>
 </main>
 
+<dialog class="pic" id="pic" aria-label="Відгук"><div class="box"><button class="x" aria-label="Закрити">✕</button><button class="go" aria-label="Попередній"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M31 12.5C22 11 13 13 4 12M12 3L3 12L13 21"/></svg></button><figure></figure><button class="go" aria-label="Наступний"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M3 12.5C12 11 21 13 30 12M22 3L31 12L21 21"/></svg></button></div></dialog>
 <dialog id="dlg" aria-labelledby="dt"><div class="box">
   <button class="x" aria-label="Закрити" data-close>✕</button>
   <h2 class="vine" id="dt">Подзвони або напиши</h2><p>Відповідаю протягом години.</p>
@@ -412,6 +424,13 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   // відео: перше натискання вмикає його зі звуком, далі звичайні кнопки програвача
   const film = $("#film"), vid = film.querySelector("video"); film.querySelector("button").onclick = () => { film.classList.add("play"); vid.controls = true; vid.play().catch(() => {}); vid.focus(); };
   new IntersectionObserver(e => { if (!e[0].isIntersecting) vid.pause(); }).observe(film);
+  // відгуки: стрілки з'являються, лише коли є що гортати; натиснув на скрін, і він на весь екран
+  const revs = $("#revs"), ar = $("#ar"), rv = [...revs.children], pic = $("#pic"), fig = pic.querySelector("figure"), [aL, aR] = ar.children, [gL, gR] = pic.querySelectorAll(".go"); let at = 0;
+  const edge = () => { const m = revs.scrollWidth - revs.clientWidth; ar.hidden = m < 12; aL.disabled = revs.scrollLeft < 8; aR.disabled = revs.scrollLeft > m - 8; revs.classList.toggle("more", m >= 12 && !aR.disabled); };
+  const slip = k => revs.scrollBy({ left: k * (rv[0].offsetWidth + 16) * 2, behavior: still ? "auto" : "smooth" }); aL.onclick = () => slip(-1); aR.onclick = () => slip(1);
+  revs.addEventListener("scroll", edge, { passive: true }); new ResizeObserver(edge).observe(revs); edge();
+  const show = i => { at = (i + rv.length) % rv.length; fig.replaceChildren(rv[at].querySelector("img,.ph").cloneNode(true)); }; rv.forEach((b, i) => b.onclick = () => { show(i); gL.hidden = gR.hidden = rv.length < 2; pic.showModal(); });
+  gL.onclick = () => show(at - 1); gR.onclick = () => show(at + 1); pic.querySelector(".x").onclick = () => pic.close(); pic.onclick = e => { if (e.target === pic || e.target.className === "box") pic.close(); }; pic.onkeydown = e => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); };
   // запис
   const dlg = $("#dlg"); document.querySelectorAll("[data-open]").forEach(b => b.onclick = e => { if (b.hash && $(b.hash)) return; /* є футер #talk: ведемо туди, поки нема: віконце */ e.preventDefault(); dlg.showModal(); });
   $("[data-close]").onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
