@@ -148,6 +148,42 @@ h1{max-width:none!important;font-size:clamp(64px,min(10.4vw,16.4svh),186px)}
 .end{position:absolute;left:50%;bottom:5%;translate:-50% 0;width:max-content;text-align:center;isolation:isolate}.end::before{content:"";position:absolute;z-index:-1;inset:-34px -70px;background:radial-gradient(closest-side,rgba(0,0,0,.95) 55%,transparent)}
 .end p{font-weight:700;font-size:clamp(19px,1.45vw,29px);line-height:1.15;margin-bottom:12px}
 
+/* про мене: мозаїка з карток різної висоти в нічному лісі */
+.about{position:relative;isolation:isolate;overflow:hidden;--H:clamp(680px,100svh,1180px);height:var(--H);--vh:min(calc(var(--H) - 150px),860px);--vw:calc(var(--vh)*.5625)}
+.wood{position:absolute;inset:0;z-index:-1;pointer-events:none}.wood i{position:absolute;background:var(--i) 0 0/300% 100% no-repeat}
+.wood::before{content:"";position:absolute;inset:0;background:radial-gradient(circle 46vw at 74% 12%,rgba(214,222,236,.2),rgba(120,134,160,.08) 48%,transparent 72%);-webkit-mask:linear-gradient(transparent,#000 24%);mask:linear-gradient(transparent,#000 24%)}
+.wood .moon{--i:url(img/lino/moon.webp);width:15%;aspect-ratio:330/350;right:12%;top:8.5%;opacity:.9}
+.wood .s{--i:url(img/lino/spruce.webp);aspect-ratio:390/1040;bottom:-8%;opacity:.17;-webkit-mask:linear-gradient(transparent 6%,#000 40%);mask:linear-gradient(transparent 6%,#000 40%)}.wood .s1{height:112%;left:-9%}.wood .s2{height:118%;left:32%}.wood .s3{height:112%;right:-7%}
+.wood::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#000)}
+.mos{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) var(--vw) minmax(0,25%);column-gap:clamp(22px,2.6vw,56px);padding:84px 0 34px}
+.me{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:6px 0 10px}
+.me h2.vine{font-size:clamp(34px,min(3.7vw,calc(var(--H)*.082)),73px);line-height:1.05;white-space:nowrap}
+.me .in{margin-top:clamp(12px,1.9vh,22px);font-size:clamp(19px,1.6vw,32px);line-height:1.31;max-width:27em}.me .in b{display:block;margin-top:.5em;font-weight:700;font-size:1.14em}.me .in b em{font-style:normal;color:var(--gold)}
+.me h3{font:400 clamp(22px,1.75vw,36px)/1.05 var(--vine);margin-bottom:14px}
+.revs{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(12px,1.1vw,22px);align-items:end}
+.rev{position:relative;isolation:isolate;height:clamp(138px,calc(var(--H)*.265),310px);padding:clamp(14px,1.2vw,26px);display:flex;flex-direction:column;justify-content:flex-end;color:#a8a296;font-size:clamp(17px,1.2vw,23px);line-height:1.25;transition:color .3s,transform .5s var(--ease)}
+.rev:nth-child(2){height:clamp(112px,calc(var(--H)*.195),230px)}
+.rev::before{content:"";position:absolute;z-index:-1;inset:0;background:#0a0907;border:3px dashed #6d6961;filter:url(#cut);transition:border-color .3s}
+.rev::after{content:"„";position:absolute;left:clamp(12px,1.1vw,24px);top:0;font:400 clamp(64px,5vw,104px)/.35 var(--vine);color:#6d6961;transition:color .3s}
+.rev:hover{color:#fff;transform:translateY(-6px)}.rev:hover::before{border-color:var(--gold)}.rev:hover::after{color:var(--gold)}
+.film{position:relative;isolation:isolate;align-self:start;height:var(--vh);transition:transform .5s var(--ease)}
+.film::before{content:"";position:absolute;z-index:-1;inset:-6px;background:#fff;filter:url(#cut);transition:background-color .35s}
+.film:hover::before,.film.play::before{background:var(--gold)}
+.film video{display:block;width:100%;height:100%;object-fit:cover;background:#000;filter:grayscale(1) contrast(1.18) brightness(.86);transition:filter .6s}.film:hover video{filter:grayscale(.35)}.film.play video{filter:none}
+.film button{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:12px;padding:clamp(16px,1.5vw,30px);color:#fff;text-align:left;background:linear-gradient(transparent 52%,rgba(0,0,0,.86));cursor:pointer}
+.film.play button{display:none}
+.film button svg{width:clamp(66px,5vw,104px);fill:var(--gold);filter:url(#cut);transition:transform .35s var(--ease)}.film button:hover svg{transform:scale(1.1)}
+.film button b{font:700 clamp(22px,1.6vw,32px)/1.12 var(--body)}.film button small{display:block;margin-top:4px;font-size:.74em;font-weight:500;color:#e4e0d8}
+.side2{display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(18px,2.6vh,34px);padding-bottom:26px}
+.side2 blockquote{font:400 clamp(25px,2.15vw,44px)/1.1 var(--vine);color:var(--gold);text-shadow:0 0 14px #000,0 0 5px #000}
+.fitc{position:relative;isolation:isolate;padding:clamp(15px,2.1vh,28px) clamp(18px,1.5vw,32px) clamp(17px,2.4vh,30px);transition:transform .5s var(--ease)}
+.fitc::before{content:"";position:absolute;z-index:-1;inset:0;background:#0a0907;border:4px solid var(--gold);filter:url(#cut);transition:background-color .35s}.fitc.no2::before{border-color:#8b867c}
+.fitc h3{font:400 clamp(22px,1.75vw,36px)/1.05 var(--vine);color:var(--gold)}.fitc.no2 h3{color:#fff}
+.fitc p{margin-top:8px;font-size:clamp(17px,1.24vw,24px);line-height:1.29;color:#e4e0d8}
+.fitc.yes{margin-left:-8%}.fitc.no2{margin-right:-3%}
+.fitc:hover{transform:translateY(-8px)}
+.owl2{position:absolute;right:8%;bottom:calc(100% - 7px);width:clamp(62px,4.9vw,100px);aspect-ratio:170/216;background:url(img/lino/owl.webp) 0 0/300% 100% no-repeat;pointer-events:none}
+
 /* вікно запису */
 dialog{margin:auto;border:0;background:none;color:#fff;width:min(480px,92vw);padding:0;overflow:visible}
 dialog::backdrop{background:rgba(0,0,0,.82)}
@@ -164,7 +200,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
  .first .sub{font-size:38px}.first>*{max-width:720px}
 }
 @media(min-width:901px) and (max-height:820px){.first{padding:16px 0 18px}.first .sub{margin:20px 0 24px}.first .btn{padding:14px 34px 17px}}
-@media(min-width:901px) and (max-width:1200px){.end p{font-size:18px}.end .btn{font-size:20px;padding:12px 20px 15px}.card.trunk{left:0}.card.roots{right:0}.who{--at:27%}}
+@media(min-width:901px) and (max-width:1200px){.about{--vh:min(calc(var(--H) - 150px),48vw)}.mos{grid-template-columns:minmax(0,1fr) var(--vw) minmax(0,28%)}.film{align-self:center}.me h2.vine{font-size:3.45vw}.me .in{font-size:18.5px}.fitc h3{font-size:1.85vw}.fitc.yes{margin-left:0}.fitc.no2{margin-right:0}.side2 blockquote{font-size:2.05vw}.end p{font-size:18px}.end .btn{font-size:20px;padding:12px 20px 15px}.card.trunk{left:0}.card.roots{right:0}.who{--at:27%}}
 .ttl br{display:none}
 @media(max-width:900px){
  body{font-size:18px}.w{width:calc(100% - 36px)}
@@ -181,6 +217,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
  .shape{-webkit-mask-image:url(img/lino/tree-tall.webp);mask-image:url(img/lino/tree-tall.webp)}.tree{-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 94%,transparent)}.tree::after{background:rgba(0,0,0,.35)}
  .kinsec{height:auto}.tw{padding:78px 0 60px}.ttl,.card,.end{position:relative;inset:auto!important;translate:none}.ttl h2{white-space:normal;font-size:clamp(33px,9.6vw,60px)}.ttl p{font-size:21.5px}.card{width:91%;margin-top:150px;padding:20px 20px 22px}.card.boughs,.card.roots{margin-left:9%}.card h3{font-size:31px}.card b,.card p{font-size:19px}.card ul{font-size:18.5px;gap:10px;margin-top:14px}.card .no{font-size:76px;right:22px}.card:hover{transform:none}.end{width:100%;margin-top:64px}.end p{font-size:22px}.end .btn{width:100%;padding-inline:12px;font-size:24px}
 }
+@media(max-width:900px){.about{height:auto}.mos{display:flex;flex-direction:column;gap:34px;padding:78px 0 64px}.me{display:contents}.me>div:last-child{order:3}.me h2.vine{white-space:normal;font-size:clamp(33px,9.6vw,60px)}.me .in{font-size:21px}.film{width:100%;max-width:420px;height:auto;aspect-ratio:9/16;align-self:center}.film button b{font-size:26px}.film button svg{width:84px}.side2{padding:0;gap:26px}.side2 blockquote{font-size:33px}.fitc.yes{margin:0 7% 0 0}.fitc.no2{margin:44px 0 0 7%}.fitc h3,.me h3{font-size:27px}.fitc p{font-size:19px}.owl2{width:72px}.rev{height:170px;font-size:18px}.rev:nth-child(2){height:136px}.wood .moon{width:120px;top:20px;right:-26px;opacity:.5}.wood .s1,.wood .moon{display:none}.wood .s2,.wood .s3{height:720px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
@@ -237,6 +274,23 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
     <div class="card trunk" data-part="trunk"><span class="no" aria-hidden="true">3</span><h3>Стовбур</h3><b>опора в&nbsp;собі</b><p>Те, що тримає, коли хитає: самоцінність, спокій, відповідальність за&nbsp;своє життя.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7718358136075160840">Тільки ти в&nbsp;праві собі допомогти</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7716187242590391570">Чи ти зраджуєш собі?</a></li></ul></div>
     <div class="card roots" data-part="roots"><span class="no" aria-hidden="true">4</span><h3>Коріння</h3><b>рід і&nbsp;сім’я</b><p>Чого не&nbsp;видно, але воно живить усе інше: батьки, діти, рід, з&nbsp;якого ти вийшов.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7703292746575957269">Моя сім’я моя фортеця</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7703560068490480916">Батьки, діти, жінка або чоловік</a></li></ul></div>
     <div class="end"><p>Знаєш, де болить? Почнемо звідти.</p><button class="btn" data-open>Домовитись про розмову</button></div>
+  </div>
+</section>
+<section class="about" id="about" data-track="Про мене">
+  <div class="wood" aria-hidden="true"><i class="s s1"></i><i class="s s2"></i><i class="s s3"></i><i class="moon"></i></div>
+  <div class="w mos">
+    <div class="me">
+      <div><h2 class="vine">Дорогу покажу, <br>а&nbsp;йти маєш ти</h2>
+      <p class="in">Я&nbsp;Смолій Сергій. Вчився в&nbsp;різних майстрів, наставників і&nbsp;провідників. Багато часу проводжу в&nbsp;лісі: там знімаю відео про життя, емоції та&nbsp;стосунки. <b>Чому мені довіряють? <em>Шосте чуття.</em></b></p></div>
+      <!-- ЗАГЛУШКИ: замінити справжніми відгуками перед запуском -->
+      <div><h3>Що кажуть люди</h3><div class="revs"><div class="rev">Тут буде відгук</div><div class="rev"><span class="owl2" aria-hidden="true"></span>І&nbsp;тут буде відгук</div></div></div>
+    </div>
+    <div class="film" id="film"><video src="img/slovo.mp4" poster="img/slovo.jpg" preload="none" playsinline></video><button aria-label="Увімкнути відео Сергія"><svg viewBox="0 0 80 80" aria-hidden="true"><path fill-rule="evenodd" d="M40 2A38 38 0 1 1 39.9 2ZM31 22V58L61 40Z"/></svg><b>Послухай, як я&nbsp;говорю<small>Відео на 2 хвилини</small></b></button></div>
+    <div class="side2">
+      <blockquote>Маєш тільки те, в&nbsp;що ти віриш</blockquote>
+      <div class="fitc yes"><h3>Приходь, якщо</h3><p>втрачаєш рівновагу чи надію. Або зовні все ніби добре, а&nbsp;всередині відчуваєш, що так далі не&nbsp;хочеш.</p></div>
+      <div class="fitc no2"><h3>Не&nbsp;візьмусь, якщо</h3><p>ти не&nbsp;хочеш брати відповідальність за&nbsp;себе. Я&nbsp;допоможу побачити дорогу, але йти нею маєш ти.</p></div>
+    </div>
   </div>
 </section>
 </main>
@@ -354,6 +408,9 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
     if (still) run(); else new IntersectionObserver((e, ob) => { if (e.some(x => x.isIntersecting)) { ob.disconnect(); setTimeout(run, wait); } }, { threshold: .4 }).observe(el);
   };
   document.fonts.load('400 100px "Ruslan Display"', "Досить").then(() => new Promise(r => document.readyState === "complete" ? r() : addEventListener("load", r))).then(() => document.querySelectorAll(".vine").forEach(el => vine(el, el.tagName === "H1" ? 900 : 350)));
+  // відео: перше натискання вмикає його зі звуком, далі звичайні кнопки програвача
+  const film = $("#film"), vid = film.querySelector("video"); film.querySelector("button").onclick = () => { film.classList.add("play"); vid.controls = true; vid.play().catch(() => {}); vid.focus(); };
+  new IntersectionObserver(e => { if (!e[0].isIntersecting) vid.pause(); }).observe(film);
   // запис
   const dlg = $("#dlg"); document.querySelectorAll("[data-open]").forEach(b => b.onclick = e => { if (b.hash && $(b.hash)) return; /* є футер #talk: ведемо туди, поки нема: віконце */ e.preventDefault(); dlg.showModal(); });
   $("[data-close]").onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
