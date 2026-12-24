@@ -209,7 +209,7 @@ dialog::backdrop{background:rgba(4,4,4,.82)}
 #ask>label input{display:block;width:100%;margin-top:7px;padding:12px 14px 13px;border:3px solid #8b867c;border-radius:0;background:#0a0907;color:#f7f4ee;font:500 22px/1.2 var(--body);transition:border-color .2s}#ask input::placeholder{color:#8b867c}#ask>label input:focus{outline:0;border-color:var(--gold)}#ask>label input.bad{border-color:#e2562f}
 fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}legend{margin-bottom:7px}fieldset label{position:relative;cursor:pointer}fieldset input{position:absolute;inset:0;opacity:0;cursor:pointer}fieldset span{display:block;padding:10px 4px 12px;text-align:center;border:3px solid #34322f;font-weight:700;font-size:19px;line-height:1.1;transition:border-color .2s,color .2s}fieldset :checked+span{border-color:var(--gold);color:var(--gold)}fieldset :focus-visible+span{outline:2px solid #f7f4ee;outline-offset:2px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}#ask .er{margin:0;color:#ff8a5c;font-size:18px;line-height:1.25}#ask .er:empty{display:none}#ask .btn{width:100%;margin:4px 0 0}#ask .btn:disabled{opacity:.6}.or{margin-top:18px;font-size:18px;color:#a8a296}.or a{color:#f7f4ee;white-space:nowrap}
-@media(max-height:620px){dialog#dlg{max-height:96vh;overflow:auto}}
+@media(max-height:700px){dialog#dlg{max-height:96vh;overflow:auto}}
 dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:scale(.85) rotate(-2deg);opacity:0}}
 
 @media(min-width:1600px){
@@ -380,8 +380,8 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   <form id="ask" novalidate>
     <h2 class="vine" id="dt">Залиш заявку</h2><p>Відповім протягом години.</p>
     <label>Як тебе звати<input name="name" autocomplete="given-name" maxlength="60"></label>
-    <label>Номер телефону<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="0__ ___ __ __"></label>
     <fieldset><legend>Як зручніше</legend><label><input type="radio" name="way" value="Подзвонити" checked><span>Дзвінок</span></label><label><input type="radio" name="way" value="Telegram"><span>Telegram</span></label><label><input type="radio" name="way" value="Viber"><span>Viber</span></label></fieldset>
+    <label><span id="cl">Номер телефону</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="0__ ___ __ __"></label>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="er" role="alert"></p><button class="btn">Надіслати заявку</button>
   </form>
@@ -548,11 +548,15 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   menu.addEventListener("click", e => { fold(false); }); addEventListener("keydown", e => { if (e.key === "Escape") fold(false); }); matchMedia("(max-width:900px)").addEventListener("change", () => fold(false)); bar.querySelector(".logo").addEventListener("click", () => fold(false));
   // запис
   const dlg = $("#dlg"), ask = $("#ask"), er = ask.querySelector(".er"), go = ask.querySelector(".btn"); $("#road [data-open]").onclick = () => { ask.hidden = false; $("#done").hidden = true; er.textContent = ""; dlg.showModal(); };
+  // Telegram: просимо нік (або номер, якщо ніка нема), для дзвінка й Viber номер
+  const ct = ask.elements.phone, kept = { tel: "", nick: "" }; let kind = "tel"; const swap = () => { const k = ask.elements.way.value === "Telegram" ? "nick" : "tel"; if (k === kind) return; kept[kind] = ct.value; kind = k; const t = k === "nick"; ct.type = t ? "text" : "tel"; ct.inputMode = t ? "text" : "tel"; ct.autocomplete = t ? "off" : "tel"; ct.autocapitalize = "none"; ct.spellcheck = false; ct.placeholder = t ? "@нік" : "0__ ___ __ __"; ct.value = kept[k]; ct.classList.remove("bad"); $("#cl").textContent = t ? "Нік у Telegram" : "Номер телефону"; };
+  ask.querySelectorAll("[name=way]").forEach(x => x.onchange = swap);
   ask.oninput = e => { e.target.classList.remove("bad"); er.textContent = ""; };
   ask.onsubmit = async e => { e.preventDefault(); const f = ask.elements, no = (el, t) => { el.classList.add("bad"); er.textContent = t; el.focus(); }, num = f.phone.value.replace(/\D/g, "");
-    if (!f.name.value.trim()) return no(f.name, "Напиши, як тебе звати."); if (num.length < 9 || num.length > 15) return no(f.phone, "Перевір номер: здається, бракує цифр.");
+    if (!f.name.value.trim()) return no(f.name, "Напиши, як тебе звати."); let to = f.phone.value.trim(); const isNum = /^[+\d\s()-]+$/.test(to) && num.length >= 9 && num.length <= 15;
+    if (kind === "nick") { const nk = to.replace(/^(https?:\/\/)?t\.me\//i, "").replace(/^@/, ""); if (/^[a-z]\w{3,31}$/i.test(nk)) to = "@" + nk; else if (!isNum) return no(f.phone, "Перевір нік або напиши номер."); } else if (!isNum) return no(f.phone, "Перевір номер: здається, бракує цифр.");
     go.disabled = true; go.textContent = "Надсилаю…";
-    try { const q = await fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ site: "shugai", name: f.name.value.trim(), contact: f.phone.value.trim(), type: "Розмова", note: "Зручно: " + f.way.value, website: f.website.value }) }), j = await q.json(); if (!q.ok || !j.ok) throw 0; ask.reset(); ask.hidden = true; $("#done").hidden = false; }
+    try { const q = await fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ site: "shugai", name: f.name.value.trim(), contact: to, type: "Розмова", note: "Зручно: " + f.way.value, website: f.website.value }) }), j = await q.json(); if (!q.ok || !j.ok) throw 0; ask.reset(); kept.tel = kept.nick = ""; swap(); ct.value = ""; ask.hidden = true; $("#done").hidden = false; }
     catch { er.textContent = "Не вдалося надіслати. Подзвони або спробуй ще раз."; } go.disabled = false; go.textContent = "Надіслати заявку"; };
   $("[data-close]").onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
 })();
