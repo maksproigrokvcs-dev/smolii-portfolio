@@ -113,11 +113,15 @@ h1{max-width:none!important;font-size:clamp(64px,min(10.4vw,16.4svh),186px)}
 .bar.min .top{padding:4px 0}.bar.min .emb{width:54px}.bar.min .btn{padding:6px 20px 9px;font-size:20px}.bar.min .logo{width:136px;height:40px}.bar.min .top nav a{padding:8px 0}.bar.min .top nav a::after{bottom:3px}
 /* дерево роду на один екран: світло сходить від крони до коріння й косичками доходить до карток */
 .kinsec{position:relative;isolation:isolate;overflow:hidden;--H:clamp(680px,100svh,1180px);height:var(--H)}
-.tree{position:absolute;inset:0;z-index:-1;overflow:hidden;-webkit-mask:linear-gradient(transparent 6%,rgba(0,0,0,.3) 19%,#000 38%,#000 88%,transparent);mask:linear-gradient(transparent 6%,rgba(0,0,0,.3) 19%,#000 38%,#000 88%,transparent)}
+@property --up{syntax:"<percentage>";inherits:false;initial-value:38%}
+.tree{position:absolute;inset:0;z-index:-1;overflow:hidden;-webkit-mask:linear-gradient(transparent 6%,rgba(0,0,0,.3) 19%,#000 var(--up),#000 88%,transparent);mask:linear-gradient(transparent 6%,rgba(0,0,0,.3) 19%,#000 var(--up),#000 88%,transparent);transition:--up .45s}.kinsec[data-z=crown] .tree{--up:22%}
 .tree::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 74% at 50% 56%,transparent 20%,rgba(0,0,0,.66))}
 .shape{position:absolute;inset:0;overflow:hidden;background:#34322f;-webkit-mask:url(img/lino/tree-one.webp) 50% 0/100% 100%;mask:url(img/lino/tree-one.webp) 50% 0/100% 100%;mask-mode:luminance}
 .gold{position:absolute;inset:0;transform:translateY(-100%);background:linear-gradient(#e2a92c,#ffc928 45%,#e09a22 88%,#fff0b8 96%,transparent);transition:opacity .5s}
-/* навів на картку: світиться лише косичка, що веде до неї */
+/* навів на картку: світиться її косичка і та частина дерева, за яку вона відповідає */
+.hot{position:absolute;inset:0;opacity:0;transition:opacity .45s;background:linear-gradient(var(--e))}
+.hot.crown{--e:#ffd95e 20%,#ffc928 33%,transparent 45%}.hot.boughs{--e:transparent 29%,#ffc928 37%,#ffc928 48%,transparent 54%}.hot.trunk{--e:transparent 47%,#ffc928 54%,#ffc928 70%,transparent 76%}.hot.roots{--e:transparent 70%,#ffc928 77%,#f2a51c}
+.kinsec[data-z=crown] .hot.crown,.kinsec[data-z=boughs] .hot.boughs,.kinsec[data-z=trunk] .hot.trunk,.kinsec[data-z=roots] .hot.roots{opacity:1}
 .kinsec[data-z] .gold{opacity:.16}
 .braid,.leaf{transition:filter .45s}.kinsec[data-z] :is(.braid,.leaf){filter:grayscale(1) brightness(.42)}
 .kinsec[data-z=crown] [data-b=crown],.kinsec[data-z=boughs] [data-b=boughs],.kinsec[data-z=trunk] [data-b=trunk],.kinsec[data-z=roots] [data-b=roots]{filter:brightness(1.08) drop-shadow(0 0 12px rgba(255,201,40,.65))!important}
@@ -225,7 +229,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
 </section>
 
 <section class="kinsec" id="kinsec" data-track="Дерево">
-  <div class="tree" aria-hidden="true"><div class="shape"><div class="gold" id="gold"></div></div></div>
+  <div class="tree" aria-hidden="true"><div class="shape"><div class="gold" id="gold"></div><i class="hot crown"></i><i class="hot boughs"></i><i class="hot trunk"></i><i class="hot roots"></i></div></div>
   <div class="w tw">
     <div class="ttl"><h2 class="vine few">Болить у&nbsp;гілках, <br>а&nbsp;причина в&nbsp;корінні</h2><p>Людина як дерево. Подивись, де зараз болить у&nbsp;тебе.</p></div>
     <div class="card crown" data-part="crown"><span class="no" aria-hidden="true">1</span><h3>Крона</h3><b>слова і&nbsp;думки</b><p>Як ти говориш, у&nbsp;що віриш, скільки дозволяєш собі відпочинку й&nbsp;достатку.</p><ul><li><a href="https://www.tiktok.com/@shugai4/video/7719191384573365512">Чи ти чуєш себе, що ти говориш?</a></li><li><a href="https://www.tiktok.com/@shugai4/video/7707620982034337045">Чи бувають випадковості?</a></li></ul></div>
