@@ -327,7 +327,8 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
 #wood2{display:block;width:100%;height:var(--fh);margin-top:clamp(26px,5vh,60px)}
 .owl3{position:absolute;left:var(--ox);top:var(--oy);width:var(--ow);aspect-ratio:170/216;translate:-50% -96%;background:url(img/lino/owl.webp?v=5) 0 0/300% 100% no-repeat}
 .sig{display:flex;justify-content:space-between;gap:20px;padding:16px 0 22px;font-size:clamp(17px,1.05vw,21px);color:#a8a296}.sig a{color:#f7f4ee;text-underline-offset:4px;text-decoration-color:#8b867c;transition:color .2s}.sig a:hover{color:var(--gold)}
-@media(max-width:900px){.foot{--fh:150px;padding-top:44px}.fw{flex-direction:column;align-items:flex-start;gap:26px}.flogo i{width:78px}.flogo b{width:160px}.fcol{gap:4px 26px}.fcol a{font-size:21px;padding:9px 0}.fcol .num{font-size:min(38px,9.6vw)}#wood2{margin-top:40px}.sig{font-size:16px;gap:12px;padding-bottom:26px}}
+@media(min-width:901px){nav.fcol{display:none}}
+@media(max-width:900px){.foot{--fh:150px;padding-top:44px}.fw{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:start;gap:30px 20px}.flogo{grid-column:1/-1}.flogo i{width:78px}.flogo b{width:160px}.fcol{display:flex;flex-direction:column;gap:0}.fcol a{font-size:21px;padding:8px 0}.fcol .num{font-size:min(27px,6.9vw)}nav.fcol{order:2}#wood2{margin-top:40px}.sig{font-size:16px;gap:12px;padding-bottom:26px}}
 @media(max-width:900px){.about{height:auto}.mos{display:flex;flex-direction:column;gap:34px;padding:78px 0 64px}.me{display:contents}.me>div:last-child{order:3}.me h2.vine{white-space:normal;font-size:clamp(33px,9.6vw,60px)}.me .in{font-size:21px}.film{width:100%;max-width:420px;height:auto;aspect-ratio:9/16;align-self:center}.film button b{font-size:26px}.film button svg{width:84px}.side2{padding:0;gap:16px}.side2 blockquote{margin-bottom:10px}.side2 blockquote{font-size:33px}.fitc.yes,.fitc.no2{margin:0}.fitc h3,.me h3{font-size:min(27px,6.7vw)}.fitc p{font-size:19px}.owl2{width:72px}.revs{--rh:270px;margin:-64px -18px 0;padding:70px 18px 8px}.rev{width:152px;scroll-margin-left:18px}.rh{gap:6px}.rh h3{font-size:min(25px,6.5vw)!important}.ar{gap:0}.ar button{width:40px}.ar svg{width:28px}.pic .box{gap:2px}.pic .go{width:40px}.wood .moon{width:120px;top:20px;right:-26px;opacity:.5}.wood .s1,.wood .moon{display:none}.wood .s2,.wood .s3{height:720px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -428,6 +429,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
 <footer class="foot" id="talk" data-track="Контакти">
   <div class="w fw">
     <a class="flogo" href="#hero" aria-label="Шугай, на початок"><i></i><b></b></a>
+    <nav class="fcol" aria-label="Блоки сайту"><a href="#mind">Питання</a><a href="#kinsec">Дерево</a><a href="#about">Про мене</a><a href="#road">Розмова</a></nav>
     <div class="fcol"><a class="num" href="tel:+380950877834">095 087 78 34</a><a href="https://t.me/+380950877834" target="_blank" rel="noopener">Telegram</a><a href="viber://chat?number=%2B380950877834">Viber</a><a href="https://www.tiktok.com/@shugai4" target="_blank" rel="noopener">TikTok</a></div>
   </div>
   <canvas id="wood2" aria-hidden="true"></canvas><span class="owl3" aria-hidden="true"></span>
