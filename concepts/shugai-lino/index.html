@@ -218,13 +218,16 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
  body{font-size:18px}.w{width:calc(100% - 36px)}
  .top{gap:8px;padding:10px 0 8px}.logo{width:104px;height:31px}.btn.sm{padding:9px 15px 12px;font-size:18.5px}.emb{width:78px}
  .side{justify-content:flex-start}.side:last-child{justify-content:flex-end}.top nav,.emb{display:none!important}
- .mbtn{display:flex;align-items:center;gap:7px;padding:0 4px;color:var(--gold);cursor:pointer;-webkit-tap-highlight-color:transparent}.mbtn span{width:66px;aspect-ratio:1;background:url(img/lino/drum.webp?v=5) 0 0/300% 100% no-repeat;transition:width .35s var(--ease)}.bar.min .mbtn span{width:50px}.mbtn.hit span{animation:hit .5s}
- .mbtn svg{width:27px;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round}.mbtn path{transform-origin:15px 13px;transition:transform .35s var(--ease),opacity .2s}.mbtn[aria-expanded=true] path:nth-child(1){transform:translateY(8px) rotate(45deg)}.mbtn[aria-expanded=true] path:nth-child(2){opacity:0}.mbtn[aria-expanded=true] path:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+ .top{display:flex;justify-content:space-between;min-height:84px}
+ .mbtn{display:block;position:absolute;left:50%;top:9px;translate:-50% 0;width:66px;height:66px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:left .5s var(--ease),translate .5s var(--ease)}.mbtn span{position:absolute;inset:0;background:url(img/lino/drum.webp?v=5) 0 0/300% 100% no-repeat;filter:drop-shadow(0 2px 10px #040404);transition:opacity .3s}.mbtn.hit span{animation:hit .5s}
+ .mbtn svg{position:absolute;inset:0;margin:auto;width:34px;fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;opacity:0;transition:opacity .3s}.mbtn[aria-expanded=true] span{opacity:.32}.mbtn[aria-expanded=true] svg{opacity:1}
+ .bar:is(.min,.lock){background:none;pointer-events:none}.bar.min::after{opacity:0}.bar:is(.min,.lock) .mbtn{left:100%;translate:-92% 0;pointer-events:auto}
+ .bar .logo,.bar .btn{transition:opacity .25s,visibility .25s}.bar:is(.min,.lock) :is(.logo,.btn){opacity:0;visibility:hidden}
  .menu{position:fixed;z-index:19;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(20px,4.500vh,40px);padding:84px 18px 40px;background:#040404;overflow:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.menu.open{opacity:1;visibility:visible}
  .menu::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:118vw;aspect-ratio:1;translate:-50% -50%;background:url(img/lino/drum.webp?v=5) 0 0/300% 100% no-repeat;opacity:.07}
  .menu nav{display:flex;flex-direction:column;align-items:center;gap:clamp(4px,1.500vh,14px)}.menu nav a{padding:8px 20px;font:400 clamp(34px,10.500vw,50px)/1.1 var(--vine);text-decoration:none;transform:translateY(18px);opacity:0;transition:transform .5s var(--ease),opacity .4s,color .2s}.menu.open nav a{transform:none;opacity:1}.menu nav a:active{color:var(--gold)}.menu.open nav a:nth-child(2){transition-delay:.06s}.menu.open nav a:nth-child(3){transition-delay:.12s}.menu.open nav a:nth-child(4){transition-delay:.18s}
- .menu .btn{width:100%;max-width:400px;padding-inline:12px;font-size:24px}.bar.lock{background:#040404}
- .hero{min-height:0;padding-top:88px}.bar.min .top{padding:5px 0}.bar.min .emb{width:46px}.bar.min .logo{width:104px;height:31px}.bar.min .btn{padding:6px 14px 9px;font-size:18px}.first{display:block;padding:26px 0 0}
+ .menu .btn{width:100%;max-width:400px;padding-inline:12px;font-size:24px}
+ .hero{min-height:0;padding-top:88px}.bar.min .top{padding:10px 0 8px}.bar.min .logo{width:104px;height:31px}.bar.min .btn{padding:9px 15px 12px;font-size:18.5px}.first{display:block;padding:26px 0 0}
  h1{font-size:clamp(60px,19.6vw,124px)}.first .sub{margin:28px 0 26px;font-size:21px}
  .first .sub{font-size:24px!important}.first .sub,.say p{filter:none!important}.first .btn{width:100%;padding-inline:12px;font-size:24px}.box h2.vine{font-size:29px}.box .btn{margin:7px 4px}
  .who{position:relative;right:auto;bottom:auto;left:50%;translate:-50% 0;width:118vw;margin-top:34px}.sergiy{-webkit-mask:linear-gradient(#040404 74%,transparent 98%);mask:linear-gradient(#040404 74%,transparent 98%)}
@@ -248,11 +251,11 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   <header class="w top">
     <div class="side"><a class="logo" href="#hero" aria-label="Шугай, на початок"><span class="a"></span></a><nav aria-label="Меню"><a href="#mind">Питання</a><a href="#kinsec">Дерево</a></nav></div>
     <a class="emb" href="#hero" aria-label="Шугай, на початок"></a>
-    <button class="mbtn" id="mbtn" aria-label="Меню" aria-expanded="false" aria-controls="menu"><span></span><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M3 5C10 4 18 6 27 4.5"/><path d="M3 13C11 12 19 14 27 13"/><path d="M3 21C9 22 18 20 27 21.5"/></svg></button>
+    <button class="mbtn" id="mbtn" aria-label="Меню" aria-expanded="false" aria-controls="menu"><span></span><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 5C11 11 19 19 26 25M26 4C19 11 11 19 4 26"/></svg></button>
     <div class="side"><nav aria-label="Меню, продовження"><a href="#about">Про мене</a><a href="#talk" data-open>Контакти</a></nav><button class="btn sm" data-open>Написати</button></div>
   </header>
 </div>
-<div class="menu" id="menu"><nav aria-label="Меню сайту"><a href="#mind">Питання</a><a href="#kinsec">Дерево</a><a href="#about">Про мене</a><a href="#talk" data-open>Контакти</a></nav><button class="btn" data-open>Домовитись про розмову</button></div>
+<div class="menu" id="menu"><nav aria-label="Меню сайту"><a href="#mind">Питання</a><a href="#kinsec">Дерево</a><a href="#about">Про мене</a><a href="#talk" data-open>Контакти</a></nav><button class="btn" data-open>Написати</button></div>
 <section class="hero" id="hero" data-track="Перший екран">
   <div class="w first">
     <h1 class="vine">Досить <br>ходити <br>по колу</h1>
@@ -444,7 +447,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}@keyframes pop{from{transform:s
   // меню на телефоні
   const mb = $("#mbtn"), menu = $("#menu"), fold = v => { mb.setAttribute("aria-expanded", v); mb.setAttribute("aria-label", v ? "Закрити меню" : "Меню"); menu.classList.toggle("open", v); bar.classList.toggle("lock", v); document.documentElement.style.overflow = v ? "hidden" : ""; };
   mb.onclick = () => { mb.classList.remove("hit"); void mb.offsetWidth; mb.classList.add("hit"); fold(!menu.classList.contains("open")); };
-  menu.addEventListener("click", e => { if (e.target.closest("a,button")) fold(false); }); addEventListener("keydown", e => { if (e.key === "Escape") fold(false); }); matchMedia("(max-width:900px)").addEventListener("change", () => fold(false)); bar.querySelector(".logo").addEventListener("click", () => fold(false));
+  menu.addEventListener("click", e => { fold(false); }); addEventListener("keydown", e => { if (e.key === "Escape") fold(false); }); matchMedia("(max-width:900px)").addEventListener("change", () => fold(false)); bar.querySelector(".logo").addEventListener("click", () => fold(false));
   // запис
   const dlg = $("#dlg"); document.querySelectorAll("[data-open]").forEach(b => b.onclick = e => { if (b.hash && $(b.hash)) return; /* є футер #talk: ведемо туди, поки нема: віконце */ e.preventDefault(); dlg.showModal(); });
   $("[data-close]").onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
