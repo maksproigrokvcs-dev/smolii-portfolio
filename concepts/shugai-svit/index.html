@@ -197,12 +197,10 @@ dialog{margin:auto;border:0;background:none;color:var(--spruce);padding:0;overfl
 .sig{display:flex;justify-content:space-between;gap:20px;padding:16px 0 22px;font-size:clamp(17px,1.05vw,21px);color:#d5dfce}.sig::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);top:-1px;bottom:0;background:var(--spruce)}.sig a{color:#f4f3ea;text-underline-offset:4px;text-decoration-color:var(--sun);transition:color .2s}.sig a:hover{color:var(--sun)}
 @media(min-width:901px){nav.fcol{display:none}}
 @media(min-width:901px) and (max-width:1200px){.stops h3{font-size:1.7vw}.stops p{font-size:16.5px}.pr .btn{font-size:17px}.pr p,.pr li{font-size:16.5px}}
-/* вхід: кострище розгоряється, поки вантажиться сайт, далі дим розходиться */
-#fire{position:fixed;z-index:60;inset:0;display:grid;place-content:center;justify-items:center;background:var(--mist);cursor:pointer;touch-action:none;transition:opacity .9s .5s ease;animation:gone .01s 9s forwards}@keyframes gone{to{opacity:0;visibility:hidden}}
-.hearth{position:relative;width:min(1000px,112vw,96svh);aspect-ratio:960/760;transition:transform 1.3s ease-in,opacity .8s ease}.hearth img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s ease}.hearth.on img:first-child{opacity:1}.hearth.on img+img{opacity:1;animation:coal 1.9s .8s ease-in-out infinite alternate}@keyframes coal{to{opacity:.35}}
-.hearth canvas{position:absolute;left:22%;width:56%;bottom:22%;height:80%}
-#fire p{margin-top:-.7em;font:400 clamp(28px,2.7vw,52px)/1.1 var(--vine);color:var(--spruce);opacity:0;translate:0 8px;transition:opacity .7s .25s,translate .7s .25s var(--ease)}#fire.txt p{opacity:1;translate:none}
-#fire.out{opacity:0;pointer-events:none}#fire.out .hearth{transform:translateY(-4%) scale(1.05);opacity:0;transition:transform .7s ease-in,opacity .55s ease}#fire.out p{opacity:0;transition:opacity .35s}
+/* вхід: намальована ватра горить, поки вантажиться сайт, далі туман розходиться */
+#fire{position:fixed;z-index:60;inset:0;display:grid;place-content:center;background:var(--mist);cursor:pointer;touch-action:none;transition:opacity .9s .4s ease;animation:gone .01s 9s forwards}@keyframes gone{to{opacity:0;visibility:hidden}}
+#fire i{display:block;width:clamp(230px,min(27vw,52svh),480px);aspect-ratio:520/555;background:url(img/svit/vatra.webp) 0 0/300% 100% no-repeat;opacity:0;transform:scale(.8);transform-origin:50% 96%;transition:opacity .45s ease,transform .8s var(--ease);animation:boil .48s steps(1) infinite}@keyframes boil{0%{background-position:0 0}33.3%{background-position:50% 0}66.6%{background-position:100% 0}}
+#fire.on i{opacity:1;transform:none}#fire.out{opacity:0;pointer-events:none}#fire.out i{opacity:0;transform:scale(.86)}
 .burn .veil{animation-play-state:paused;opacity:1}
 .menu{display:none}
 @media(min-width:901px) and (max-width:1200px){.top nav{gap:16px}.top nav a{font-size:17px}.logo{width:128px}.btn.sm{font-size:18px;padding:10px 16px 13px}}
@@ -242,31 +240,16 @@ dialog{margin:auto;border:0;background:none;color:var(--spruce);padding:0;overfl
 </style>
 </head>
 <body>
-<div id="fire" role="status" aria-label="Сайт завантажується"><div class="hearth"><img src="img/svit/zhar.webp" alt=""><img src="img/svit/polumia.webp" alt=""><canvas width="360" height="410" aria-hidden="true"></canvas></div><p>Сідай до вогню</p></div>
+<div id="fire" role="status" aria-label="Сайт завантажується"><i></i></div>
 <script>
-(() => { // вхід із кострищем; посилання на блок, «назад» і вимкнені анімації його пропускають
+(() => { // вхід із ватрою; посилання на блок, «назад» і вимкнені анімації його пропускають
   const f = document.getElementById("fire"), root = document.documentElement, nav = performance.getEntriesByType("navigation")[0];
   if (location.hash || nav && nav.type === "back_forward" || matchMedia("(prefers-reduced-motion: reduce)").matches) { f.remove(); window.hearth = Promise.resolve(); return; }
-  root.classList.add("burn"); let go, over = false, t0 = 0, last = performance.now() + 250, grow = 0; window.hearth = new Promise(r => go = r);
-  const h = f.querySelector(".hearth"), cv = f.querySelector("canvas"), wait = ms => new Promise(r => setTimeout(r, ms)), pic = u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; });
-  const leave = () => { if (over) return; over = true; f.classList.add("out"); setTimeout(() => { root.classList.remove("burn"); go(); }, 500); setTimeout(() => f.remove(), 1500); };
-  // язики полум'я: шум, що біжить угору, звужується й рветься на кінцях
-  const flame = () => { const g = cv.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false }); if (!g) return; const sh = (k, s) => { const o = g.createShader(k); g.shaderSource(o, s); g.compileShader(o); return o; }, p = g.createProgram();
-    g.attachShader(p, sh(g.VERTEX_SHADER, "attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}"));
-    g.attachShader(p, sh(g.FRAGMENT_SHADER, `precision highp float;varying vec2 v;uniform float t,k;
-float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float m(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
-float tongue(vec2 u,float c,float w,float H,float s){float y=u.y/(H*k+.001);float sway=(m(vec2(s,u.y*2.2-t*1.5))-.47)*.75*y;float x=(u.x-c-sway)/w;float r=m(vec2(u.x*5.+s,u.y*3.6-t*2.5));return (1.-y)*1.05-x*x*(.55+y*1.5)+(r-.5)*(.35+1.5*y);}
-void main(){vec2 u=vec2(v.x*2.-1.,v.y-.06);float d=tongue(u,-.03,.36,.86,1.7);d=max(d,tongue(u,-.4,.23,.52,5.3));d=max(d,tongue(u,.37,.25,.6,9.1));d=max(d,tongue(u,.16,.24,.74,13.7));
-float bs=.02+.2*u.x*u.x+(m(vec2(u.x*4.5+3.,t*.25))-.3)*.2;d*=smoothstep(bs,bs+.13,v.y);d*=smoothstep(1.,.8,abs(u.x))*smoothstep(1.,.86,v.y);
-float a=smoothstep(.1,.42,d);vec3 c=mix(vec3(.80,.20,.05),vec3(.95,.47,.08),smoothstep(.15,.5,d));c=mix(c,vec3(1.,.74,.22),smoothstep(.42,.8,d));c=mix(c,vec3(1.,.93,.66),smoothstep(.78,1.15,d));
-a*=mix(.62,.95,smoothstep(bs+.02,bs+.24,v.y))*smoothstep(0.,.25,k);gl_FragColor=vec4(c*a,a);}`)); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) return; g.useProgram(p);
-    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(p, 0, "a"); g.vertexAttribPointer(g.getAttribLocation(p, "a"), 2, g.FLOAT, false, 0, 0); const ut = g.getUniformLocation(p, "t"), uk = g.getUniformLocation(p, "k");
-    const draw = now => { if (!f.isConnected) { const x = g.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); return; } t0 = t0 || now; grow += ((over ? .15 : 1) - grow) * (1 - Math.exp(Math.min(0, last - now) / (over ? 270 : 460))); last = now; g.uniform1f(ut, (now - t0) / 1000 + 3); g.uniform1f(uk, grow); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.drawArrays(g.TRIANGLES, 0, 3); requestAnimationFrame(draw); }; requestAnimationFrame(draw); };
-  const hero = matchMedia("(max-width:900px)").matches ? "img/svit/sergiy-tel.webp" : "img/svit/sergiy-2.webp", word = document.fonts ? document.fonts.load('400 40px "Ruslan Display"', "Сідай до вогню").catch(() => {}) : Promise.resolve();
-  Promise.race([word, wait(1500)]).then(() => f.classList.add("txt"));
-  const lit = Promise.all([pic("img/svit/zhar.webp"), pic("img/svit/polumia.webp")]).then(() => { h.classList.add("on"); setTimeout(flame, 250); return wait(2600); });
+  root.classList.add("burn"); let go, over = false; window.hearth = new Promise(r => go = r);
+  const wait = ms => new Promise(r => setTimeout(r, ms)), pic = u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; });
+  const leave = () => { if (over) return; over = true; f.classList.add("out"); setTimeout(() => { root.classList.remove("burn"); go(); }, 400); setTimeout(() => f.remove(), 1350); };
+  const hero = matchMedia("(max-width:900px)").matches ? "img/svit/sergiy-tel.webp" : "img/svit/sergiy-2.webp", word = document.fonts ? document.fonts.load('400 40px "Ruslan Display"', "Досить").catch(() => {}) : 0;
+  const lit = pic("img/svit/vatra.webp").then(() => { f.classList.add("on"); return wait(2100); });
   Promise.race([Promise.all([lit, pic(hero), word]), wait(6000)]).then(leave); f.onclick = leave;
   ["wheel", "touchmove"].forEach(e => f.addEventListener(e, x => x.preventDefault(), { passive: false }));
 })();
