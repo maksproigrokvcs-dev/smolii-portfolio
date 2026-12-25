@@ -179,10 +179,14 @@ dialog{margin:auto;border:0;background:none;color:var(--spruce);padding:0;overfl
 .pr .btn{display:block;width:100%;margin-top:auto;padding-inline:8px;font-size:clamp(18px,1.35vw,27px);cursor:pointer}
 /* вікно заявки */
 #dlg{width:min(480px,92vw)}#dlg .box{position:relative;isolation:isolate;padding:44px 36px 34px;text-align:center}#dlg .box::before{content:"";position:absolute;z-index:-1;inset:0;background:#f5f5ec;filter:url(#cut)}#dlg h2{font-size:34px;line-height:1.1;margin:0 auto 10px}#dlg .x{position:absolute;z-index:2;right:6px;top:6px;width:46px;height:46px;font-size:24px;line-height:1;cursor:pointer}#dlg .x:hover{color:#b06f0c}
-#ask{display:grid;gap:16px;text-align:left}#ask[hidden]{display:none}#done{padding:22px 0 6px}#ask h2,#ask>p{text-align:center;margin-inline:auto}#ask>p{margin-top:-14px}#ask>label,#ask legend{font-weight:700;font-size:19px;line-height:1.2}
+#dlg:focus{outline:0}
+.ways{display:grid;grid-template-columns:1fr 1fr;margin:20px 0 22px}.ways button{padding:10px 2px 12px;font-weight:700;font-size:20px;line-height:1.15;color:#5a7264;border-bottom:4px solid #d3dccd;cursor:pointer;transition:color .2s,border-color .2s}.ways button:hover{color:var(--spruce)}.ways [aria-pressed=true]{color:var(--spruce);border-color:var(--sun)}
+.pan{display:grid}.pan>*{grid-area:1/1;transition:opacity .25s}.pan>[inert]{opacity:0;visibility:hidden}
+#self{display:grid;gap:12px;text-align:left}#self a{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;padding:12px 64px 14px 24px;color:#f4f3ea;text-decoration:none}#self a::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--drum);filter:url(#cut);transition:background-color .2s}#self a::after{content:"";position:absolute;right:26px;top:50%;width:17px;height:22px;margin-top:-11px;background:var(--sun);clip-path:polygon(0 0,100% 50%,0 100%);transition:translate .3s var(--ease)}#self a:hover::before{background:#2c6049}#self a:hover::after{translate:6px 0}#self b{font-size:25px;line-height:1.15}#self span{margin-top:3px;font-size:18px;line-height:1.2;color:#d5dfce}
+#ask{display:grid;gap:16px;text-align:left}#done{padding:22px 0 6px}#ask>label,#ask legend{font-weight:700;font-size:19px;line-height:1.2}
 #ask>label input{display:block;width:100%;margin-top:7px;padding:12px 14px 13px;border:3px solid #a9bba3;border-radius:0;background:#fbfaf4;color:var(--spruce);font:500 22px/1.2 var(--body);transition:border-color .2s}#ask input::placeholder{color:#6f8574}#ask>label input:focus{outline:0;border-color:var(--sun)}#ask>label input.bad{border-color:#c2451f}
 #ask fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#ask legend{margin-bottom:7px}#ask fieldset label{position:relative;cursor:pointer}#ask fieldset input{position:absolute;inset:0;opacity:0;cursor:pointer}#ask fieldset span{display:block;padding:10px 4px 12px;text-align:center;border:3px solid #c7d3c1;font-weight:700;font-size:19px;line-height:1.1;transition:background-color .2s,border-color .2s,color .2s}#ask fieldset :checked+span{background:var(--drum);border-color:var(--drum);color:#f4f3ea}#ask fieldset :focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}#ask .er{margin:0;color:#a93712;font-weight:700;font-size:18px;line-height:1.25}#ask .er:empty{display:none}#ask .btn{width:100%;margin:4px 0 0;cursor:pointer}#ask .btn:disabled{opacity:.6}.or{margin-top:18px;font-size:18px}.or a{font-weight:700;white-space:nowrap;text-underline-offset:4px;text-decoration-color:var(--sun)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}#ask .er{margin:0;color:#a93712;font-weight:700;font-size:18px;line-height:1.25}#ask .er:empty{display:none}#ask .btn{width:100%;margin:4px 0 0;cursor:pointer}#ask .btn:disabled{opacity:.6}
 @media(max-height:700px){dialog#dlg{max-height:96vh;overflow:auto}}
 /* футер: логотип, контакти й зелений ліс */
 .foot{position:relative;isolation:isolate;overflow:clip;--fh:clamp(150px,min(13vw,24svh),290px);padding:clamp(40px,6vh,72px) 0 0}
@@ -211,7 +215,7 @@ dialog{margin:auto;border:0;background:none;color:var(--spruce);padding:0;overfl
  .pic .box{gap:2px}.pic .go{width:40px}.pic video{height:auto;width:min(86vw,46vh)}
  .road{height:auto;--b:88px}.rw{height:auto;padding:70px 0 64px}.rt,.stops,.fin{position:relative;inset:auto;width:auto;height:auto}.road h2{white-space:normal;text-wrap:balance;font-size:clamp(33px,9.6vw,60px)}.road h2 br{display:none}.rt p{font-size:22px;line-height:1.2;text-wrap:balance}.stops{display:block;margin-top:120px}.stops li{display:flex;align-items:center;gap:15px;padding:0!important;min-height:112px;margin-bottom:44px}.stops .oc{flex:none}.stops h3{margin:0;font-size:min(26px,6.1vw)}.stops p{font-size:19px;margin-top:5px}
  .road>.base{-webkit-mask:none;mask:none}.fin{margin-top:250px}.up{height:210px;width:100%;z-index:0}.up i{width:300px}.dawn{background:radial-gradient(circle 90vw at 50% 74%,rgba(255,222,140,.85),rgba(255,232,170,.4) 50%,rgba(255,232,170,0) 76%)}.pr{min-height:0;padding:22px 20px 24px}.pr .sum{font-size:min(54px,13.4vw)}.pr p,.pr li{font-size:19px}.pr h3{font-size:25px;margin-top:20px}.pr .btn{font-size:23px;margin-top:8px}
- #dlg .box{padding:46px 24px 26px}#dlg h2{font-size:min(30px,7.4vw)}
+ #dlg .box{padding:46px 22px 26px}.ways button{font-size:min(19px,4.9vw)}#dlg h2{font-size:min(30px,7.4vw)}
  .foot{--fh:160px;padding-top:44px}.fw{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:start;gap:30px 20px}.flogo{grid-column:1/-1}.flogo i{width:84px}.flogo b{width:160px}.fcol{display:flex;flex-direction:column;gap:0}.fcol a{font-size:21px;padding:8px 0}.fcol .num{font-size:min(27px,6.9vw)}nav.fcol{order:2}#wood2{margin-top:40px}.sig{font-size:16px;gap:12px;padding-bottom:26px}
  .menu{display:flex;position:fixed;z-index:19;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:90px 24px 40px;background:var(--mist);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.menu.open{opacity:1;visibility:visible}.menu nav{display:flex;flex-direction:column;align-items:center;gap:8px}.menu nav a{padding:8px 20px;font:400 clamp(34px,10.5vw,50px)/1.1 var(--vine);text-decoration:none}.menu .btn{width:100%;max-width:400px}.bar:has(+.menu.open) :is(.logo,.btn){opacity:0;visibility:hidden}
  @media(max-height:560px){.menu{gap:12px;padding-top:76px}.menu nav a{font-size:26px;padding:4px 20px}}}
@@ -309,18 +313,19 @@ dialog{margin:auto;border:0;background:none;color:var(--spruce);padding:0;overfl
   <canvas id="wood2" aria-hidden="true"></canvas><span class="owl3" aria-hidden="true"></span>
   <div class="w sig"><span>Смолій Сергій, «Шугай»</span><a href="https://smolii.pages.dev/" target="_blank" rel="noopener">Сайт зробив SMOLII</a></div>
 </footer>
-<dialog id="dlg" aria-labelledby="dt"><div class="box">
+<dialog id="dlg" tabindex="-1" aria-labelledby="dt"><div class="box">
   <button class="x" aria-label="Закрити" data-close>✕</button>
-  <form id="ask" novalidate>
-    <h2 class="vine" id="dt">Залиш заявку</h2><p>Відповім протягом години.</p>
+  <div id="top"><h2 class="vine" id="dt">Напиши мені</h2><p>Відповім протягом години.</p>
+    <div class="ways"><button type="button" aria-pressed="true">Залишити заявку</button><button type="button" aria-pressed="false">Написати самому</button></div>
+  <div class="pan"><form id="ask" novalidate>
     <label>Як тебе звати<input name="name" autocomplete="given-name" maxlength="60"></label>
-    <fieldset><legend>Як зручніше</legend><label><input type="radio" name="way" value="Подзвонити" checked><span>Дзвінок</span></label><label><input type="radio" name="way" value="Telegram"><span>Telegram</span></label><label><input type="radio" name="way" value="Viber"><span>Viber</span></label></fieldset>
+    <fieldset><legend>Як тобі відповісти</legend><label><input type="radio" name="way" value="Подзвонити" checked><span>Дзвінок</span></label><label><input type="radio" name="way" value="Telegram"><span>Telegram</span></label><label><input type="radio" name="way" value="Viber"><span>Viber</span></label></fieldset>
     <label><span id="cl">Номер телефону</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="0__ ___ __ __"></label>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="er" role="alert"></p><button class="btn">Надіслати заявку</button>
   </form>
+  <div id="self" inert><a href="https://t.me/+380950877834" target="_blank" rel="noopener"><b>Telegram</b><span>відкриється чат зі&nbsp;мною</span></a><a href="viber://chat?number=%2B380950877834"><b>Viber</b><span>відкриється чат зі&nbsp;мною</span></a><a href="tel:+380950877834"><b>Подзвонити</b><span>095&nbsp;087&nbsp;78&nbsp;34</span></a></div></div></div>
   <div id="done" hidden><h2 class="vine">Заявка в&nbsp;мене</h2><p>Відповім протягом години.</p></div>
-  <p class="or">або подзвони: <a href="tel:+380950877834">095&nbsp;087&nbsp;78&nbsp;34</a></p>
 </div></dialog>
 <dialog class="pic" id="pic" aria-label="Відгук"><div class="box"><button class="x" aria-label="Закрити">✕</button><button class="go" aria-label="Попередній"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M31 12.5C22 11 13 13 4 12M12 3L3 12L13 21"/></svg></button><figure></figure><button class="go" aria-label="Наступний"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M3 12.5C12 11 21 13 30 12M22 3L31 12L21 21"/></svg></button></div></dialog>
 <dialog class="pic" id="kino" aria-label="Відео Сергія"><div class="box"><button class="x" aria-label="Закрити">✕</button><figure><video src="img/slovo.mp4" poster="img/slovo.jpg" preload="none" playsinline controls></video></figure></div></dialog>
@@ -424,7 +429,8 @@ dialog{margin:auto;border:0;background:none;color:var(--spruce);padding:0;overfl
     grow(); v.addEventListener("contextrestored", grow); new ResizeObserver(() => { clearTimeout(tm); tm = setTimeout(grow, 120); }).observe(ft); }
 
   // запис
-  const dlg = $("#dlg"), ask = $("#ask"), er = ask.querySelector(".er"), go = ask.querySelector(".btn"); $("#road [data-open]").onclick = () => { ask.hidden = false; $("#done").hidden = true; er.textContent = ""; dlg.showModal(); };
+  const dlg = $("#dlg"), ask = $("#ask"), er = ask.querySelector(".er"), go = ask.querySelector(".btn"); $("#road [data-open]").onclick = () => { $("#top").hidden = false; $("#done").hidden = true; pick(0); er.textContent = ""; dlg.showModal(); dlg.focus(); };
+  const wb = [...dlg.querySelectorAll(".ways button")], pick = n => { wb.forEach((x, i) => x.setAttribute("aria-pressed", i === n)); ask.inert = n === 1; $("#self").inert = n === 0; }; wb.forEach((x, i) => x.onclick = () => pick(i));
   // Telegram: просимо нік (або номер, якщо ніка нема), для дзвінка й Viber номер
   const ct = ask.elements.phone, kept = { tel: "", nick: "" }; let kind = "tel"; const swap = () => { const k = ask.elements.way.value === "Telegram" ? "nick" : "tel"; if (k === kind) return; kept[kind] = ct.value; kind = k; const t = k === "nick"; ct.type = t ? "text" : "tel"; ct.inputMode = t ? "text" : "tel"; ct.autocomplete = t ? "off" : "tel"; ct.autocapitalize = "none"; ct.spellcheck = false; ct.placeholder = t ? "@нік" : "0__ ___ __ __"; ct.value = kept[k]; ct.classList.remove("bad"); $("#cl").textContent = t ? "Нік у Telegram" : "Номер телефону"; };
   ask.querySelectorAll("[name=way]").forEach(x => x.onchange = swap);
@@ -433,7 +439,7 @@ dialog{margin:auto;border:0;background:none;color:var(--spruce);padding:0;overfl
     if (!f.name.value.trim()) return no(f.name, "Напиши, як тебе звати."); let to = f.phone.value.trim(); const isNum = /^[+\d\s()-]+$/.test(to) && num.length >= 9 && num.length <= 15;
     if (kind === "nick") { const nk = to.replace(/^(https?:\/\/)?t\.me\//i, "").replace(/^@/, ""); if (/^[a-z]\w{3,31}$/i.test(nk)) to = "@" + nk; else if (!isNum) return no(f.phone, "Перевір нік або напиши номер."); } else if (!isNum) return no(f.phone, "Перевір номер: здається, бракує цифр.");
     go.disabled = true; go.textContent = "Надсилаю…";
-    try { const q = await fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ site: "shugai", name: f.name.value.trim(), contact: to, type: "Розмова", note: "Зручно: " + f.way.value, website: f.website.value }) }), j = await q.json(); if (!q.ok || !j.ok) throw 0; ask.reset(); kept.tel = kept.nick = ""; swap(); ct.value = ""; ask.hidden = true; $("#done").hidden = false; }
+    try { const q = await fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ site: "shugai", name: f.name.value.trim(), contact: to, type: "Розмова", note: "Зручно: " + f.way.value, website: f.website.value }) }), j = await q.json(); if (!q.ok || !j.ok) throw 0; ask.reset(); kept.tel = kept.nick = ""; swap(); ct.value = ""; $("#top").hidden = true; $("#done").hidden = false; }
     catch { er.textContent = "Не вдалося надіслати. Подзвони або спробуй ще раз."; } go.disabled = false; go.textContent = "Надіслати заявку"; };
   $("[data-close]").onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
 
