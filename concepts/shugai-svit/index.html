@@ -10,7 +10,7 @@
 <link rel="icon" href="img/svit/drum.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" fetchpriority="high" href="img/svit/sergiy.webp">
+<link rel="preload" as="image" fetchpriority="high" href="img/svit/sergiy-2.webp">
 <style>
 /* кольори зняті з фото: туман, ялина, шкіра бубна, золото сонця, кора */
 :root{--mist:#eef0e6;--spruce:#16362b;--drum:#1f4a3a;--sun:#e3a32a;--bark:#6b4a2b;--vine:"Ruslan Display",serif;--body:Alegreya,Georgia,serif;--ease:cubic-bezier(.2,.8,.2,1)}
@@ -30,7 +30,7 @@
 .bar.min .top{padding:6px 0 4px}.bar.min .emb{width:58px}.bar.min .logo{width:136px}
 /* перший екран: ліс виступає з туману */
 .hero{position:relative;isolation:isolate;overflow:clip;height:clamp(640px,100svh,1240px);display:flex;align-items:center}
-.pic{position:absolute;z-index:-3;inset:0;background:url(img/svit/sergiy.webp) 100% 0/cover no-repeat;top:clamp(36px,4.6svh,60px);filter:saturate(1.1) brightness(1.03)}
+.pic{position:absolute;z-index:-3;inset:0;background:url(img/svit/sergiy-2.webp) 100% 0/cover no-repeat;top:clamp(36px,4.6svh,60px);filter:saturate(1.1) brightness(1.03)}
 .fog{position:absolute;z-index:-2;inset:0;background:linear-gradient(var(--mist) 5%,rgba(238,240,230,.86) 11%,rgba(238,240,230,0) 24%),linear-gradient(90deg,rgba(238,240,230,.97) 0,rgba(238,240,230,.93) 26%,rgba(238,240,230,.62) 42%,rgba(238,240,230,0) 60%),linear-gradient(0deg,var(--mist) 0,rgba(238,240,230,0) 13%)}
 .veil{position:absolute;z-index:-1;inset:-10% -30%;pointer-events:none;background:radial-gradient(60% 90% at 30% 60%,var(--mist) 40%,transparent),radial-gradient(60% 90% at 74% 45%,var(--mist) 45%,transparent);opacity:0;animation:lift 3.4s .25s cubic-bezier(.45,.05,.3,1) backwards}@keyframes lift{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-14%) scale(1.12)}}
 .first{padding-top:clamp(96px,12svh,150px)}h1{font-size:clamp(64px,min(9.6vw,16.4svh),178px)}
