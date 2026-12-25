@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#eef0e6">
+<title>Смолій Сергій «Шугай»: консультації в життєвих питаннях</title>
+<meta name="description" content="Досить ходити по колу. Розмова, після якої видно причину й перший крок.">
+<link rel="icon" href="img/svit/drum.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" fetchpriority="high" href="img/svit/sergiy.webp">
+<style>
+/* кольори зняті з фото: туман, ялина, шкіра бубна, золото сонця, кора */
+:root{--mist:#eef0e6;--spruce:#16362b;--drum:#1f4a3a;--sun:#e3a32a;--bark:#6b4a2b;--vine:"Ruslan Display",serif;--body:Alegreya,Georgia,serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{background:var(--mist);color:var(--spruce);font:500 21px/1.42 var(--body);overflow-x:hidden}a{color:inherit}button{font:inherit;color:inherit;border:0;background:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.w{width:min(1720px,100% - clamp(72px,12vw,260px));margin-inline:auto;position:relative}
+.btn{position:relative;display:inline-block;isolation:isolate;padding:18px 36px 21px;font:800 25px/1.05 var(--body);color:var(--spruce);text-align:center;text-decoration:none;white-space:nowrap;transition:transform .25s var(--ease),color .2s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sun);filter:url(#cut);transition:background .2s}.btn:hover{transform:rotate(-1.2deg) scale(1.03);color:#f4f3ea}.btn:hover::before{background:var(--drum)}.btn:active{transform:scale(.97)}
+.btn.sm{padding:11px 22px 14px;font-size:20px;color:#f4f3ea}.btn.sm::before{background:var(--drum)}.btn.sm:hover{color:var(--spruce)}.btn.sm:hover::before{background:var(--sun)}
+.vine{position:relative;width:fit-content;font-family:var(--vine);font-weight:400;line-height:.9;letter-spacing:.012em}.vine canvas{position:absolute;z-index:1;pointer-events:none;max-width:none}
+/* хедер */
+.bar{position:fixed;z-index:20;inset:0 0 auto}.bar::before{content:"";position:absolute;inset:0 0 -16px;background:linear-gradient(var(--mist) 76%,transparent);opacity:0;transition:opacity .3s}.bar.min::before{opacity:1}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(18px,2.6vw,52px);padding:14px 0 0;transition:padding .35s var(--ease)}.side{display:flex;align-items:center;justify-content:space-between;gap:20px}.top nav{display:flex;gap:clamp(20px,2.7vw,54px)}
+.top nav a{position:relative;padding:12px 0;font-weight:700;font-size:clamp(18px,1.3vw,24px);text-decoration:none;white-space:nowrap}.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:3px;background:var(--sun);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}.top nav a:hover::after{transform:none}
+.logo{display:block;width:clamp(150px,10vw,186px);aspect-ratio:1600/472;background:url(img/svit/word.webp) 0 0/300% 100% no-repeat;flex:none;transition:width .35s var(--ease)}
+.emb{width:clamp(92px,7vw,132px);aspect-ratio:1;background:url(img/svit/drum.webp) 50%/100% no-repeat;filter:brightness(1.18) saturate(1.1) drop-shadow(0 5px 9px rgba(22,54,43,.3));transition:width .35s var(--ease),transform .5s var(--ease)}.emb:hover{transform:rotate(-8deg) scale(1.05)}
+.bar.min .top{padding:6px 0 4px}.bar.min .emb{width:58px}.bar.min .logo{width:136px}
+/* перший екран: ліс виступає з туману */
+.hero{position:relative;isolation:isolate;overflow:clip;height:clamp(640px,100svh,1240px);display:flex;align-items:center}
+.pic{position:absolute;z-index:-3;inset:0;background:url(img/svit/sergiy.webp) 100% 0/cover no-repeat;top:clamp(36px,4.6svh,60px);filter:saturate(1.1) brightness(1.03)}
+.fog{position:absolute;z-index:-2;inset:0;background:linear-gradient(var(--mist) 5%,rgba(238,240,230,.86) 11%,rgba(238,240,230,0) 24%),linear-gradient(90deg,rgba(238,240,230,.97) 0,rgba(238,240,230,.93) 26%,rgba(238,240,230,.62) 42%,rgba(238,240,230,0) 60%),linear-gradient(0deg,var(--mist) 0,rgba(238,240,230,0) 13%)}
+.veil{position:absolute;z-index:-1;inset:-10% -30%;pointer-events:none;background:radial-gradient(60% 90% at 30% 60%,var(--mist) 40%,transparent),radial-gradient(60% 90% at 74% 45%,var(--mist) 45%,transparent);opacity:0;animation:lift 3.4s .25s cubic-bezier(.45,.05,.3,1) backwards}@keyframes lift{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-14%) scale(1.12)}}
+.first{padding-top:clamp(96px,12svh,150px)}h1{font-size:clamp(64px,min(9.6vw,16.4svh),178px)}
+.sub{margin:clamp(20px,3svh,34px) 0 clamp(22px,3.4svh,38px);font-weight:700;font-size:clamp(22px,1.9vw,37px);line-height:1.22;max-width:19em;text-wrap:balance}
+@media(min-width:901px) and (max-width:1200px){.top nav{gap:16px}.top nav a{font-size:17px}.logo{width:128px}.btn.sm{font-size:18px;padding:10px 16px 13px}}
+@media(max-width:900px){.w{width:calc(100% - 36px)}.top{display:flex;justify-content:space-between;padding:10px 0 8px}.top nav,.emb{display:none}.side{flex:none}.side:last-child{margin-left:auto}.logo{width:108px}.btn.sm{padding:9px 15px 12px;font-size:18.5px}
+ .mbtn{display:block!important;position:absolute;left:50%;top:9px;translate:-50% 0;width:66px;height:66px;background:url(img/svit/drum.webp) 50%/100% no-repeat;filter:brightness(1.18) saturate(1.1) drop-shadow(0 4px 7px rgba(22,54,43,.35));transition:left .5s var(--ease),translate .5s var(--ease)}.top{min-height:84px;align-items:center}.bar.min::before{opacity:0}.bar.min{pointer-events:none}.bar.min .mbtn{left:100%;translate:-92% 0;pointer-events:auto}.bar .logo,.bar .btn{transition:opacity .25s,visibility .25s}.bar.min :is(.logo,.btn){opacity:0;visibility:hidden}
+ .hero{display:block;height:auto;padding-top:88px}.first{padding-top:26px}h1{font-size:clamp(60px,19.6vw,124px)}.sub{font-size:24px;margin:26px 0 24px}.first .btn{width:100%;padding-inline:12px;font-size:24px}
+ .pic{position:relative;inset:auto;margin-top:-34px;height:118vw;background-size:auto 112%;background-position:74% 0}.fog{inset:auto 0 0;height:calc(118vw + 2px);background:linear-gradient(var(--mist) 3%,rgba(238,240,230,.7) 15%,rgba(238,240,230,0) 34%),linear-gradient(0deg,var(--mist) 0,rgba(238,240,230,0) 14%)}.veil{inset:auto -30% 0;height:130vw}}
+.mbtn{display:none;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="cut" color-interpolation-filters="sRGB" x="-4%" y="-12%" width="108%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="ink" color-interpolation-filters="sRGB" x="-2%" y="-8%" width="104%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div class="bar" id="bar"><header class="w top">
+  <div class="side"><a class="logo" href="#hero" aria-label="Шугай, на початок"></a><nav aria-label="Меню"><a href="#mind">Питання</a><a href="#kinsec">Дерево</a></nav></div>
+  <a class="emb" href="#hero" aria-label="Бубен Шугая, на початок"></a><button class="mbtn" aria-label="Меню"></button>
+  <div class="side"><nav aria-label="Меню, продовження"><a href="#about">Про мене</a><a href="#talk">Контакти</a></nav><a class="btn sm" href="#road">Написати</a></div>
+</header></div>
+<main>
+<section class="hero" id="hero">
+  <div class="w first">
+    <h1 class="vine">Досить <br>ходити <br>по колу</h1>
+    <p class="sub">Запишись до мене на розмову й отримай ясність, з чого почати зміни.</p>
+    <a class="btn" href="#road">Домовитись про розмову</a>
+  </div>
+  <div class="pic" role="img" aria-label="Смолій Сергій у лісі"></div><div class="fog"></div><div class="veil"></div>
+</section>
+</main>
+<script>
+(() => { const t = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (t.nextNode()) { const n = t.currentNode; if (/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) continue; for (let i = 0; i < 2; i++) n.data = n.data.replace(/(^|[\s\u00a0(«])([А-Яа-яІіЇїЄєҐґ]{1,2}) (?=\S)/g, "$1$2\u00a0"); n.data = n.data.replace(/ (\S{1,5})\s*$/, "\u00a0$1"); } })();
+(() => {
+  const $ = q => document.querySelector(q), still = matchMedia("(prefers-reduced-motion: reduce)").matches, bar = $("#bar"), slide = () => bar.classList.toggle("min", scrollY > 30); addEventListener("scroll", slide, { passive: true }); slide();
+  const LINE = "#eef0e6";
+  const GLY = {}, contour = ch => { // контур найбільшої частини літери, у частках кегля
+    if (GLY[ch]) return GLY[ch]; const E = 150, S = 330, ox = 75, oy = 210, c = document.createElement("canvas"); c.width = c.height = S; const g = c.getContext("2d", { willReadFrequently: true }); g.font = `400 ${E}px "Ruslan Display"`; g.fillText(ch, ox, oy);
+    const d = g.getImageData(0, 0, S, S).data, on = (x, y) => d[(y * S + x) * 4 + 3] > 120, seen = new Uint8Array(S * S); let best = null;
+    for (let y = 1; y < S - 1; y++) for (let x = 1; x < S - 1; x++) if (on(x, y) && !seen[y * S + x]) { const q = [[x, y]]; seen[y * S + x] = 1; let n = 0; while (q.length) { const [a, b] = q.pop(); n++; for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = (b + j) * S + a + i; if (!seen[k] && on(a + i, b + j)) { seen[k] = 1; q.push([a + i, b + j]); } } } if (!best || n > best.n) best = { n, x, y }; }
+    if (!best || best.n < 500) return GLY[ch] = null;
+    const D = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]], p = []; let x = best.x, y = best.y, k = 6; do { p.push([x, y]); let i = 0; for (; i < 8; i++) { const t = (k + 6 + i) % 8; if (on(x + D[t][0], y + D[t][1])) { x += D[t][0]; y += D[t][1]; k = t; break; } } if (i === 8) break; } while ((x !== best.x || y !== best.y) && p.length < 5000);
+    const N = p.length, R = 5, m = p.map((_, i) => { let a = 0, b = 0; for (let j = -R; j <= R; j++) { const q = p[(i + j + N) % N]; a += q[0]; b += q[1]; } return [(a / (2 * R + 1) - ox) / E, (b / (2 * R + 1) - oy) / E]; }); return GLY[ch] = m; };
+  const vine = (el, wait) => {
+    const cv = document.createElement("canvas"), g = cv.getContext("2d"); cv.setAttribute("aria-hidden", "true"); el.append(cv); const few = el.classList.contains("few"); let V = [], t0 = -1, done = false, sd = 7;
+    const R = () => (sd = sd * 16807 % 2147483647) / 2147483647, rr = (a, b) => a + R() * (b - a);
+    const lay = () => {
+      const fs = parseFloat(getComputedStyle(el).fontSize), pad = Math.round(fs * .42), W = el.offsetWidth + pad * 2, H = el.offsetHeight + pad * 2, z = Math.min(devicePixelRatio || 1, 2), box = el.getBoundingClientRect(), k = el.offsetWidth / box.width; sd = 7 + el.textContent.length; V = [];
+      cv.width = W * z; cv.height = H * z; cv.style.cssText = `left:${-pad}px;top:${-pad}px;width:${W}px;height:${H}px`; g.setTransform(z, 0, 0, z, 0, 0); g.font = `400 ${fs}px "Ruslan Display"`; const asc = g.measureText("Д").fontBoundingBoxAscent;
+      const tw = document.createTreeWalker(el, 4); let n = 0; while (tw.nextNode()) for (let i = 0; i < tw.currentNode.length; i++) { const ch = tw.currentNode.data[i]; if (!/[А-Яа-яІіЇїЄєҐґ]/.test(ch)) continue; const rg = document.createRange(); rg.setStart(tw.currentNode, i); rg.setEnd(tw.currentNode, i + 1); const q = rg.getBoundingClientRect(), C = contour(ch); if (C) letter(C, (q.left - box.left) * k + pad, (q.top - box.top) * k + pad + asc, fs, few && /[бгіркьу]/i.test(ch) ? -1 : n++); }
+    };
+    const letter = (C, X, Y, fs, n) => {
+      const N = C.length, at = i => { const q = C[((i % N) + N) % N]; return [X + q[0] * fs, Y + q[1] * fs]; }, nor = i => { const a = at(i - 4), b = at(i + 4), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l]; };
+      // різьба: тонка врізана лінія всередині літери
+      if (fs > 60) { g.strokeStyle = LINE; g.lineWidth = Math.max(.8, fs * .011); g.lineCap = "round"; for (let i = 0; i < N;) { const L = 14 + R() * 46 | 0; g.beginPath(); for (let j = i; j < i + L && j < N; j += 2) { const a = at(j), o = nor(j), e = fs * .045; j === i ? g.moveTo(a[0] - o[0] * e, a[1] - o[1] * e) : g.lineTo(a[0] - o[0] * e, a[1] - o[1] * e); } g.stroke(); i += L + 10 + R() * 22 | 0; } }
+      const low = Math.max(...C.map(q => q[1])), feet = []; C.forEach((q, i) => { if (q[1] > low - .03 && (!feet.length || i - feet[feet.length - 1] > 30)) feet.push(i); });
+      const make = (i0, dir, part, w, dl) => { const L = Math.round(N * part), ph = rr(0, 6), p = []; for (let i = 0; i <= L; i++) { const a = at(i0 + dir * i), o = nor(i0 + dir * i), e = fs * (-.004 + .05 * Math.sin(i * .078 + ph)); p.push([a[0] + o[0] * e, a[1] + o[1] * e]); }
+        // кінець відривається від літери й закручується вусиком
+        let a = p[p.length - 1], b = p[p.length - 6] || p[0], d = Math.atan2(a[1] - b[1], a[0] - b[0]), o = nor(i0 + dir * L), turn = Math.sign(Math.cos(d) * o[1] - Math.sin(d) * o[0]) || 1, st = fs / 150, x = a[0], y = a[1]; const T = Math.round(rr(50, 78)); for (let i = 0; i < T; i++) { d += turn * (i < 12 ? .055 : -.02 - .2 * (i / T) ** 3); x += Math.cos(d) * st; y += Math.sin(d) * st; p.push([x, y]); }
+        branch(p, w, w * .3, fs, dl, 1000); for (let i = 26 + R() * 14 | 0, s = 1; i < L; i += rr(50, 78) | 0, s = -s) sprig(p, i, i0 + dir * i, fs, dl + i / p.length * 2600, nor, w, s); };
+      const f = feet[R() * feet.length | 0], dir = R() < .5 ? 1 : -1, dl = n * 90; // що дрібніший заголовок, то менше гілок, інакше не прочитати
+      const big = fs > 100; if (n < 0) return; /* few: вузькі літери не чіпаємо, інакше не прочитати */ if (!big && n % (few ? 3 : fs > 56 ? 2 : fs > 34 ? 3 : 6)) return; make(f, dir, big ? rr(.26, .35) : few ? rr(.13, .2) : rr(.2, .3), fs * (big ? .047 : few && fs < 60 ? .042 : .058), dl); if (big && n % 2) make(feet[feet.length - 1] + (feet.length > 1 ? 0 : 8), -dir, rr(.12, .21), fs * .036, dl + 700);
+    };
+    const branch = (p, a, b, fs, t, d) => V.push({ p, w: i => a + (b - a) * (i / p.length) ** .8, t, d: d === 1000 ? 2600 : d, i: 0 });
+    const sprig = (p, i, ci, fs, t, nor, w, s) => { const o = nor(ci), q = p[i], z = p[Math.max(0, i - 4)], fw = Math.atan2(q[1] - z[1], q[0] - z[0]), out = Math.atan2(o[1], o[0]); let d = out + Math.sin(fw - out) * .75, x = q[0], y = q[1], st = fs / 150; const T = Math.round(rr(5, 12)), b = [[x, y]], c = rr(-.06, .06); for (let j = 0; j < T; j++) { d += c; x += Math.cos(d) * st; y += Math.sin(d) * st; b.push([x, y]); }
+      branch(b, w * .5, w * .4, fs, t, 260); V.push({ leaf: 1, x, y, a: d, z: fs * rr(.1, .155), t: t + 220, d: 700, i: -1, c: R() < .3 ? "#b9720f" : "#d9941a" }); };
+    const seg = (v, i, w, c) => { const a = v.p[Math.max(0, i - 2)], b = v.p[i - 1], e = v.p[i]; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(e[0], e[1]); g.lineCap = c === LINE ? "butt" : "round"; g.lineWidth = w; g.strokeStyle = c; g.stroke(); };
+    const leaf = (v, k) => { const z = v.z * k; g.save(); g.translate(v.x, v.y); g.rotate(v.a); g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(z * .25, -z * .42, z * .75, -z * .36, z * 1.15, 0); g.bezierCurveTo(z * .75, z * .32, z * .25, z * .36, 0, 0); g.lineWidth = Math.max(1.6, v.z * .2); g.strokeStyle = LINE; g.stroke(); g.fillStyle = v.c; g.fill(); if (k > .97) { g.beginPath(); g.moveTo(z * .1, 0); g.lineTo(z * .85, 0); g.lineWidth = Math.max(.8, v.z * .06); g.stroke(); } g.restore(); };
+    // кінчик росте гострим: спершу тонко, далі на повну товщину
+    const grow = ms => { let more = false; g.lineCap = "round"; for (const v of V) { const k = Math.min(1, (ms - v.t) / v.d); if (k < 1) more = true; if (k <= 0) continue; if (v.leaf) { if (v.i < 1) { v.i = k; leaf(v, 1 - (1 - k) ** 3); } continue; }
+        const n = v.p.length - 1, to = Math.round((1 - (1 - k) ** 1.5) * (n + 24)); while (v.i < to) { v.i++; for (let j = 0; j < 7; j++) { const i = v.i - j * 4; if (i < 1 || i > n) continue; const w = v.w(i); if (j < 6) seg(v, i, w * (.15 + j * .13), "#d9941a"); else { seg(v, i, w + Math.max(1.6, w * .5), LINE); seg(v, i, w, "#d9941a"); if (w > 4 && i % 16 < 9) { const a = v.p[i - 1], b = v.p[i]; g.beginPath(); g.moveTo(a[0], a[1] + w * .16); g.lineTo(b[0], b[1] + w * .16); g.lineWidth = Math.max(.8, w * .14); g.strokeStyle = "#8a5608"; g.stroke(); } } } } } return more; };
+    const run = () => { if (t0 >= 0) return; t0 = 0; if (still) { grow(1e6); done = true; return; } let last = performance.now(); (function f(now) { t0 += Math.min(50, Math.max(0, now - last)); last = now; grow(t0) ? requestAnimationFrame(f) : done = true; })(last); };
+    cv.addEventListener("contextrestored", () => { lay(); if (t0 >= 0) grow(done ? 1e6 : t0); });
+    let w0 = el.offsetWidth, h0 = el.offsetHeight, tm; lay(); new ResizeObserver(() => { if (el.offsetWidth === w0 && el.offsetHeight === h0) return; w0 = el.offsetWidth; h0 = el.offsetHeight; clearTimeout(tm); tm = setTimeout(() => { if (!w0) return; lay(); if (t0 >= 0) grow(done ? 1e6 : t0); }, 120); }).observe(el);
+    if (still) run(); else new IntersectionObserver((e, ob) => { if (e.some(x => x.isIntersecting)) { ob.disconnect(); setTimeout(run, wait); } }, { threshold: .4 }).observe(el);
+  };
+
+  document.fonts.load('400 100px "Ruslan Display"', "Досить").then(() => document.querySelectorAll(".vine").forEach(el => vine(el, 1500)));
+})();
+</script>
+<script src="/t.js" defer></script>
+</body>
+</html>
