@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#eef0e6">
 <!-- SEO. ПЕРЕД ЗАПУСКОМ на своєму домені: 1) замінити https://smolii.pages.dev/concepts/shugai-svit/ на нову адресу всюди в цьому файлі; 2) прибрати рядок robots noindex вище; 3) покласти в корінь robots.txt і sitemap.xml -->
 <title>Смолій Сергій «Шугай»: консультації в життєвих питаннях</title>
-<meta name="description" content="Досить ходити по колу. Розмова, після якої видно причину й перший крок. Telegram, Viber, Zoom чи дзвінок. 3 тисячі гривень, оплата після.">
+<meta name="description" content="Досить ходити по колу. Розмова, після якої видно причину й перший крок. Telegram, Viber, WhatsApp, Zoom чи дзвінок. 3 тисячі гривень, оплата після.">
 <link rel="canonical" href="https://smolii.pages.dev/concepts/shugai-svit/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="uk_UA">
@@ -54,7 +54,7 @@
    "@id": "https://smolii.pages.dev/concepts/shugai-svit/#rozmova",
    "name": "Консультація в життєвих питаннях",
    "serviceType": "Консультація",
-   "description": "Розмова в Telegram, Viber, Zoom або телефоном. Оплата після розмови.",
+   "description": "Розмова в Telegram, Viber, WhatsApp, Zoom або телефоном. Оплата після розмови.",
    "provider": {
     "@id": "https://smolii.pages.dev/concepts/shugai-svit/#sergiy"
    },
@@ -180,13 +180,13 @@ dialog{margin:auto;border:0;background:none;color:var(--spruce);padding:0;overfl
 #self{display:grid;gap:12px;text-align:left}#self a{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;padding:12px 64px 14px 24px;color:#f4f3ea;text-decoration:none}#self a::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--drum);filter:url(#cut);transition:background-color .2s}#self a::after{content:"";position:absolute;right:26px;top:50%;width:17px;height:22px;margin-top:-11px;background:var(--sun);clip-path:polygon(0 0,100% 50%,0 100%);transition:translate .3s var(--ease)}#self a:hover::before{background:#2c6049}#self a:hover::after{translate:6px 0}#self b{font-size:25px;line-height:1.15}#self span{margin-top:3px;font-size:18px;line-height:1.2;color:#d5dfce}
 #ask{display:grid;gap:16px;text-align:left}#done{padding:22px 0 6px}#ask>label,#ask legend{font-weight:700;font-size:19px;line-height:1.2}
 #ask>label input{display:block;width:100%;margin-top:7px;padding:12px 14px 13px;border:3px solid #a9bba3;border-radius:0;background:#fbfaf4;color:var(--spruce);font:500 22px/1.2 var(--body);transition:border-color .2s}#ask input::placeholder{color:#6f8574}#ask>label input:focus{outline:0;border-color:var(--sun)}#ask>label input.bad{border-color:#c2451f}
-#ask fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#ask legend{margin-bottom:7px}#ask fieldset label{position:relative;cursor:pointer}#ask fieldset input{position:absolute;inset:0;opacity:0;cursor:pointer}#ask fieldset span{display:block;padding:10px 4px 12px;text-align:center;border:3px solid #c7d3c1;font-weight:700;font-size:19px;line-height:1.1;transition:background-color .2s,border-color .2s,color .2s}#ask fieldset :checked+span{background:var(--drum);border-color:var(--drum);color:#f4f3ea}#ask fieldset :focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+#ask fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}#ask legend{margin-bottom:7px}#ask fieldset label{position:relative;cursor:pointer}#ask fieldset input{position:absolute;inset:0;opacity:0;cursor:pointer}#ask fieldset span{display:block;padding:10px 4px 12px;text-align:center;border:3px solid #c7d3c1;font-weight:700;font-size:19px;line-height:1.1;transition:background-color .2s,border-color .2s,color .2s}#ask fieldset :checked+span{background:var(--drum);border-color:var(--drum);color:#f4f3ea}#ask fieldset :focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}#ask .er{margin:0;color:#a93712;font-weight:700;font-size:18px;line-height:1.25}#ask .er:empty{display:none}#ask .btn{width:100%;margin:4px 0 0;cursor:pointer}#ask .btn:disabled{opacity:.6}
 @media(max-height:700px){dialog#dlg{max-height:96vh;overflow:auto}}
 /* футер: логотип, контакти й зелений ліс */
 .foot{position:relative;isolation:isolate;overflow:clip;--fh:clamp(150px,min(13vw,24svh),290px);padding:clamp(40px,6vh,72px) 0 0}
 .fw{display:flex;justify-content:space-between;align-items:center;gap:40px}.flogo{display:flex;align-items:center;gap:clamp(12px,1.2vw,24px)}.flogo i{width:clamp(78px,6.8vw,136px);aspect-ratio:1;background:url(img/svit/drum.webp) 50%/100% no-repeat;filter:brightness(1.16) saturate(1.1) drop-shadow(0 6px 10px rgba(22,54,43,.3));transition:transform .5s var(--ease)}.flogo b{width:clamp(150px,13vw,260px);aspect-ratio:1600/472;background:url(img/svit/word.webp) 0 0/300% 100% no-repeat}.flogo:hover i{transform:rotate(-8deg) scale(1.05)}
-.fcol{display:grid;grid-template-columns:auto auto auto;gap:0 clamp(18px,1.8vw,36px)}.fcol a{padding:7px 0 8px;font-weight:700;font-size:clamp(19px,1.35vw,27px);line-height:1.15;text-decoration:none;white-space:nowrap;transition:color .2s}.fcol a:hover{color:#b06f0c}.fcol .num{grid-column:1/-1;font:400 clamp(26px,1.95vw,39px)/1.1 var(--vine);color:#2c6049}
+.fcol{display:grid;grid-template-columns:repeat(4,auto);gap:0 clamp(18px,1.8vw,36px)}.fcol a{padding:7px 0 8px;font-weight:700;font-size:clamp(19px,1.35vw,27px);line-height:1.15;text-decoration:none;white-space:nowrap;transition:color .2s}.fcol a:hover{color:#b06f0c}.fcol .num{grid-column:1/-1;font:400 clamp(26px,1.95vw,39px)/1.1 var(--vine);color:#2c6049}
 #wood2{display:block;width:100%;height:var(--fh);margin-top:clamp(26px,5vh,60px)}.owl3{position:absolute;left:var(--ox);top:var(--oy);width:var(--ow);aspect-ratio:170/216;translate:-50% -96%;background:url(img/svit/sova.webp) 0 0/300% 100% no-repeat}
 .sig{display:flex;justify-content:space-between;gap:20px;padding:16px 0 22px;font-size:clamp(17px,1.05vw,21px);color:#d5dfce}.sig::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);top:-1px;bottom:0;background:var(--spruce)}.sig a{color:#f4f3ea;text-underline-offset:4px;text-decoration-color:var(--sun);transition:color .2s}.sig a:hover{color:var(--sun)}
 @media(min-width:901px){nav.fcol{display:none}}
@@ -230,6 +230,7 @@ dialog{margin:auto;border:0;background:none;color:var(--spruce);padding:0;overfl
  .say p{will-change:opacity}.say p:not(.quiet){transition:opacity .35s}.say.done p:not(.quiet){visibility:hidden;transition:opacity .35s,visibility 0s .35s}.say .knot{transition-duration:.6s}.say .quiet{visibility:hidden}.say.done .quiet{visibility:visible;transition:opacity .8s 1s,translate 1s 1s var(--ease),visibility 0s 1s}.say.done .quiet .st{transition-delay:1.4s}
  .foto{background:linear-gradient(var(--mist) 1%,rgba(238,240,230,.9) 5%,rgba(238,240,230,.5) 10%,rgba(238,240,230,.1) 15%,rgba(238,240,230,0) 20%,rgba(238,240,230,0) 82%,rgba(238,240,230,.1) 86.5%,rgba(238,240,230,.5) 91%,rgba(238,240,230,.9) 95.5%,var(--mist)),url(img/svit/vohon-tel-2.webp) 50% 0/cover no-repeat;-webkit-mask:none;mask:none}
  .film,.film:hover{order:5;display:block;width:100%;height:auto;transform:none}.film:hover::before{background:#f8f7ef}.film img{width:calc(100% - 20px);height:auto;aspect-ratio:1/1.16;margin:0 10px;padding-top:10px;object-position:50% 40%}.film span{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:16px 18px 20px}.film svg,.film:hover svg{flex:none;width:68px;transform:none;fill:var(--sun)}.film b{font-size:min(26px,6.6vw)}.film small{margin-top:4px;font-size:19px}}
+@media(max-width:380px){#self{gap:9px}#self a{padding:8px 46px 11px 18px}#self span{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -314,7 +315,7 @@ dialog{margin:auto;border:0;background:none;color:var(--spruce);padding:0;overfl
     <div class="rt"><h2 class="vine few">Одна розмова, <br>і&nbsp;видно, куди йти</h2><p>Зазвичай більше й&nbsp;не&nbsp;треба. Ось як це буде.</p></div>
     <ol class="stops">
       <li><svg class="oc" viewBox="0 0 120 120" aria-hidden="true"><path class="p" d="M37 5H83L115 37V83L83 115H37L5 83V37Z"/><path class="q" d="M41 14H79L106 41V79L79 106H41L14 79V41Z"/><path class="f" d="M88 24C60 26 38 46 36 82C62 80 84 62 88 24Z"/><path class="k" d="M28 97C40 76 56 56 78 36M50 68L47 52M50 68L66 66M61 55L59 41M61 55L76 53"/><path class="l" d="M37 82L27 98"/></svg><div><h3>Напиши</h3><p>Відповім протягом години.</p></div></li>
-      <li><svg class="oc" viewBox="0 0 120 120" aria-hidden="true"><path class="p" d="M37 5H83L115 37V83L83 115H37L5 83V37Z"/><path class="q" d="M41 14H79L106 41V79L79 106H41L14 79V41Z"/><path class="f" d="M34 25H86V34H34ZM34 86H86V95H34ZM40 36H80C80 50 68 55 64 60C68 65 80 70 80 84H40C40 70 52 65 56 60C52 55 40 50 40 36Z"/><path class="d" d="M47 41H73C71 48 64 51 60 56C56 51 49 48 47 41ZM60 64C64 68 72 71 74 80H46C48 71 56 68 60 64Z"/><path class="f" d="M52 47H68L60 55ZM60 67L71 80H49Z"/></svg><div><h3>Домовимось про&nbsp;час</h3><p>Telegram, Viber, Zoom чи&nbsp;дзвінок, як&nbsp;тобі зручно. Час можна перенести.</p></div></li>
+      <li><svg class="oc" viewBox="0 0 120 120" aria-hidden="true"><path class="p" d="M37 5H83L115 37V83L83 115H37L5 83V37Z"/><path class="q" d="M41 14H79L106 41V79L79 106H41L14 79V41Z"/><path class="f" d="M34 25H86V34H34ZM34 86H86V95H34ZM40 36H80C80 50 68 55 64 60C68 65 80 70 80 84H40C40 70 52 65 56 60C52 55 40 50 40 36Z"/><path class="d" d="M47 41H73C71 48 64 51 60 56C56 51 49 48 47 41ZM60 64C64 68 72 71 74 80H46C48 71 56 68 60 64Z"/><path class="f" d="M52 47H68L60 55ZM60 67L71 80H49Z"/></svg><div><h3>Домовимось про&nbsp;час</h3><p>Telegram, Viber, WhatsApp, Zoom чи&nbsp;дзвінок, як&nbsp;тобі зручно. Час можна перенести.</p></div></li>
       <li><svg class="oc" viewBox="0 0 120 120" aria-hidden="true"><path class="p" d="M37 5H83L115 37V83L83 115H37L5 83V37Z"/><path class="q" d="M41 14H79L106 41V79L79 106H41L14 79V41Z"/><path class="f" d="M24 30H76V62H50L38 74V62H24Z"/><path class="k" d="M33 41H67M33 51H58"/><path class="f o" d="M50 56H97V86H86V97L74 86H50Z"/><path class="k" d="M59 67H88M59 76H79"/></svg><div><h3>Поговоримо</h3><p>Розкажеш, що болить, і&nbsp;разом знайдемо причину.</p></div></li>
       <li><svg class="oc" viewBox="0 0 120 120" aria-hidden="true"><path class="p" d="M37 5H83L115 37V83L83 115H37L5 83V37Z"/><path class="q" d="M41 14H79L106 41V79L79 106H41L14 79V41Z"/><path class="f" d="M60 24C81 24 96 40 96 60C96 81 81 96 60 96C39 96 24 81 24 60C24 39 39 24 60 24Z"/><path class="k" d="M60 31C77 31 89 44 89 60C89 77 77 89 60 89C43 89 31 77 31 60C31 43 43 31 60 31Z"/><path class="k b" d="M48 48C51 40 71 39 71 49C71 58 48 61 48 71C48 81 68 80 72 72M43 56H77M43 65H77"/></svg><div><h3>Заплатиш після</h3><p>Не&nbsp;наперед, а&nbsp;після розмови.</p></div></li>
     </ol>
@@ -329,7 +330,7 @@ dialog{margin:auto;border:0;background:none;color:var(--spruce);padding:0;overfl
   <div class="w fw">
     <a class="flogo" href="#hero" aria-label="Шугай, на початок"><i></i><b></b></a>
     <nav class="fcol" aria-label="Блоки сайту"><a href="#mind">Питання</a><a href="#kinsec">Дерево</a><a href="#about">Про мене</a><a href="#road">Розмова</a></nav>
-    <div class="fcol"><a class="num" href="tel:+380950877834">095 087 78 34</a><a href="https://t.me/+380950877834" target="_blank" rel="noopener">Telegram</a><a href="viber://chat?number=%2B380950877834">Viber</a><a href="https://www.tiktok.com/@shugai4" target="_blank" rel="noopener">TikTok</a></div>
+    <div class="fcol"><a class="num" href="tel:+380950877834">095 087 78 34</a><a href="https://t.me/+380950877834" target="_blank" rel="noopener">Telegram</a><a href="viber://chat?number=%2B380950877834">Viber</a><a href="https://wa.me/380950877834" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.tiktok.com/@shugai4" target="_blank" rel="noopener">TikTok</a></div>
   </div>
   <canvas id="wood2" aria-hidden="true"></canvas><span class="owl3" aria-hidden="true"></span>
   <div class="w sig"><span>Смолій Сергій, «Шугай»</span><a href="https://smolii.pages.dev/" target="_blank" rel="noopener">Сайт зробив SMOLII</a></div>
@@ -340,12 +341,12 @@ dialog{margin:auto;border:0;background:none;color:var(--spruce);padding:0;overfl
     <div class="ways"><button type="button" aria-pressed="true">Залишити заявку</button><button type="button" aria-pressed="false">Написати самому</button></div>
   <div class="pan"><form id="ask" novalidate>
     <label>Як тебе звати<input name="name" autocomplete="given-name" maxlength="60"></label>
-    <fieldset><legend>Як тобі відповісти</legend><label><input type="radio" name="way" value="Подзвонити" checked><span>Дзвінок</span></label><label><input type="radio" name="way" value="Telegram"><span>Telegram</span></label><label><input type="radio" name="way" value="Viber"><span>Viber</span></label></fieldset>
+    <fieldset><legend>Як тобі відповісти</legend><label><input type="radio" name="way" value="Подзвонити" checked><span>Дзвінок</span></label><label><input type="radio" name="way" value="Telegram"><span>Telegram</span></label><label><input type="radio" name="way" value="Viber"><span>Viber</span></label><label><input type="radio" name="way" value="WhatsApp"><span>WhatsApp</span></label></fieldset>
     <label><span id="cl">Номер телефону</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="0__ ___ __ __"></label>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="er" role="alert"></p><button class="btn">Надіслати заявку</button>
   </form>
-  <div id="self" inert><a href="https://t.me/+380950877834" target="_blank" rel="noopener"><b>Telegram</b><span>відкриється чат зі&nbsp;мною</span></a><a href="viber://chat?number=%2B380950877834"><b>Viber</b><span>відкриється чат зі&nbsp;мною</span></a><a href="tel:+380950877834"><b>Подзвонити</b><span>095&nbsp;087&nbsp;78&nbsp;34</span></a></div></div></div>
+  <div id="self" inert><a href="https://t.me/+380950877834" target="_blank" rel="noopener"><b>Telegram</b><span>відкриється чат зі&nbsp;мною</span></a><a href="viber://chat?number=%2B380950877834"><b>Viber</b><span>відкриється чат зі&nbsp;мною</span></a><a href="https://wa.me/380950877834" target="_blank" rel="noopener"><b>WhatsApp</b><span>відкриється чат зі&nbsp;мною</span></a><a href="tel:+380950877834"><b>Подзвонити</b><span>095&nbsp;087&nbsp;78&nbsp;34</span></a></div></div></div>
   <div id="done" hidden><h2 class="vine">Заявка в&nbsp;мене</h2><p>Відповім протягом години.</p></div>
 </div></dialog>
 
