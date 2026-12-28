@@ -755,6 +755,31 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
  .h6 .ctas{width:100%;gap:8px;flex-wrap:nowrap}.h6 .ctas .btn{flex:1 1 auto;justify-content:center;padding:17px 10px;font-size:15px;white-space:nowrap}.h6 .btn-ghost{padding:15px 10px}
  .sc a{border-radius:16px}.sc .cd{padding:14px;font-size:12px}
 }
+
+/* ===== другий екран: роботи ===== */
+.links{position:absolute;left:50%;transform:translateX(-50%)}nav{position:relative}
+.h6-t{padding-top:clamp(12px,4svh,48px)}
+.w7{--text:#10172b;--muted:#46506a;--acc:#2b4bff;--acc-ink:#f5f8ff;padding:clamp(72px,9vw,128px) 0 clamp(72px,8vw,112px);color:var(--text);background:linear-gradient(#b9c8ff 0,#edf1f7 460px)}
+.w7-h{max-width:1180px;margin:0 auto clamp(36px,4.5vw,64px);text-align:center}
+.w7-h h2{font-size:clamp(36px,5.2vw,76px);font-weight:800;line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
+.w7-h p{margin:18px auto 0;max-width:34em;font-size:clamp(17px,1.45vw,20px);line-height:1.5;color:var(--muted);text-wrap:balance}
+.w7-l{display:grid;gap:28px}
+.w7-c{position:sticky;top:calc(20px + var(--i)*12px);display:grid;grid-template-columns:minmax(0,4.6fr) minmax(0,9fr);gap:clamp(24px,2.8vw,40px);align-items:center;min-height:min(600px,calc(100svh - 90px));padding:clamp(28px,2.8vw,40px);border-radius:32px;background:var(--b);color:var(--t);box-shadow:0 -10px 40px -18px #10172b55}
+.w7-c small{display:block;font-size:16px;font-weight:600;opacity:.86}
+.w7-c h3{margin:14px 0 16px;font-size:clamp(28px,2.7vw,40px);font-weight:800;line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+.w7-c p{text-wrap:pretty;font-size:18px;line-height:1.5;opacity:.92}
+.w7-c .go{display:inline-flex;margin-top:28px;padding:16px 26px;border-radius:100px;background:var(--k);color:var(--kt);font-weight:700;font-size:16px;transition:transform .2s}.w7-c .go:hover{transform:translateY(-2px)}
+.w7-c a:focus-visible,.w7 .btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.w7-p{position:relative;display:block;aspect-ratio:1360/720;border-radius:18px;overflow:hidden;background:#10172b;box-shadow:0 30px 60px -30px #000a}
+.w7-p img{width:100%;height:100%;object-fit:cover;object-position:var(--o,50% 50%);display:block;transition:scale .7s cubic-bezier(.2,.7,.2,1)}.w7-c:hover .w7-p img{scale:1.03}
+.w7-p code{position:absolute;inset:0;padding:clamp(18px,2.4vw,36px);background:#10172b;color:#8fa6ff;font:500 clamp(13px,1.2vw,17px)/1.8 var(--mono);white-space:pre-wrap;transition:clip-path 1s cubic-bezier(.7,0,.2,1) .35s;clip-path:inset(0)}.w7-p code i{font-style:normal;color:#ffc56b}
+.w7-c.ok .w7-p code{clip-path:inset(0 0 100% 0)}
+.w7-e{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;margin-top:clamp(56px,7vw,96px)}.w7-e b{font-size:clamp(28px,3.4vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1.05}.w7-e .btn{padding:18px 30px;font-size:17px}.w7 .btn-acc:hover{box-shadow:none}
+.fop7{margin-top:12px}
+@media (max-height:640px),(max-width:900px) and (max-height:760px){.w7-c{position:relative;top:0}}
+@media (max-width:900px){.w7-c{grid-template-columns:1fr;gap:24px;align-content:space-between;min-height:0;padding:26px 20px 20px;border-radius:26px}.w7-c h3{margin:10px 0 10px}.w7-c p{font-size:17px}.w7-c .go{margin-top:20px}.w7-p{aspect-ratio:4/3;border-radius:14px}.w7-l{gap:18px}}
+@media (max-width:430px){.h6 .ctas .btn{font-size:14.5px;padding-left:6px;padding-right:6px}}@media (max-width:374px){.h6 .ctas .btn{font-size:13.5px;letter-spacing:-.01em}}
+@media (prefers-reduced-motion:reduce){.w7-p code{display:none}.w7-p img,.w7-c .go{transition:none}}
 </style>
 </head>
 <body>
@@ -781,11 +806,15 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
     <div class="badge"><i></i><span data-i="badge">Беру нові проєкти</span></div>
     <h1><span data-i="hl0">Роблю сайти, які</span> <span data-i="hl1">хочеться роздивлятись</span></h1>
     <p class="sub" data-i="sub">Я Максим Смолій. Дизайн, тексти й запуск під ключ до 14 днів.</p>
-    <div class="ctas"><a class="btn btn-acc" href="#works" data-i="cta2">Дивитись роботи</a><a class="btn btn-ghost" href="#contact" data-go data-i="cta1">Обговорити проєкт</a></div>
+    <div class="ctas"><a class="btn btn-acc" href="#contact" data-go data-i="cta1">Обговорити проєкт</a><a class="btn btn-ghost" href="#prices" data-i="cta2">Скільки коштує сайт</a></div>
   </div>
 </div><div class="sc" id="sc"><div class="sc-r" id="scR"></div></div></header>
 
-<div class="marquee"><div class="track" id="track"></div></div>
+<section class="sec w7" id="works"><div class="wrap">
+  <div class="w7-h"><h2 data-i="wH">У кожного сайту своя ідея</h2><p data-i="wLead">Шаблонів не беру. Спершу шукаю, що зачепить саме ваших клієнтів, і вже довкола цього будую сайт.</p></div>
+  <div class="w7-l" id="cases"></div>
+  <div class="w7-e"><b data-i="wMoreH">Яка ідея буде у вашого?</b><a class="btn btn-acc" href="#contact" data-go data-i="wMoreB">Обговорити проєкт</a></div>
+</div></section>
 
 <section class="sec" id="problem">
   <div class="wrap prob">
@@ -909,33 +938,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
   </div>
 </section>
 
-<section class="sec" id="works">
-  <div class="wrap">
-    <div class="wk-head">
-      <div><div class="eyebrow"><b>05</b> / <span data-i="wEy">роботи</span></div>
-      <h2 class="h2" data-i="wH">Проєкти, на яких видно підхід</h2></div>
-      <p data-i="wLead">Конкурсні роботи й концепти. Це живі сайти, а не картинки: відкрийте, потисніть, пройдіть квіз. Саме так я працюю і над сайтами клієнтів.</p>
-    </div>
-    <div id="cases"></div>
-    <div class="xp">
-      <button type="button" class="xp-btn" id="xpBtn" aria-expanded="false" aria-controls="xpList">
-        <span data-i="xpBtn">Інші проєкти й експерименти</span><i>1</i>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-      <ul class="xp-list" id="xpList" hidden>
-        <li><a href="vice-city/" target="_blank" rel="noopener">
-          <span class="xp-t"><b>Vice City</b><small data-i="xpVc">Неофіційний фан-концепт: перемикання персонажів, відео-переходи й інтерактивна мапа</small></span>
-          <span class="xp-go"><span data-i="wOpen">Відкрити сайт</span> ↗</span></a></li>
-      </ul>
-    </div>
-    <div class="wk-more">
-      <div><h4 data-i="wMoreH">Наступним може бути ваш сайт</h4><p data-i="wMoreP">Розкажіть про свій бізнес — запропоную структуру, яка працюватиме саме у вашій ніші.</p></div>
-      <a class="btn btn-acc" href="#contact" data-go><span data-i="wMoreB">Обговорити проєкт</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="process">
   <div class="wrap">
     <div class="pr-head">
@@ -982,27 +984,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
     <div class="plans" id="plans"></div>
     <div class="price-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span data-i="pcNote" data-html>Це стартові ціни. <b>Остаточну вартість фіксуємо після дзвінка</b>, коли розберемо вашу задачу, — і вона вже не змінюється.</span></div>
 
-    <div class="est" id="est">
-      <div>
-        <div class="eyebrow"><b>≈</b> / <span data-i="esEy">калькулятор</span></div>
-        <h3 data-i="esH">Порахуйте свій сайт за 10 секунд</h3>
-        <p class="sub2" data-i="esSub">Оберіть тип і що потрібно додатково — побачите орієнтовну вартість.</p>
-        <div class="est-l" data-i="esType">Тип сайту</div>
-        <div class="seg" id="esTypes"></div>
-        <div class="est-l" data-i="esExtra">Додатково</div>
-        <div class="opts" id="esOpts"></div>
-        <div class="fop" id="esFop"></div>
-      </div>
-      <div class="est-r">
-        <div class="lbl" data-i="esRes">Орієнтовна вартість</div>
-        <div class="big" id="esSum"></div>
-        <div class="days" id="esDays"></div>
-        <div class="lines" id="esLines"></div>
-        <a class="btn btn-acc" style="justify-content:center" href="#contact" data-go data-from="calc"><span data-i="esBtn">Отримати точну ціну</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <small class="nb" data-i="esNb">Розрахунок орієнтовний. Точну ціну назвемо після короткого дзвінка — безкоштовно.</small>
-      </div>
-    </div>
+    <div class="price-note fop7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg><span id="esFop"></span></div>
   </div>
 </section>
 
@@ -1160,7 +1142,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
 const T = {
   uk:{nWorks:"Роботи",nServices:"Послуги",nPrices:"Ціни",nProcess:"Процес",badge:"Беру нові проєкти",
     hl0:"Роблю сайти, які",hl1:"хочеться роздивлятись",sub:"Я Максим Смолій. Дизайн, тексти й запуск під ключ до 14 днів.",
-    cta1:"Обговорити проєкт",cta2:"Дивитись роботи",f1u:"днів",f1:"від брифу до запуску",f2:"чистий код",f3:"за консультацію",
+    cta1:"Обговорити проєкт",cta2:"Скільки коштує сайт",f1u:"днів",f1:"від брифу до запуску",f2:"чистий код",f3:"за консультацію",
     stk:"днів<br>до запуску",pick:"// оберіть свою нішу",q:"Подобається? Зробимо такий для вас.",want:"Хочу такий сайт",
     pEy:"проблема",pH:'Сайт є. <s>Заявок немає.</s> <em class="yes">Заявки є.</em>',pLead:"Знайомо? Ось п’ять причин, чому відвідувачі йдуть без заявки. Гортайте, і подивіться, як ми це виправляємо.",pMeter:"Виправлено",pBtn:"Розібрати мій сайт",pSmall:"Безкоштовно, в Telegram",pHint:"↳ натисніть на картку, щоб перемкнути",bfTag:"зараз",afTag:"рішення",
     probs:[
@@ -1178,19 +1160,15 @@ const T = {
     chatMsgs:["Привіт! Хочу сайт для своєї кав’ярні","Вітаю! Розкажіть трохи про заклад — зідзвонимось сьогодні?"],s6again:"Ще раз",
     s7t:"Пошук і карта",s7d:"Налаштовуємо сайт під запити «послуга + місто» і додаємо Google Maps з контактами.",s7q:"прибирання квартир київ",s7r:"Прибирання квартир у Києві — CleanPro",s7p:"Чиста квартира за 2 години. Без передоплати, з гарантією результату.",s7m:"вул. Хрещатик, 1 · відкрито до 21:00",
     s8t:"Хостинг, домен і запуск",s8d:"Підключаємо домен, SSL і хостинг. Ви отримуєте посилання на готовий сайт, а не архів з файлами.",s8b:"Хочу сайт під ключ",s8s:"Все з цього списку входить у вартість.",
-    wEy:"роботи",wH:"Проєкти, на яких видно підхід",wLead:"Конкурсні роботи й концепти. Це живі сайти, а не картинки: відкрийте, потисніть, пройдіть квіз. Саме так я працюю і над сайтами клієнтів.",wNote:'У відкритому доступі <b>2 проєкти</b>. Інші роботи покажемо на дзвінку.',
+    wEy:"роботи",wH:"У кожного сайту своя ідея",wLead:"Шаблонів не беру. Спершу шукаю, що зачепить саме ваших клієнтів, і вже довкола цього будую сайт.",wNote:'У відкритому доступі <b>2 проєкти</b>. Інші роботи покажемо на дзвінку.',
     xpBtn:"Інші проєкти й експерименти",xpVc:"Неофіційний фан-концепт: перемикання персонажів, відео-переходи й інтерактивна мапа",
-    wMoreH:"Наступним може бути ваш сайт",wMoreP:"Розкажіть про свій бізнес — запропоную структуру, яка працюватиме саме у вашій ніші.",wMoreB:"Обговорити проєкт",
+    wMoreH:"Яка ідея буде у вашого?",wMoreP:"Розкажіть про свій бізнес — запропоную структуру, яка працюватиме саме у вашій ніші.",wMoreB:"Обговорити проєкт",
     wTask:"Задача",wSol:"Рішення",wOpen:"Відкрити сайт",wSame:"Хочу так само",wDesk:"Десктоп",wMob:"Телефон",
     cases:[
-      {key:"brandchef",url:"brandchef.netlify.app",tag:"Конкурсна робота · Ресторани",name:"Бренд-шеф",lead:"Запуск закладів харчування під ключ по всій Україні.",
-       task:"Показати досвід шефа власникам майбутніх закладів і привести їх на консультацію, а не просто перелічити послуги.",
-       sol:"Лендинг з інтерактивом на кожному кроці: квіз вибору формату закладу, «живий» план кухні, який можна переставити, конструктор послуг і галерея страв.",
-       chips:["Квіз","Інтерактивний план цеху","Конструктор послуг","Галерея страв","Форма заявки"]},
-      {key:"emal",url:"emal-smolii.netlify.app",tag:"Концепт · Стоматологія",name:"Емаль",lead:"Стоматологічна клініка, що спеціалізується на брекетах і лікуванні без болю.",
-       task:"Зняти два головні страхи пацієнта — біль і непрозору ціну — і привести його на запис, а не на дзвінок «просто спитати».",
-       sol:"Інтерактивна карта зубів: обираєте зуб і симптом, бачите лікування й ціну. Брекети «приміряються» прямо на схемі, кошторис з розстрочкою рахується за хвилину, а запис — з вибором дня й часу.",
-       chips:["Карта зубів","Примірка брекетів","Кошторис і розстрочка","До / після","Онлайн-запис"]}],
+      {key:"shugai",url:"shugai.com.ua",tag:"консультації",name:"Шугай",lead:"Замість списку послуг росте дерево",sol:"Людина знаходить на ньому, де болить саме в неї: у думках, у стосунках, у собі чи в роду. І звідти починає розмову.",code:"&lt;tree&gt;\n  <i>\"думки\"</i>\n  <i>\"стосунки\"</i>\n  <i>\"опора\"</i>\n  <i>\"рід\"</i>\n&lt;/tree&gt;"},
+      {key:"vice-city",url:"smolii.pages.dev/vice-city/",tag:"фан-концепт",name:"Vice City",lead:"Сайт, у який хочеться грати",sol:"Обираєте персонажа, тягнете мапу, берете місію. Про гру розповідає не текст, а сам світ гри.",code:"&lt;map city=<i>\"Vice City\"</i>&gt;\n  &lt;player&gt;Джейсон&lt;/player&gt;\n  &lt;mission&gt;Перший вечір&lt;/mission&gt;\n&lt;/map&gt;"},
+      {key:"brandchef",url:"brandchef.netlify.app",tag:"ресторани",name:"Бренд-шеф",lead:"Послуги вибирають, як страви в меню",sol:"Натискаєте на послугу, пляшка соусу влучає в ціль, і чек збирається сам. Лишається додати його до заявки.",code:"&lt;order&gt;\n  &lt;item&gt;Бізнес-план&lt;/item&gt;\n  &lt;item&gt;Меню&lt;/item&gt;\n  &lt;button&gt;До заявки&lt;/button&gt;\n&lt;/order&gt;"},
+      {key:"emal",url:"emal-smolii.netlify.app",tag:"стоматологія",name:"Емаль",lead:"Візит до стоматолога, розписаний по хвилинах",sol:"Найбільше лякає невідоме. Тому ще до запису видно, що буде на кожній хвилині й скільки це коштує.",code:"&lt;visit&gt;\n  &lt;min n=<i>\"0\"</i>&gt;Зустріч&lt;/min&gt;\n  &lt;min n=<i>\"5\"</i>&gt;Огляд&lt;/min&gt;\n  &lt;min n=<i>\"10\"</i>&gt;План і ціна&lt;/min&gt;\n&lt;/visit&gt;"}],
     prEy:"процес",prH:"Від дзвінка до запуску — до 14 днів",prLead:"Чотири кроки без хаосу. На кожному ви знаєте, що відбувається і що отримаєте далі.",
     after:"<b>Після запуску я нікуди не пропадаю.</b> Залишаюсь на зв’язку: допоможу з правками, порадою чи новими блоками, коли бізнес росте.",pin1:"50% · старт",pin2:"50% · перед запуском",urg:"<b>Потрібно терміново?</b> Зробимо швидше — з доплатою за пріоритет. Строки обговоримо на дзвінку.",
     payEy:"оплата",payH:"Працюємо за передоплатою 50/50",payP:"Половина — щоб почати роботу, половина — коли сайт розроблено і він вам подобається. Так обидві сторони однаково зацікавлені довести проєкт до запуску.",
@@ -1215,7 +1193,7 @@ const T = {
     esEy:"калькулятор",esH:"Порахуйте свій сайт за 10 секунд",esSub:"Оберіть тип і що потрібно додатково — побачите орієнтовну вартість.",
     esType:"Тип сайту",esExtra:"Додатково",esRes:"Орієнтовна вартість",esBtn:"Отримати точну ціну",
     esNb:"Розрахунок орієнтовний. Точну ціну назвемо після короткого дзвінка — безкоштовно.",esBase:"База",esUrgent:"терміново",
-    extras:["Онлайн-оплата","Власний бот під вашу нішу","Терміново"],fopNote:"Онлайн-оплата в Україні підключається тільки на ФОП — знадобиться ваш ФОП і рахунок.",
+    extras:["Онлайн-оплата","Власний бот під вашу нішу","Терміново"],fopNote:"<b>Хочете приймати оплату на сайті?</b> Це +{p}$. В Україні онлайн-оплату підключають тільки на ФОП, тож знадобиться ваш ФОП і рахунок.",
     abEy:"про мене",abH:"Привіт, я Смолій Максим",abOnline:"на зв’язку щодня",abCard:"Maxym · web developer",abXp:"XP: кожен новий проєкт",abQuest:"Квест: ваш сайт →",
     abLead:"Створюю сайти під ключ понад 3 роки. Вчився на дизайнера, пройшов курс з розробки сайтів — і досі щодня розбираюсь у чомусь новому. Найбільше люблю робити те, чого ще ніколи не робив.",
     abQ:"«Сайт має приносити результат, а не бути просто картинкою в інтернеті».",abS1:"роки в розробці сайтів",abS2:"конструкторів і шаблонів",abS3:"точка контакту без посередників",abS4:"зазвичай відповідаю на повідомлення",abDiffH:"Чим я відрізняюсь",
@@ -1262,11 +1240,10 @@ const T = {
       {k:"shop",t:"Магазин",n:"магазин",d:["Каталог в Instagram і нескінченні «скільки коштує?» в директ.","Каталог з фільтрами, картки товарів, кошик і замовлення прямо в Telegram.","Підбір товару чи подарунка за кількома питаннями.","Замовлення 24/7 без ручних переписок."]},
       {k:"serv",t:"Послуги",n:"послуги",d:["Клієнт не розуміє ціну, дзвонить «просто запитати» і не замовляє.","Прозорі ціни, приклади робіт, гарантії та відповіді на часті питання.","Калькулятор вартості та слайдер «до / після».","Заявки вже з порахованою ціною — менше пустих дзвінків."]},
       {k:"beauty",t:"Салон краси",n:"салон краси",d:["Запис через директ — хаос: питання, уточнення, загублені повідомлення.","Послуги з цінами, майстри, портфоліо робіт і зручна форма запису.","Вибір послуги й майстра з одразу видимою ціною та часом.","Менше переписок, більше записів."]},
-      {k:"edu",t:"Курси / навчання",n:"курси",d:["Довгі описи програми ніхто не читає — курс здається «ще одним таким самим».","Програма модулями, результати учнів, автор і чітка ціна.","Міні-урок або квіз «Який рівень підходить вам?».","Записи на курс від тих, хто вже спробував і зацікавився."]}],
-    marquee:["Дизайн з нуля","Тексти, що продають","Анімації","Адаптив під мобільні","Чистий код","Хостинг і домен","Запуск до 14 днів","Підтримка після запуску"]},
+      {k:"edu",t:"Курси / навчання",n:"курси",d:["Довгі описи програми ніхто не читає — курс здається «ще одним таким самим».","Програма модулями, результати учнів, автор і чітка ціна.","Міні-урок або квіз «Який рівень підходить вам?».","Записи на курс від тих, хто вже спробував і зацікавився."]}]},
   en:{nWorks:"Work",nServices:"Services",nPrices:"Pricing",nProcess:"Process",badge:"Taking new projects",
     hl0:"I build websites",hl1:"people want to explore",sub:"I’m Maxym Smolii. Design, copy and launch, turnkey in up to 14 days.",
-    cta1:"Discuss a project",cta2:"See the work",f1u:"days",f1:"from brief to launch",f2:"clean code",f3:"for a consultation",
+    cta1:"Discuss a project",cta2:"See prices",f1u:"days",f1:"from brief to launch",f2:"clean code",f3:"for a consultation",
     stk:"days<br>to launch",pick:"// pick your niche",q:"Like it? We’ll build one for you.",want:"I want this site",
     pEy:"the problem",pH:'You have a site. <s>No leads.</s> <em class="yes">Leads.</em>',pLead:"Sound familiar? Here are five reasons visitors leave without contacting you. Scroll to see how we fix each one.",pMeter:"Fixed",pBtn:"Review my website",pSmall:"Free, via Telegram",pHint:"↳ tap a card to toggle",bfTag:"now",afTag:"solution",
     probs:[
@@ -1284,19 +1261,15 @@ const T = {
     chatMsgs:["Hi! I need a website for my coffee shop","Hello! Tell me a bit about it — shall we call today?"],s6again:"Again",
     s7t:"Search & maps",s7d:"We tune the site for “service + city” searches and add Google Maps with your contacts.",s7q:"flat cleaning kyiv",s7r:"Flat cleaning in Kyiv — CleanPro",s7p:"A spotless flat in 2 hours. No prepayment, results guaranteed.",s7m:"1 Khreshchatyk St · open until 9 pm",
     s8t:"Hosting, domain & launch",s8d:"We connect the domain, SSL and hosting. You get a link to a live site, not a folder of files.",s8b:"I want a turnkey site",s8s:"Everything on this list is included in the price.",
-    wEy:"work",wH:"Projects that show the approach",wLead:"Competition entries and concepts. These are live sites, not screenshots: open them, click around, take the quiz. This is exactly how I work on client sites.",wNote:'<b>2 projects</b> are public. We’ll show the rest on a call.',
+    wEy:"work",wH:"Every site has its own idea",wLead:"I don’t use templates. First I look for what will hook your customers, then I build the site around it.",wNote:'<b>2 projects</b> are public. We’ll show the rest on a call.',
     xpBtn:"Other projects & experiments",xpVc:"Unofficial fan concept: character switching, video transitions and an interactive map",
-    wMoreH:"Your site could be next",wMoreP:"Tell me about your business — I’ll suggest a structure that works in your niche.",wMoreB:"Discuss a project",
+    wMoreH:"What will yours be?",wMoreP:"Tell me about your business — I’ll suggest a structure that works in your niche.",wMoreB:"Discuss a project",
     wTask:"Task",wSol:"Solution",wOpen:"Open the site",wSame:"I want the same",wDesk:"Desktop",wMob:"Mobile",
     cases:[
-      {key:"brandchef",url:"brandchef.netlify.app",tag:"Competition entry · Restaurants",name:"Brand Chef",lead:"Turnkey launches of restaurants and cafés across Ukraine.",
-       task:"Show the chef’s expertise to future venue owners and bring them to a consultation, not just list services.",
-       sol:"A landing page with interaction at every step: a venue-format quiz, a live kitchen plan you can rearrange, a service builder and a dish gallery.",
-       chips:["Quiz","Interactive kitchen plan","Service builder","Dish gallery","Lead form"]},
-      {key:"emal",url:"emal-smolii.netlify.app",tag:"Concept · Dentistry",name:"Emal",lead:"A dental clinic specialising in braces and pain-free treatment.",
-       task:"Remove the patient’s two biggest fears — pain and unclear pricing — and lead them to book, not to call “just to ask”.",
-       sol:"An interactive tooth map: pick a tooth and a symptom, see the treatment and price. Braces can be “tried on” right on the chart, an estimate with instalments takes a minute, and booking comes with a day-and-time picker.",
-       chips:["Tooth map","Braces try-on","Estimate & instalments","Before / after","Online booking"]}],
+      {key:"shugai",url:"shugai.com.ua",tag:"consultations",name:"Shugai",lead:"A tree grows where a list of services would be",sol:"Visitors find where it hurts for them: thoughts, relationships, themselves or family. That is where the conversation starts.",code:"&lt;tree&gt;\n  <i>\"thoughts\"</i>\n  <i>\"relationships\"</i>\n  <i>\"support\"</i>\n  <i>\"family\"</i>\n&lt;/tree&gt;"},
+      {key:"vice-city",url:"smolii.pages.dev/vice-city/",tag:"fan concept",name:"Vice City",lead:"A site you want to play",sol:"Pick a character, drag the map, take a mission. The game’s own world tells the story, not the text.",code:"&lt;map city=<i>\"Vice City\"</i>&gt;\n  &lt;player&gt;Jason&lt;/player&gt;\n  &lt;mission&gt;First night&lt;/mission&gt;\n&lt;/map&gt;"},
+      {key:"brandchef",url:"brandchef.netlify.app",tag:"restaurants",name:"Brand Chef",lead:"Services picked like dishes from a menu",sol:"Tap a service, the sauce bottle hits the target and the bill adds itself up. All that’s left is to attach it to the request.",code:"&lt;order&gt;\n  &lt;item&gt;Business plan&lt;/item&gt;\n  &lt;item&gt;Menu&lt;/item&gt;\n  &lt;button&gt;Add to request&lt;/button&gt;\n&lt;/order&gt;"},
+      {key:"emal",url:"emal-smolii.netlify.app",tag:"dentistry",name:"Emal",lead:"A dental visit, planned minute by minute",sol:"The unknown is the scariest part. So before booking you can see what happens each minute and what it costs.",code:"&lt;visit&gt;\n  &lt;min n=<i>\"0\"</i>&gt;Welcome&lt;/min&gt;\n  &lt;min n=<i>\"5\"</i>&gt;Check-up&lt;/min&gt;\n  &lt;min n=<i>\"10\"</i>&gt;Plan and price&lt;/min&gt;\n&lt;/visit&gt;"}],
     prEy:"process",prH:"From call to launch — in up to 14 days",prLead:"Four steps, no chaos. At each one you know what’s happening and what you get next.",
     after:"<b>I don’t disappear after launch.</b> I stay in touch: help with edits, advice or new blocks as your business grows.",pin1:"50% · start",pin2:"50% · before launch",urg:"<b>In a hurry?</b> We can go faster — with a priority fee. We’ll agree the timeline on a call.",
     payEy:"payment",payH:"We work on a 50/50 prepayment",payP:"Half to start the work, half once the site is built and you’re happy with it. That way both sides are equally invested in reaching launch.",
@@ -1321,7 +1294,7 @@ const T = {
     esEy:"calculator",esH:"Estimate your site in 10 seconds",esSub:"Pick a type and any extras to see an approximate price.",
     esType:"Site type",esExtra:"Extras",esRes:"Approximate price",esBtn:"Get an exact price",
     esNb:"This is an estimate. We’ll give an exact price after a short call — free of charge.",esBase:"Base",esUrgent:"urgent",
-    extras:["Online payment","Custom bot for your niche","Urgent"],fopNote:"In Ukraine, online payments can only be connected to a sole proprietor (FOP) account — you’ll need your own FOP and bank account.",
+    extras:["Online payment","Custom bot for your niche","Urgent"],fopNote:"<b>Want to take payments on the site?</b> That’s +{p}$. In Ukraine it only works through a registered sole proprietor (FOP), so you’ll need your own FOP and bank account.",
     abEy:"about",abH:"Hi, I’m Smolii Maxym",abOnline:"online every day",abCard:"Maxym · web developer",abXp:"XP: every new project",abQuest:"Quest: your site →",
     abLead:"I’ve been building turnkey websites for over 3 years. I studied design, took a web development course — and I still learn something new every day. What I love most is building things I’ve never built before.",
     abQ:"“A website should bring results, not just be a picture on the internet.”",abS1:"years building websites",abS2:"site builders or templates",abS3:"point of contact, no middlemen",abS4:"typical reply time to messages",abDiffH:"What makes me different",
@@ -1368,8 +1341,7 @@ const T = {
       {k:"shop",t:"Store",n:"store",d:["Catalogue on Instagram and endless “how much?” in DMs.","Catalogue with filters, product pages, cart and orders straight to Telegram.","A product or gift picker in a few questions.","Orders 24/7 without manual chats."]},
       {k:"serv",t:"Services",n:"services",d:["Clients don’t understand the price, call “just to ask” and don’t order.","Clear prices, work examples, guarantees and FAQ.","A price calculator and a before/after slider.","Enquiries with the price already calculated — fewer empty calls."]},
       {k:"beauty",t:"Beauty salon",n:"beauty salon",d:["Booking via DMs is chaos: questions, clarifications, lost messages.","Services with prices, masters, portfolio and an easy booking form.","Pick a service and master with price and time shown instantly.","Fewer chats, more bookings."]},
-      {k:"edu",t:"Courses / education",n:"courses",d:["Nobody reads long programme descriptions — the course feels like “just another one”.","Programme by modules, student results, the author and a clear price.","A mini-lesson or a “Which level suits you?” quiz.","Sign-ups from people who already tried it and got interested."]}],
-    marquee:["Design from scratch","Copy that sells","Animations","Mobile-first","Clean code","Hosting & domain","Launch in 14 days","Post-launch support"]}
+      {k:"edu",t:"Courses / education",n:"courses",d:["Nobody reads long programme descriptions — the course feels like “just another one”.","Programme by modules, student results, the author and a clear price.","A mini-lesson or a “Which level suits you?” quiz.","Sign-ups from people who already tried it and got interested."]}]}
 };
 const ICO = {'rest': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3v8a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M6 13v8M17 3c-2 0-3 2.5-3 6s1 4 3 4v8"/></svg>', 'exp': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>', 'shop': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14l-1 13H6L5 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>', 'serv': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>'};
 let lang = "uk";
@@ -1387,7 +1359,6 @@ function applyLang(){
     if(el.hasAttribute("data-html") || /<br>/.test(v)) el.innerHTML = v; else el.textContent = v;
   });
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on", b.dataset.l===lang));
-  const m = T[lang].marquee; $("#track").innerHTML = [...m,...m].map(x=>`<span>${x}</span>`).join("");
   h6Lang(); renderProblem(); onScrollP(); renderNiches(); if(typeof relang3==="function") relang3(); renderWorks(); renderSteps(); renderPricing(); renderAbout(); renderFaq(); setTimeout(fitAbout,50); renderBrief();
 }
 
@@ -1506,28 +1477,16 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) retu
 ["bSpeed","bCopy","bSeo","bHost","bMotion"].forEach(id=>io.observe(document.getElementById(id)));
 function relang3(){ if(seen.has("bCopy")) copyLoop(); if(seen.has("bSeo")) serpPlay(); if(seen.has("bHost")) termPlay(); $("#chat").innerHTML=""; }
 
-/* ---------- 04 works ---------- */
-const AR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-function renderWorks(){ const t=T[lang];
-  $("#cases").innerHTML=t.cases.map((c,i)=>`
-  <article class="case">
-    <div class="cv" data-cv>
-      <div class="brw"><div class="brw-top"><i></i><i></i><i></i><span>${c.url}</span></div>
-        <img src="img/works/${c.key}-desktop.webp" alt="${esc(c.name)} — ${t.wDesk}" width="800" height="460" loading="lazy" decoding="async"></div>
-      <div class="phone"><img src="img/works/${c.key}-mobile.webp" alt="${esc(c.name)} — ${t.wMob}" width="375" height="698" loading="lazy" decoding="async"></div>
-      <div class="cv-tog"><button class="on" data-v="d">${t.wDesk}</button><button data-v="m">${t.wMob}</button></div>
-    </div>
-    <div>
-      <span class="c-num">0${i+1}</span><span class="c-tag">${esc(c.tag)}</span>
-      <h3>${esc(c.name)}</h3><p class="c-lead">${esc(c.lead)}</p>
-      <div class="c-tr"><div><small>${t.wTask}</small><p>${esc(c.task)}</p></div><div><small>${t.wSol}</small><p>${esc(c.sol)}</p></div></div>
-      <div class="c-chips">${c.chips.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
-      <div class="c-btns"><a class="btn btn-acc" href="https://${c.url}" target="_blank" rel="noopener">${t.wOpen} ${AR}</a>
-        <a class="btn btn-ghost" href="#contact" data-go>${t.wSame}</a></div>
-    </div>
-  </article>`).join("");
-  document.querySelectorAll("[data-cv]").forEach(cv=>cv.querySelectorAll(".cv-tog button").forEach(b=>b.onclick=()=>{
-    cv.querySelectorAll(".cv-tog button").forEach(x=>x.classList.toggle("on",x===b)); cv.classList.toggle("mob",b.dataset.v==="m"); }));
+/* ---------- роботи ---------- */
+const WC={shugai:["#1d4a39","#f3f0e2","#e3a431","#17271f","50% 40%"],"vice-city":["#3b1636","#fff1e6","#ff9142","#2a0f22","60% 50%"],brandchef:["#c93422","#fff6ec","#ffd23f","#2b1408","0% 50%"],emal:["#c4eadd","#0f3329","#0d6f5b","#f2fbf8","0% 0%"]};
+let wIo=null;
+function renderWorks(){ const t=T[lang]; if(wIo) wIo.disconnect();
+  $("#cases").innerHTML=t.cases.map((c,i)=>{ const k=WC[c.key]||["#10172b","#f5f8ff","#2b4bff","#f5f8ff","50% 50%"], u="https://"+c.url;
+    return `<article class="w7-c" style="--i:${i};--b:${k[0]};--t:${k[1]};--k:${k[2]};--kt:${k[3]};--o:${k[4]}">
+    <div><small>${esc(c.name)}, ${esc(c.tag)}</small><h3>${esc(c.lead)}</h3><p>${esc(c.sol)}</p><a class="go" href="${u}" target="_blank" rel="noopener" aria-label="${t.wOpen}: ${esc(c.name)}">${t.wOpen}</a></div>
+    <a class="w7-p" href="${u}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/idea/${c.key}.webp" alt="" width="1360" height="799" loading="lazy" decoding="async"><code>${c.code}</code></a></article>`; }).join("");
+  wIo=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.closest(".w7-c").classList.add("ok"); wIo.unobserve(e.target); } }),{threshold:.35});
+  document.querySelectorAll(".w7-p").forEach(e=>wIo.observe(e));
 }
 
 /* ---------- 05 process ---------- */
@@ -1546,7 +1505,6 @@ addEventListener("scroll", onScrollTl, {passive:true}); addEventListener("resize
 /* ЗМІНИТИ ЦІНИ ТУТ (гривні). urgent — націнка за терміновість у відсотках */
 const PRICE = { plans:[300, 500, 400], extras:[50, 400], urgent:30 }; /* у доларах */
 const fmtU = n => Math.round(n).toLocaleString("uk-UA").replace(/,/g," ").replace(/ /g," ");
-let esT = 0; const esX = new Set();
 function renderPricing(){ const t=T[lang];
   const ORDER=[1,0,2]; /* лендинг по центру */
   $("#plans").innerHTML=ORDER.map(i=>{ const p=t.plans[i], mid=i===0; return `<div class="plan${mid?" hot":""}">
@@ -1554,25 +1512,7 @@ function renderPricing(){ const t=T[lang];
     <div class="price"><small>${t.from}</small><b>${fmtU(PRICE.plans[i])}$</b></div><div class="pterm">${p.term}</div>
     <ul>${p.inc.map(x=>`<li>${x}</li>`).join("")}</ul>
     <a class="btn ${mid?"btn-acc":"btn-ghost"}" href="#contact" data-go data-type="${i}">${t.pickBtn}</a></div>`; }).join("");
-  $("#esTypes").innerHTML=t.plans.map((p,i)=>`<button class="${i===esT?"on":""}" data-t="${i}">${p.name}</button>`).join("");
-  $("#esOpts").innerHTML=t.extras.map((x,i)=>{ const last=i===t.extras.length-1; const pr= last? `+${PRICE.urgent}%` : `+${fmtU(PRICE.extras[i])}$`;
-    return `<button class="opt${esX.has(i)?" on":""}" data-x="${i}"><i></i>${x} <small>${pr}</small></button>`; }).join("");
-  $("#esTypes").querySelectorAll("button").forEach(b=>b.onclick=()=>{ esT=+b.dataset.t; $("#esTypes").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); calcEst(); });
-  $("#esOpts").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ const i=+b.dataset.x; esX.has(i)?esX.delete(i):esX.add(i); b.classList.toggle("on"); calcEst(); });
-  $("#esFop").textContent=t.fopNote;
-  calcEst();
-}
-let esShown=0;
-function calcEst(){ const t=T[lang], U=t.extras.length-1;
-  let sum=PRICE.plans[esT]; const lines=[[`${t.esBase}: ${t.plans[esT].name}`, fmtU(PRICE.plans[esT])+"$"]];
-  [...esX].sort().forEach(i=>{ if(i===U) return; sum+=PRICE.extras[i]; lines.push([t.extras[i],"+"+fmtU(PRICE.extras[i])+"$"]); });
-  if(esX.has(U)){ const add=sum*PRICE.urgent/100; lines.push([t.extras[U],"+"+fmtU(add)+"$"]); sum+=add; }
-  $("#esLines").innerHTML=lines.map(l=>`<div><span>${l[0]}</span><b>${l[1]}</b></div>`).join("");
-  $("#esDays").textContent = esX.has(U) ? `⚡ ${t.esUrgent}` : t.plans[esT].term;
-  const from=esShown, to=sum, t0=performance.now();
-  const step=now=>{ const k=Math.min(1,(now-t0)/450), v=from+(to-from)*(1-Math.pow(1-k,3));
-    $("#esSum").innerHTML=`<span>${t.from}</span>${fmtU(v)}$`; if(k<1) requestAnimationFrame(step); else esShown=to; };
-  requestAnimationFrame(step);
+  $("#esFop").innerHTML=t.fopNote.replace("{p}",fmtU(PRICE.extras[0]));
 }
 
 /* ---------- 07 about ---------- */
@@ -1664,8 +1604,6 @@ async function pmPlay(){ const my=++pmRun; let k=0;
 document.addEventListener("click",e=>{ const a=e.target.closest("a[data-go]"); if(!a) return; e.preventDefault();
   const t=T[lang];
   if(a.dataset.type!=null){ bfT=+a.dataset.type; }
-  if(a.dataset.from==="calc"){ bfT=esT; const ex=[...esX].sort().map(i=>t.extras[i]); bfCalc=t.plans[esT].name+(ex.length?" + "+ex.join(", "):"")+" ≈ "+$("#esSum").textContent.replace(t.from,"").trim();
-    if(esX.has(t.extras.length-1)) bfS=1; }
   if(a.dataset.from==="niche" && a.dataset.niche){ $("#bfNiche").value=a.dataset.niche; }
   renderBrief();
   $("#contact").scrollIntoView({behavior:"smooth",block:"start"});
