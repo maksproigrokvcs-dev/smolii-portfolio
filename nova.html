@@ -4,12 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SMOLII — розробка сайтів під ключ за 14 днів | Смолій Максим</title>
-<link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=Rubik:wght@800&family=Oswald:wght@700&display=swap" rel="stylesheet">
 <meta name="description" content="Сайти під ключ на чистому коді: лендинги від 300$, інтернет-магазини від 400$, бізнес-сайти від 500$. Дизайн, тексти, анімації, хостинг і запуск — до 14 днів.">
 <link rel="canonical" href="https://smolii.pages.dev/">
 <meta name="robots" content="noindex,nofollow">
 <meta name="author" content="Смолій Максим">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#040404">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -28,10 +27,10 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "SMOLII", "url": "https://smolii.pages.dev/", "image": "https://smolii.pages.dev/og.jpg?v=2", "description": "Розробка сайтів під ключ на чистому коді: дизайн, тексти, анімації, хостинг і запуск до 14 днів.", "priceRange": "від 300$", "areaServed": "Worldwide", "availableLanguage": ["uk", "en"], "founder": {"@type": "Person", "name": "Смолій Максим", "alternateName": "Maxym Smolii", "jobTitle": "Web developer", "sameAs": ["https://www.instagram.com/maxym_web/", "https://www.threads.com/@maxym_web", "https://t.me/We1nel"]}, "sameAs": ["https://www.instagram.com/maxym_web/", "https://www.threads.com/@maxym_web"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Лендинг"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 300, "priceCurrency": "USD"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Інтернет-магазин"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 400, "priceCurrency": "USD"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Бізнес-сайт"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 500, "priceCurrency": "USD"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@700&family=Rubik:wght@800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#09090b; --bg2:#111114; --line:#232329; --text:#f2f2f0; --muted:#8c8c95;
+  --bg:#040404; --bg2:#111114; --line:#232329; --text:#f7f4ee; --muted:#8c8c95;
   --acc:#c8ff3d; --acc-ink:#0b0f00;
   --display:'Onest',sans-serif; --body:'Onest',sans-serif; --mono:'JetBrains Mono',monospace;
 }
@@ -217,7 +216,7 @@ h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.0
   .win-foot .q{display:none}
 }
 /* ===== preloader ===== */
-.pl{position:fixed;inset:0;z-index:200;background:#09090b;display:grid;place-items:center;transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .7s;cursor:pointer}
+.pl{position:fixed;inset:0;z-index:200;background:#040404;display:grid;place-items:center;transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .7s;cursor:pointer}
 .pl.out{transform:translateY(-100%)}
 .pl.skip{display:none}
 .pl-in{display:flex;flex-direction:column;align-items:center;gap:22px}
@@ -730,64 +729,65 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
 .win-top .st{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
-/* ===== перший екран ===== */
-.hx{position:relative;z-index:1;height:100svh;min-height:640px;max-height:1100px;overflow:hidden;color:var(--f);--e:cubic-bezier(.65,0,.15,1);background:#16362b;
-  --f:#16362b;--fs:#2c4d40;--b:#d9941a;--bi:#1d1503;--ln:rgba(22,54,43,.28);--r:4px;--hf:'Ruslan Display',serif;--hz:clamp(40px,min(4.9vw,9.6svh),78px);--hl:1.08;--hs:0;--hw:400;--tt:none}
-.hx[data-w=chef]{--f:#fffdf7;--fs:#cfccc3;--b:#ffd23f;--bi:#1b1500;--ln:rgba(255,255,255,.24);--r:14px;--hf:Rubik,sans-serif;--hz:clamp(40px,5.6vw,86px);--hl:1.02;--hs:-.025em;--hw:800}
-.hx[data-w=emal]{--f:#12312c;--fs:#2e5650;--b:#0e7c6b;--bi:#f4fbf9;--ln:rgba(18,49,44,.2);--r:100px;--hf:Onest,sans-serif;--hz:clamp(40px,5.5vw,84px);--hl:1.04;--hs:-.035em;--hw:800}
-.hx[data-w=vice]{--f:#fff6ea;--fs:#efdccd;--b:#ff8a3d;--bi:#1c0a00;--ln:rgba(255,246,234,.32);--r:100px;--hf:Oswald,sans-serif;--hz:clamp(44px,min(6.5vw,11.5svh),102px);--hl:1.08;--hs:.005em;--hw:700;--tt:uppercase}
-.hx-l{position:absolute;inset:0;overflow:hidden;visibility:hidden;clip-path:circle(0 at var(--x,50%) var(--y,90%))}
-.hx-l.on{visibility:visible;clip-path:none}
-.hx-l.in{visibility:visible;z-index:1;animation:hxin 1s var(--e) both}
-@keyframes hxin{from{clip-path:circle(0 at var(--x,50%) var(--y,90%))}to{clip-path:circle(150vmax at var(--x,50%) var(--y,90%))}}
-.hx-l[data-w=shugai]{background:#eef0e6}.hx-l[data-w=chef]{background:#161616}.hx-l[data-w=emal]{background:linear-gradient(100deg,#eef1ea 45%,#d5e9e0)}.hx-l[data-w=vice]{background:#2a1420}
-.hx .cov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hx .veil{position:absolute;inset:0}
-.hx-l[data-w=shugai] .cov{opacity:.62}.hx-l[data-w=shugai] .veil{background:linear-gradient(90deg,rgba(238,240,230,.94) 22%,rgba(238,240,230,.25) 75%),linear-gradient(0deg,rgba(238,240,230,.9),rgba(238,240,230,0) 34%)}
-.hx-l[data-w=chef] .cov{left:auto;right:0;width:62%;opacity:.5}.hx-l[data-w=chef] .veil{background:linear-gradient(90deg,#161616 38%,rgba(22,22,22,.2)),linear-gradient(0deg,#161616 4%,rgba(22,22,22,0) 46%)}
-.hx-l[data-w=vice] .cov{object-position:70% 22%}.hx-l[data-w=vice] .veil{background:linear-gradient(90deg,rgba(38,12,30,.86),rgba(38,12,30,.38) 48%,rgba(38,12,30,0) 70%),linear-gradient(0deg,rgba(24,8,20,.8),rgba(24,8,20,0) 40%)}
-.orb{position:absolute;right:max(3vw,calc(50vw - 620px));top:47%;width:min(42vw,66svh,640px);aspect-ratio:1;transform:translateY(-50%)}
-.drum img{position:relative;width:100%;height:auto;display:block;filter:drop-shadow(0 34px 40px rgba(22,54,43,.42));transform-origin:50% 0;animation:sway 7s ease-in-out infinite}
-@keyframes sway{0%,100%{rotate:-2.2deg}50%{rotate:2.2deg}}
-.drum.hit img{animation:hit .5s cubic-bezier(.2,.8,.2,1)}@keyframes hit{0%{scale:1}18%{scale:.94}48%{scale:1.03}100%{scale:1}}
-.drum i{position:absolute;inset:6%;border-radius:50%;border:2px solid #d9941a;opacity:0}.drum.hit i{animation:ring .95s ease-out}.drum.hit i+i{animation-delay:.14s}@keyframes ring{0%{opacity:.8;scale:.85}100%{opacity:0;scale:1.45}}
-.plate{border-radius:50%;overflow:hidden;box-shadow:0 50px 90px rgba(0,0,0,.7);animation:spin 90s linear infinite}@keyframes spin{to{rotate:360deg}}
-.plate img{position:absolute;width:118%;left:-9%;top:50%;translate:0 -52.5%;max-width:none}
-.teeth svg{width:100%;height:100%;overflow:visible}.teeth path{fill:#fff;stroke:#c3d2cb;stroke-width:1.4;transition:fill .5s,stroke .5s}.teeth path.l{fill:#0e7c6b;stroke:#0e7c6b}.teeth path:hover{fill:#7cc9b8;transition-duration:.05s}
-.hx-in{position:relative;z-index:2;height:100%;max-width:1304px;margin:0 auto;padding:0 32px 30px;display:flex;flex-direction:column}
-.hx-in{pointer-events:none}.hx nav,.hx-t>*,.hx-sw{pointer-events:auto}.hx-t h1{align-self:flex-start}
-.hx nav{flex:none}
-.hx .logo .cur{background:var(--b)}.hx .links{color:var(--f)}.hx .links a{opacity:.8}.hx .links a:hover{color:inherit;opacity:1}
-.hx .lang{border-color:var(--ln)}.hx .lang button{color:var(--f)}.hx .lang button.on{background:var(--f);color:var(--b1,#fff)}
-.hx[data-w=chef] .lang button.on,.hx[data-w=vice] .lang button.on{color:#161616}
-.hx .btn-acc,.hx-b{background:var(--b);color:var(--bi);border-radius:var(--r)}.hx .btn-acc:hover,.hx-b:hover{transform:translateY(-2px);box-shadow:none;filter:brightness(1.07)}
-.hx-g{border:1px solid var(--ln);color:var(--f);border-radius:var(--r)}.hx-g:hover{border-color:currentColor}
-.hx .btn,.hx .lang,.hx .logo .cur{transition:background .5s,color .5s,border-color .5s,border-radius .5s,transform .2s}
-.hx-t{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:690px;min-height:0}
-.hx .badge{align-self:flex-start;font-family:var(--body);font-size:14px;color:var(--fs);border:0;background:none;padding:0}.hx .badge i{background:var(--b);animation:none;box-shadow:none}
-.hx h1{font-family:var(--hf);font-size:var(--hz);line-height:var(--hl);letter-spacing:var(--hs);font-weight:var(--hw);text-transform:var(--tt);margin:18px 0 20px;text-wrap:balance}
-.hx-s{font-size:19px;line-height:1.5;color:var(--fs);max-width:500px;text-wrap:pretty}.hx-s #hxS{color:var(--f);font-weight:600}
-.hx .ctas{margin-top:28px}
-.hx h1,.hx-s #hxS{transition:opacity .22s,translate .22s}.hx.sw h1,.hx.sw #hxS{opacity:0;translate:0 12px}
-.hx-sw{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.hx-sw button{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 4px 0;border-top:2px solid var(--ln);position:relative;color:var(--f);transition:color .5s,border-color .5s}
-.hx-sw button::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:0;background:currentColor}
-.hx-sw button[aria-pressed=true]::before{width:100%}.hx-sw.auto button[aria-pressed=true]::before{animation:fill 7s linear}@keyframes fill{from{width:0}}
-.hx-sw .th{width:52px;height:52px;border-radius:50%;flex:none;background-size:cover;background-position:center;transition:scale .3s}
-.hx-sw button:hover .th{scale:1.08}.hx-sw b{display:block;font-size:16px;font-weight:700}.hx-sw small{display:block;font-size:13px;color:var(--fs);margin-top:2px}
-.hx a:focus-visible,.hx button:focus-visible{outline:3px solid var(--b);outline-offset:3px}
-.th[data-t=shugai]{background:url(img/hx/drum.webp) center/118%}.th[data-t=chef]{background:url(img/hx/plate.webp) center/108%}.th[data-t=emal]{background:#0e7c6b}.th[data-t=emal]::after{content:"";display:block;width:100%;height:100%;background:#f4fbf9;-webkit-mask:var(--tm) center/46% no-repeat;mask:var(--tm) center/46% no-repeat;--tm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 2C4 2 2.500 4.500 3 8c.4 3 1.500 4 2 7 .4 3 .8 7 2.600 7 2 0 1.600-6 4.400-6s2.400 6 4.400 6c1.800 0 2.200-4 2.600-7 .5-3 1.600-4 2-7 .5-3.500-1-6-4-6-2 0-3 1-5 1S9 2 7 2z'/%3E%3C/svg%3E")}.th[data-t=vice]{background:url(img/hx/vice.webp) 76% 8%/420%}
+/* ===== перший екран, оновлений ===== */
+.bg .grid{display:none}
+.bg .glow{right:auto;left:50%;top:auto;bottom:-46vh;width:1300px;height:900px;margin-left:-650px;opacity:.9}
+.h3x{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:calc(100svh - 84px);padding:10px 0 34px}
+.h3x .badge{align-self:flex-start;border:0;padding:0;background:none;font-family:var(--body);font-size:15px}
+.h3x h1{font-size:clamp(40px,min(6.5vw,11.4svh),92px);line-height:1;letter-spacing:-.045em;margin:14px 0 20px}
+.h3x h1 .l1,.h3x h1 .l2{display:block}
+.hw{color:var(--acc);white-space:nowrap}.hz{margin-left:-.02em}.hc{display:inline-block;width:.07em;height:.78em;margin:0 0 0 .08em;background:var(--acc);vertical-align:-.06em;animation:blink 1s steps(1) infinite}
+.h3r{display:flex;justify-content:space-between;align-items:center;gap:40px;margin-bottom:28px}
+.h3r .sub{max-width:590px;font-size:18px;line-height:1.5;color:#b5b2ac;text-wrap:pretty}.h3r .ctas{margin:0;flex:none}
+.h3x .win{flex:1;display:flex;flex-direction:column;min-height:430px;border-radius:22px;border-color:#2a2a2b;background:#0d0d0e;box-shadow:0 60px 120px -40px rgba(0,0,0,.9)}
+.wtabs{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:9px 18px 0 10px;background:#19191b}
+.wtabs .chips{margin:0;gap:2px;flex-wrap:nowrap}
+.wtabs .chip{border:0;background:none;border-radius:12px 12px 0 0;padding:12px 20px 13px;font-size:15px;font-weight:600;color:#a3a09a;white-space:nowrap}
+.wtabs .chip:hover{color:var(--text)}.wtabs .chip.on{background:#0d0d0e;color:var(--text);box-shadow:inset 0 2px 0 var(--acc)}
+.wtabs .st{font-family:var(--mono);font-size:12px;color:#a3a09a;padding-bottom:14px;white-space:nowrap}
+.wbody{flex:1;display:grid;grid-template-columns:318px 1fr;min-height:0}
+.wcode{display:flex;flex-direction:column;justify-content:space-between;padding:20px 20px 20px 22px;min-width:0}
+.h3x .code{height:auto;padding:0;font-size:13px;line-height:2.05}
+#want{align-self:flex-start;background:#242427;color:var(--text);padding:12px 18px;font-size:14px;opacity:.4;pointer-events:none;transition:.4s}
+#want.ready{opacity:1;pointer-events:auto;background:var(--acc);color:var(--acc-ink)}
+.h3x .prev{margin:0 10px 10px 0;height:auto;border-radius:14px;background:#efece5;display:flex;flex-direction:column;font-size:15px;color:#1b1a18}
+.h3x .pv-top{padding:15px 24px;font-size:18px}.h3x .pv-top .lk{font-size:14px;gap:16px;color:#5f5c56}
+.h3x .pv-main{flex:1;grid-template-columns:46% 1fr;gap:0;padding:0 10px 10px;min-height:0}
+.h3x .pv-hero{position:relative;overflow:hidden;border-radius:10px;background:#dcd8ce;color:#8d897f;padding:28px 28px 24px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;transition:opacity .45s,transform .45s,color .5s .1s}
+.h3x .pv-hero::before{content:"";position:absolute;inset:0;background:var(--pa);clip-path:circle(0 at 0 100%);transition:clip-path .9s cubic-bezier(.6,0,.2,1)}
+.prev.lit .pv-hero{color:#fffaf2}.prev.lit .pv-hero::before{clip-path:circle(150% at 0 100%)}
+.h3x .pv-hero>*{position:relative}
+.h3x .pv-hero h3{font-size:clamp(28px,2.9vw,42px);line-height:1.04;text-wrap:balance}
+.h3x .pv-hero p{font-size:15px;color:inherit;opacity:.92;margin-top:12px}
+.h3x .pb{font-size:15px;padding:13px 22px;margin-top:20px;background:#c9c5ba;color:#5f5c56}.prev.lit .pb{background:#fffaf2;color:#1b1a18}
+.h3x .pv-body{padding:16px 16px 10px 28px;display:flex;flex-direction:column;justify-content:center}
+.h3x .pv-title{font-size:16px;text-transform:none;letter-spacing:0;color:#1b1a18;margin-bottom:14px}
+.h3x .tabs{gap:8px;margin-bottom:8px}.h3x .tabs button{font-size:14px;padding:8px 16px;color:#45423d;border-color:#cfcbc1}.h3x .tabs button.on{color:#fffaf2}
+.h3x .menu li{padding:12px 0;border-color:#cfcbc1}.h3x .menu li b{font-size:16px}.h3x .menu li small{font-size:13px;color:#6d6a63}
+.h3x .slots{gap:9px}.h3x .slot{font-size:17px;font-weight:600;padding:12px 6px;border-radius:12px;background:#fffdf8;border-color:#d6d2c8}.h3x .slot small{font-size:13px;font-weight:400;color:#6d6a63}.h3x .slot.on{background:var(--pa)}.h3x .slot.on small{color:#fffc}
+.h3x .ex-meta{margin-top:14px}.h3x .ex-meta span{font-size:13px;padding:7px 13px;background:#dfdbd1}
+.h3x .cart{width:32px;height:32px;margin:-8px 0}.h3x .cart svg{width:21px;height:21px}.h3x .cart i{min-width:18px;height:18px;border-radius:9px;font-size:11px}
+.h3x .sh-arr button{width:32px;height:32px;font-size:18px}.h3x .prods{gap:12px}.h3x .prod .im{aspect-ratio:1.5}.h3x .prod{flex-basis:44%;padding:9px;border-radius:14px;background:#fffdf8}.h3x .prod b{font-size:14px;margin:9px 0 5px}.h3x .prod .pr{font-size:15px}.h3x .prod button{width:32px;height:32px;font-size:18px}
+.h3x .calc-row{gap:8px;margin-bottom:12px}.h3x .calc-row button{font-size:15px;padding:11px 15px;border-radius:10px;background:#fffdf8;border-color:#d6d2c8}.h3x .calc-row button.on{background:var(--pa)}
+.h3x .total{padding:15px 18px;border-radius:12px;background:#1b1a18}.h3x .total small{font-size:13px;color:#bdb9b0}.h3x .total .sum{font-size:32px}
+.h3x .live{display:none}.h3x .dr-n b,.h3x .dr-q{font-size:14px}.h3x .dr-n span,.h3x .dr-tot,.h3x .dr-empty{font-size:13px}.h3x .dr-go{font-size:14px;padding:12px}.h3x .dr-q button{width:28px;height:28px}
+.prev[data-n=exp] .pv-hero{order:2}.prev[data-n=exp] .pv-body{padding:16px 28px 10px 16px}.prev[data-n=exp] h3,.prev[data-n=exp] .pv-top>span:first-child{font-family:"Playfair Display",serif;font-weight:700;letter-spacing:-.015em}
+.prev[data-n=shop] .pv-main{grid-template-columns:38% 1fr}.prev[data-n=shop] h3,.prev[data-n=shop] .pv-top>span:first-child{font-family:Rubik,sans-serif;font-weight:800;letter-spacing:-.02em}
 @media (max-width:980px){
- .hx-in{padding:0 18px 16px}.hx nav{height:66px}
- .orb{top:21%;right:-9vw;width:min(64vw,34svh)}
- .hx-t{justify-content:flex-end;padding-bottom:20px}
- .hx-s{font-size:16px;line-height:1.45}.hx h1{margin:10px 0 12px}.hx .ctas{margin-top:18px;gap:8px}.hx .btn{padding:13px 15px;font-size:14.5px}.teeth{right:3vw}.hx-l[data-w=emal]{background:linear-gradient(#d9ebe3,#eef1ea 45%)}
- .hx{--hz:clamp(34px,10vw,64px);min-height:600px}.hx[data-w=chef]{--hz:clamp(34px,10.4vw,66px)}.hx[data-w=emal]{--hz:clamp(34px,10.4vw,66px)}.hx[data-w=vice]{--hz:clamp(38px,12vw,76px)}
- .hx-sw{gap:6px}.hx-sw button{flex-direction:column;align-items:center;gap:6px;padding:10px 0 0;text-align:center}.hx-sw .th{width:44px;height:44px}.hx-sw b{font-size:12.5px;font-weight:600;white-space:nowrap}.hx-sw small{display:none}
- .hx-l[data-w=shugai] .veil{background:linear-gradient(0deg,rgba(238,240,230,.97) 42%,rgba(238,240,230,.1) 82%)}
- .hx-l[data-w=chef] .cov{width:100%;height:60%}.hx-l[data-w=chef] .veil{background:linear-gradient(0deg,#161616 46%,rgba(22,22,22,.25))}
- .hx-l[data-w=vice] .cov{height:74%;object-position:74% 0}.hx-l[data-w=vice] .veil{background:linear-gradient(0deg,#1d0a18 30%,rgba(29,10,24,.72) 50%,rgba(29,10,24,0) 74%)}.hx-l[data-w=vice]{background:#1d0a18}
+ .h3x{padding-top:4px;min-height:0}.h3x h1{font-size:clamp(38px,11.6vw,84px);margin:10px 0 14px}.h3x h1 .l1>span:first-child{display:block}
+ .h3r{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:22px}.h3r .sub{font-size:16.5px}
+ .wbody{grid-template-columns:1fr}.wcode{padding:12px 16px;display:grid}.h3x .code{height:27px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;line-height:27px}.wcode #want{display:none}.h3x .code .ln{flex:none}
+ .h3x .prev{margin:0 8px 8px;min-height:0}
 }
+@media (max-width:640px){
+ .h3x .ctas{gap:8px;flex-wrap:nowrap}.h3x .ctas .btn{padding:15px 16px;font-size:14.5px;white-space:nowrap}.h3x .ctas svg{display:none}
+ .h3x .win{min-height:0;border-radius:18px}.wtabs{padding:7px 7px 0}.wtabs .st,.wtabs .chip svg{display:none}.wtabs .chips{width:100%;gap:0}.wtabs .chip{flex:1 1 auto;padding:12px 4px 13px;font-size:14px;text-align:center}
+ .h3x .pv-main,.prev[data-n] .pv-main{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:0 7px 7px}.prev[data-n=exp] .pv-hero{order:0}
+ .h3x .pv-top{padding:12px 15px;font-size:16px}.h3x .pv-top .lk{font-size:12.5px;gap:8px}
+ .h3x .pv-hero{padding:22px 18px 18px}.h3x .pv-hero h3{font-size:27px}.h3x .pv-hero p{display:block;font-size:14px;margin-top:8px}.h3x .pb{margin-top:14px;padding:11px 18px;font-size:14px}
+ .h3x .pv-body,.prev[data-n=exp] .pv-body{padding:14px 8px 8px;height:312px}.h3x .prod{flex-basis:43%}.h3x .prod .im{aspect-ratio:1.12}.h3x .calc-row{gap:6px}.h3x .calc-row button{font-size:14px;padding:10px 11px}.h3x .menu li{padding:10px 0}.h3x .pv-title{font-size:15px;margin-bottom:12px}.prev[data-n] .pv-hero{min-height:178px}
+}
+@media (max-width:380px){.prev[data-n] .pv-hero{min-height:200px}}
 </style>
 </head>
 <body>
@@ -795,41 +795,41 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
 <script>try{if(sessionStorage.getItem("smolii-pl")==="1")document.getElementById("pl").classList.add("skip")}catch(e){}</script>
 <div class="bg"><div class="grid"></div><div class="glow" id="glow"></div><div class="noise"></div></div>
 
-<!-- ===== ПЕРШИЙ ЕКРАН: чотири характери ===== -->
-<section class="hx" id="hx" data-w="shugai">
-  <div class="hx-l on" data-w="shugai"><img class="cov" src="img/hx/lis.webp" alt=""><div class="veil"></div><button class="orb drum" aria-label="Drum"><i></i><i></i><img src="img/hx/drum.webp" alt="" width="640" height="640"></button></div>
-  <div class="hx-l" data-w="chef"><img class="cov" src="img/hx/pub.webp" alt=""><div class="veil"></div><div class="orb plate"><img src="img/hx/plate.webp" alt=""></div></div>
-  <div class="hx-l" data-w="emal"><div class="orb teeth" id="hxTeeth"></div></div>
-  <div class="hx-l" data-w="vice"><img class="cov" src="img/hx/vice.webp" alt=""><div class="veil"></div></div>
-  <div class="hx-in">
-    <nav>
-      <a href="#" class="logo">SMOLII<span class="cur"></span></a>
-      <div class="links">
-        <a href="#works" data-i="nWorks">Роботи</a>
-        <a href="#services" data-i="nServices">Послуги</a>
-        <a href="#prices" data-i="nPrices">Ціни</a>
-        <a href="#process" data-i="nProcess">Процес</a>
-      </div>
-      <div class="nav-r">
-        <div class="lang"><button data-l="uk" class="on">UA</button><button data-l="en">EN</button></div>
-        <a class="btn btn-acc nav-cta" href="#contact" data-go>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg>
-          <span>Telegram</span>
-        </a>
-      </div>
-    </nav>
-    <div class="hx-t">
-      <div class="badge"><i></i><span data-i="badge">Беру нові проєкти</span></div>
-      <h1 id="hxH" data-i="hxH">Ваш сайт має бути схожий на вас</h1>
-      <p class="hx-s"><span id="hxS"></span> <span data-i="hxP">Роблю сайти під ключ: дизайн, тексти й запуск до 14 днів.</span></p>
-      <div class="ctas">
-        <a class="btn hx-b" href="#contact" data-go data-i="cta1">Обговорити проєкт</a>
-        <a class="btn hx-g" href="#works" data-i="cta2">Дивитись роботи</a>
+<div class="wrap">
+  <nav>
+    <a href="#" class="logo">SMOLII<span class="cur"></span></a>
+    <div class="links">
+      <a href="#works" data-i="nWorks">Роботи</a>
+      <a href="#services" data-i="nServices">Послуги</a>
+      <a href="#prices" data-i="nPrices">Ціни</a>
+      <a href="#process" data-i="nProcess">Процес</a>
+    </div>
+    <div class="nav-r">
+      <div class="lang"><button data-l="uk" class="on">UA</button><button data-l="en">EN</button></div>
+      <a class="btn btn-acc nav-cta" href="#contact" data-go>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg>
+        <span>Telegram</span>
+      </a>
+    </div>
+  </nav>
+
+  <section class="hero h3x">
+    <div class="badge"><i></i><span data-i="badge">Беру нові проєкти</span></div>
+    <h1><span class="l1"><span data-i="hA">Сайти для</span> <span class="hw"><span id="hw">ресторанів</span></span><span class="hz" data-i="hC">,</span><i class="hc"></i></span><span class="l2" data-i="hB">які продають</span></h1>
+    <div class="h3r">
+      <p class="sub" data-i="sub" data-html>Придумую, пишу тексти й роблю сайт під ключ до 14 днів. Оберіть свою справу й дивіться, як він збирається.</p>
+      <div class="ctas"><a class="btn btn-acc" href="#contact" data-go><span data-i="cta1">Обговорити проєкт</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="#works" data-i="cta2">Дивитись роботи</a></div>
+    </div>
+    <div class="win" id="win">
+      <div class="wtabs"><div class="chips" id="chips"></div><div class="st" id="st">idle</div></div>
+      <div class="wbody">
+        <div class="wcode"><div class="code" id="code"></div>
+          <a class="btn" id="want" href="#contact" data-go data-from="builder"><span data-i="want">Хочу такий сайт</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="prev" id="prev"></div>
       </div>
     </div>
-    <div class="hx-sw" role="group" id="hxSw"></div>
-  </div>
-</section>
+  </section>
+</div>
 
 <div class="marquee"><div class="track" id="track"></div></div>
 
@@ -1204,10 +1204,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
 
 <script>
 const T = {
-  uk:{hxH:"Ваш сайт має бути схожий на вас",hxP:"Роблю сайти під ключ: дизайн, тексти й запуск до 14 днів.",
-    hx:{shugai:["Шугай","Розмови","Зараз він схожий на Шугая: ліс, бубен і прямі слова."],chef:["Бренд-шеф","Ресторани","Зараз він схожий на кухню: вогонь, смак і точність."],emal:["Емаль","Стоматологія","Зараз він схожий на клініку, де спокійно."],vice:["Vice City","Фан-концепт","Зараз він схожий на гру, з якої не хочеться виходити."]},nWorks:"Роботи",nServices:"Послуги",nPrices:"Ціни",nProcess:"Процес",badge:"Беру нові проєкти",
-    h1:'Сайти, які <span class="hl">продають</span>. Під ключ за 14 днів.',
-    sub:'Не просто дизайн, а <b>продумана структура, яка крок за кроком веде до заявки</b>, та інтерактив під вашу нішу. Під ключ: від першого дзвінка до запуску.',
+  uk:{nWorks:"Роботи",nServices:"Послуги",nPrices:"Ціни",nProcess:"Процес",badge:"Беру нові проєкти",
+    hA:"Сайти для",hB:"які продають",hC:",",hW:{rest:"ресторанів",exp:"експертів",shop:"магазинів",serv:"сервісів"},
+    sub:'Придумую, пишу тексти й роблю сайт під ключ до 14 днів. Оберіть свою справу й дивіться, як він збирається.',
     cta1:"Обговорити проєкт",cta2:"Дивитись роботи",f1u:"днів",f1:"від брифу до запуску",f2:"чистий код",f3:"за консультацію",
     stk:"днів<br>до запуску",pick:"// оберіть свою нішу",q:"Подобається? Зробимо такий для вас.",want:"Хочу такий сайт",
     pEy:"проблема",pH:'Сайт є. <s>Заявок немає.</s> <em class="yes">Заявки є.</em>',pLead:"Знайомо? Ось п’ять причин, чому відвідувачі йдуть без заявки. Гортайте, і подивіться, як ми це виправляємо.",pMeter:"Виправлено",pBtn:"Розібрати мій сайт",pSmall:"Безкоштовно, в Telegram",pHint:"↳ натисніть на картку, щоб перемкнути",bfTag:"зараз",afTag:"рішення",
@@ -1312,10 +1311,9 @@ const T = {
       {k:"beauty",t:"Салон краси",n:"салон краси",d:["Запис через директ — хаос: питання, уточнення, загублені повідомлення.","Послуги з цінами, майстри, портфоліо робіт і зручна форма запису.","Вибір послуги й майстра з одразу видимою ціною та часом.","Менше переписок, більше записів."]},
       {k:"edu",t:"Курси / навчання",n:"курси",d:["Довгі описи програми ніхто не читає — курс здається «ще одним таким самим».","Програма модулями, результати учнів, автор і чітка ціна.","Міні-урок або квіз «Який рівень підходить вам?».","Записи на курс від тих, хто вже спробував і зацікавився."]}],
     marquee:["Дизайн з нуля","Тексти, що продають","Анімації","Адаптив під мобільні","Чистий код","Хостинг і домен","Запуск до 14 днів","Підтримка після запуску"]},
-  en:{hxH:"Your website should look like you",hxP:"I build websites turnkey: design, copy and launch in up to 14 days.",
-    hx:{shugai:["Shugai","Conversations","Right now it looks like Shugai: forest, drum and straight talk."],chef:["Brand Chef","Restaurants","Right now it looks like a kitchen: fire, taste and precision."],emal:["Emal","Dentistry","Right now it looks like a clinic where you feel calm."],vice:["Vice City","Fan concept","Right now it looks like a game you don’t want to leave."]},nWorks:"Work",nServices:"Services",nPrices:"Pricing",nProcess:"Process",badge:"Taking new projects",
-    h1:'Websites that <span class="hl">sell</span>. Turnkey in 14 days.',
-    sub:'Not just design — <b>a structure that leads visitors step by step to an enquiry</b>, plus interaction built for your niche. Turnkey, from first call to launch.',
+  en:{nWorks:"Work",nServices:"Services",nPrices:"Pricing",nProcess:"Process",badge:"Taking new projects",
+    hA:"Websites for",hB:"that sell",hC:"",hW:{rest:"restaurants",exp:"experts",shop:"stores",serv:"services"},
+    sub:'I plan, write and build your site turnkey in up to 14 days. Pick your business and watch it come together.',
     cta1:"Discuss a project",cta2:"See the work",f1u:"days",f1:"from brief to launch",f2:"clean code",f3:"for a consultation",
     stk:"days<br>to launch",pick:"// pick your niche",q:"Like it? We’ll build one for you.",want:"I want this site",
     pEy:"the problem",pH:'You have a site. <s>No leads.</s> <em class="yes">Leads.</em>',pLead:"Sound familiar? Here are five reasons visitors leave without contacting you. Scroll to see how we fix each one.",pMeter:"Fixed",pBtn:"Review my website",pSmall:"Free, via Telegram",pHint:"↳ tap a card to toggle",bfTag:"now",afTag:"solution",
@@ -1424,38 +1422,38 @@ const T = {
 const ICO = {'rest': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3v8a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M6 13v8M17 3c-2 0-3 2.5-3 6s1 4 3 4v8"/></svg>', 'exp': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>', 'shop': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14l-1 13H6L5 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>', 'serv': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>'};
 const N = {
   uk:[
-    {id:"rest",chip:"Ресторан",slug:"restaurant",name:"Borsch & Co",links:["Меню","Бронь","Контакти"],h:"Смак, до якого повертаються",p:"Авторська кухня в центрі міста",b:"Забронювати стіл",c:"#e8572a",
+    {id:"rest",chip:"Ресторан",slug:"restaurant",name:"Borsch & Co",links:["Меню","Бронь","Контакти"],h:"Смак, до якого повертаються",p:"Авторська кухня в центрі міста",b:"Забронювати стіл",c:"#c9431a",
      tag:'<menu items="24">',title:"Меню",
      tabs:{"Перші":[["Борщ з пампушками","з часниковим маслом","185"],["Юшка з судака","з кропом","210"],["Крем-суп з гарбуза","насіння, вершки","160"]],
            "Основні":[["Деруни з грибами","сметана, зелень","195"],["Качина ніжка конфі","печене яблуко","340"],["Вареники з вишнею","домашні","170"]],
            "Десерти":[["Сирники","ягідний соус","150"],["Медівник","за бабусиним рецептом","135"],["Київський торт","горіхове безе","145"]]},cur:"₴"},
-    {id:"exp",chip:"Експерт",slug:"expert",name:"Olena.coach",links:["Про мене","Програма","Відгуки"],h:"Знайди свій шлях за 8 сесій",p:"Коучинг для тих, хто готовий змінюватись",b:"Записатися",c:"#6a55ff",
+    {id:"exp",chip:"Експерт",slug:"expert",name:"Olena.coach",links:["Про мене","Програма","Відгуки"],h:"Знайди свій шлях за 8 сесій",p:"Коучинг для тих, хто готовий змінюватись",b:"Записатися",c:"#5a45e6",
      tag:'<booking calendar>',title:"Оберіть час безкоштовної консультації",
      slots:[["Пн","10:00"],["Пн","14:00",1],["Вт","11:00"],["Ср","18:00"],["Чт","09:00",1],["Пт","16:00"]],
      meta:["Онлайн","60 хв","Перша сесія — 0 ₴"],bookOn:"Записатися на"},
-    {id:"shop",chip:"Магазин",slug:"shop",name:"Woody",links:["Каталог","Доставка"],h:"Дерев’яні іграшки ручної роботи",p:"Доставка по Україні за 2 дні",b:"До каталогу",c:"#14a874",
+    {id:"shop",chip:"Магазин",slug:"shop",name:"Woody",links:["Каталог","Доставка"],h:"Дерев’яні іграшки ручної роботи",p:"Доставка по Україні за 2 дні",b:"До каталогу",c:"#0b7a53",
      tag:'<catalog products="48">',title:"Хіти продажу",
      prods:[["teddy","Ведмедик Тедді",690],["train","Потяг-сортер",1150],["puzzle","Пазл «Ліс»",420],["horse","Конячка-гойдалка",2400],["car","Машинка-ретро",380],["drum","Барабанчик",560],["rainbow","Веселка-балансир",750],["yoyo","Йо-йо",190]],cur:"₴",
      cart:{t:"Кошик",empty:"Кошик порожній — додайте щось 🙂",total:"Разом",go:"Оформити замовлення",done:"Дякуємо! Замовлення прийнято ✓",items:"товарів"}},
-    {id:"serv",chip:"Послуги",slug:"services",name:"CleanPro",links:["Послуги","Ціни","Відгуки"],h:"Чиста квартира за 2 години",p:"Без передоплати. Гарантія результату",b:"Замовити",c:"#1f8fff",
+    {id:"serv",chip:"Послуги",slug:"services",name:"CleanPro",links:["Послуги","Ціни","Відгуки"],h:"Чиста квартира за 2 години",p:"Без передоплати. Гарантія результату",b:"Замовити",c:"#1265c9",
      tag:'<price-calculator>',title:"Розрахуйте вартість",
      rooms:[["1 кімн.",900],["2 кімн.",1300],["3 кімн.",1700],["4+",2200]],
      extras:[["Вікна",400],["Холодильник",250],["Балкон",300]],totalL:"Ваша ціна",totalS:"фіксована, без доплат"}],
   en:[
-    {id:"rest",chip:"Restaurant",slug:"restaurant",name:"Borsch & Co",links:["Menu","Booking","Contacts"],h:"A taste worth coming back for",p:"Signature cuisine in the city centre",b:"Book a table",c:"#e8572a",
+    {id:"rest",chip:"Restaurant",slug:"restaurant",name:"Borsch & Co",links:["Menu","Booking","Contacts"],h:"A taste worth coming back for",p:"Signature cuisine in the city centre",b:"Book a table",c:"#c9431a",
      tag:'<menu items="24">',title:"Menu",
      tabs:{"Soups":[["Borscht & pampushky","garlic butter","185"],["Pikeperch broth","with dill","210"],["Pumpkin cream soup","seeds, cream","160"]],
            "Mains":[["Potato pancakes","mushrooms, sour cream","195"],["Duck leg confit","baked apple","340"],["Cherry varenyky","homemade","170"]],
            "Desserts":[["Syrnyky","berry sauce","150"],["Honey cake","grandma’s recipe","135"],["Kyiv cake","nut meringue","145"]]},cur:"₴"},
-    {id:"exp",chip:"Expert",slug:"expert",name:"Olena.coach",links:["About","Program","Reviews"],h:"Find your path in 8 sessions",p:"Coaching for people ready to change",b:"Book a session",c:"#6a55ff",
+    {id:"exp",chip:"Expert",slug:"expert",name:"Olena.coach",links:["About","Program","Reviews"],h:"Find your path in 8 sessions",p:"Coaching for people ready to change",b:"Book a session",c:"#5a45e6",
      tag:'<booking calendar>',title:"Pick a time for a free consultation",
      slots:[["Mon","10:00"],["Mon","14:00",1],["Tue","11:00"],["Wed","18:00"],["Thu","09:00",1],["Fri","16:00"]],
      meta:["Online","60 min","First session free"],bookOn:"Book for"},
-    {id:"shop",chip:"Store",slug:"shop",name:"Woody",links:["Catalog","Delivery"],h:"Handmade wooden toys",p:"Nationwide delivery in 2 days",b:"Shop now",c:"#14a874",
+    {id:"shop",chip:"Store",slug:"shop",name:"Woody",links:["Catalog","Delivery"],h:"Handmade wooden toys",p:"Nationwide delivery in 2 days",b:"Shop now",c:"#0b7a53",
      tag:'<catalog products="48">',title:"Bestsellers",
      prods:[["teddy","Teddy bear",690],["train","Shape-sorter train",1150],["puzzle","Forest puzzle",420],["horse","Rocking horse",2400],["car","Retro car",380],["drum","Little drum",560],["rainbow","Rainbow stacker",750],["yoyo","Yo-yo",190]],cur:"₴",
      cart:{t:"Cart",empty:"Your cart is empty — add something 🙂",total:"Total",go:"Checkout",done:"Thank you! Order received ✓",items:"items"}},
-    {id:"serv",chip:"Services",slug:"services",name:"CleanPro",links:["Services","Pricing","Reviews"],h:"A spotless flat in 2 hours",p:"No prepayment. Results guaranteed",b:"Book now",c:"#1f8fff",
+    {id:"serv",chip:"Services",slug:"services",name:"CleanPro",links:["Services","Pricing","Reviews"],h:"A spotless flat in 2 hours",p:"No prepayment. Results guaranteed",b:"Book now",c:"#1265c9",
      tag:'<price-calculator>',title:"Calculate your price",
      rooms:[["1 room",900],["2 rooms",1300],["3 rooms",1700],["4+",2200]],
      extras:[["Windows",400],["Fridge",250],["Balcony",300]],totalL:"Your price",totalS:"fixed, no extra fees"}]
@@ -1477,37 +1475,12 @@ function applyLang(){
   });
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on", b.dataset.l===lang));
   const m = T[lang].marquee; $("#track").innerHTML = [...m,...m].map(x=>`<span>${x}</span>`).join("");
-  renderHx(); renderProblem(); onScrollP(); renderNiches(); if(typeof relang3==="function") relang3(); renderWorks(); renderSteps(); renderPricing(); renderAbout(); renderFaq(); setTimeout(fitAbout,50); renderBrief();
+  renderChips(); build(cur); renderProblem(); onScrollP(); renderNiches(); if(typeof relang3==="function") relang3(); renderWorks(); renderSteps(); renderPricing(); renderAbout(); renderFaq(); setTimeout(fitAbout,50); renderBrief();
 }
-
-/* ---------- перший екран: чотири характери ---------- */
-const HX=["shugai","chef","emal","vice"]; let hxW="shugai", hxT=0, hxN=0, hxBusy=0;
-function renderHx(){ const t=T[lang].hx;
-  $("#hxSw").innerHTML=HX.map(k=>`<button data-w="${k}" aria-pressed="${k===hxW}"><span class="th" data-t="${k}"></span><span><b>${t[k][0]}</b><small>${t[k][1]}</small></span></button>`).join("");
-  $("#hxS").textContent=t[hxW][2];
-  $("#hxSw").querySelectorAll("button").forEach(b=>b.onclick=()=>{ hxStop(); hxGo(b.dataset.w); }); }
-function hxGo(w){ if(w===hxW||hxBusy) return; hxBusy=1; const hx=$("#hx"), b=$(`#hxSw [data-w=${w}] .th`).getBoundingClientRect(), r=hx.getBoundingClientRect();
-  const old=hx.querySelector(".hx-l.on"), nu=hx.querySelector(`.hx-l[data-w=${w}]`);
-  hxW=w; nu.style.setProperty("--x",b.left+b.width/2-r.left+"px"); nu.style.setProperty("--y",b.top+b.height/2-r.top+"px");
-  nu.classList.add("in"); hx.classList.add("sw");
-  $("#hxSw").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.w===w));
-  setTimeout(()=>{ hx.dataset.w=w; $("#hxS").textContent=T[lang].hx[w][2]; hx.classList.remove("sw"); },300);
-  setTimeout(()=>{ old.classList.remove("on"); nu.classList.remove("in"); nu.classList.add("on"); hxBusy=0; },1020); }
-function hxStop(){ clearInterval(hxT); hxT=0; $("#hxSw").classList.remove("auto"); }
-(function(){ // коло зубів
-  let p=""; const n=28; for(let i=0;i<n;i++){ const a=(i+.5)/n*360, q=a*Math.PI/180, v=Math.abs(Math.sin(q)), w=15+v*3, h=22-v*4, x=200+148*Math.cos(q), y=200+172*Math.sin(q);
-    p+=`<path d="M${-w} ${-h*.5}Q${-w} ${-h} ${-w*.35} ${-h}Q0 ${-h*.72} ${w*.35} ${-h}Q${w} ${-h} ${w} ${-h*.5}L${w*.78} ${h*.6}Q${w*.6} ${h} 0 ${h}Q${-w*.6} ${h} ${-w*.78} ${h*.6}Z" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a+90).toFixed(1)})"/>`; }
-  $("#hxTeeth").innerHTML='<svg viewBox="0 0 400 400" aria-hidden="true">'+p+'</svg>';
-  const P=$("#hxTeeth").querySelectorAll("path"); let i=20; const calm=matchMedia("(prefers-reduced-motion:reduce)").matches; P[i].classList.add("l");
-  if(!calm) setInterval(()=>{ if(hxW!=="emal"||document.hidden) return; P[i].classList.remove("l"); i=(i+1)%n; P[i].classList.add("l"); },420);
-  const d=document.querySelector(".hx .drum"); d.onclick=()=>{ hxStop(); d.classList.remove("hit"); void d.offsetWidth; d.classList.add("hit"); }; d.addEventListener("animationend",e=>{ if(e.animationName==="ring"&&e.target===d.children[1]) d.classList.remove("hit"); });
-  // одне коло саме, далі керує відвідувач
-  if(!calm) setTimeout(()=>{ if(hxW!=="shugai") return; $("#hxSw").classList.add("auto"); hxT=setInterval(()=>{ if(document.hidden||scrollY>innerHeight*.6) return; hxGo(HX[(HX.indexOf(hxW)+1)%4]); if(++hxN>=4) hxStop(); },7000); },2500);
-})();
 
 function renderChips(){
   $("#chips").innerHTML = N[lang].map(n=>`<button class="chip${n.id===cur?" on":""}" data-id="${n.id}">${ICO[n.id]}${n.chip}</button>`).join("");
-  $("#chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{ cur=b.dataset.id; renderChips(); build(cur); });
+  $("#chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{ heroAuto=0; cur=b.dataset.id; renderChips(); build(cur); });
 }
 
 /* ---------- niche previews ---------- */
@@ -1585,11 +1558,24 @@ function wire(n, prev){
 
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
 
+/* слово в заголовку міняється разом із вкладкою */
+let heroAuto=1, hwRun=0;
+async function heroWord(id){ const my=++hwRun, el=$("#hw"), to=T[lang].hW[id]; if(el.textContent===to) return;
+  while(el.textContent.length){ if(my!==hwRun) return; el.textContent=el.textContent.slice(0,-1); await sleep(22); }
+  for(let k=1;k<=to.length;k++){ if(my!==hwRun) return; el.textContent=to.slice(0,k); await sleep(42); } }
+/* сам показує кожну нішу по разу, доки відвідувач не торкнеться вікна */
+async function heroNext(my){ if(!heroAuto) return; await sleep(5200);
+  while(heroAuto && my===run && (document.hidden || scrollY>innerHeight*.5)) await sleep(1000);
+  if(!heroAuto || my!==run || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  if(++heroAuto>4) heroAuto=0;
+  const ids=N[lang].map(n=>n.id); cur=ids[(ids.indexOf(cur)+1)%ids.length]; renderChips(); build(cur); }
+["pointerdown","focusin"].forEach(e=>$("#win").addEventListener(e,()=>heroAuto=0));
+
 async function build(id){
   const my = ++run;
   const n = N[lang].find(x=>x.id===id);
   const code = $("#code"), prev = $("#prev"), st = $("#st"), want = $("#want");
-  code.innerHTML = ""; prev.classList.remove("motion"); want.classList.remove("ready");
+  code.innerHTML = ""; prev.classList.remove("motion","lit"); prev.dataset.n=id; heroWord(id); want.classList.remove("ready");
   prev.style.setProperty("--pa","#141414");
   const right = n.id==="shop" ? `<span class="lk">${n.links.map(esc).join("<span>·</span>")}<button class="cart" aria-label="cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14l-1 13H6L5 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><i>0</i></button></span>`
                               : `<span class="lk">${n.links.map(esc).join("<span>·</span>")}</span>`;
@@ -1599,10 +1585,10 @@ async function build(id){
       <div class="pv-hero" data-s="3"><h3>${esc(n.h)}</h3><p>${esc(n.p)}</p><span class="pb">${esc(n.b)}</span></div>
       <div class="pv-body" data-s="4">${bodyHTML(n)}</div>
     </div>
-    <div class="live" data-s="7">live · netlify</div>
+    <div class="live" data-s="7">live</div>
     ${n.id==="shop"?`<div class="shade"></div><aside class="drawer"><div class="dr-h"><b>${esc(n.cart.t)}</b><button class="dr-x" aria-label="close">×</button></div><div class="dr-list"></div><div class="dr-f"><div class="dr-tot"><span>${esc(n.cart.total)}</span><b class="dr-sum">0 ₴</b></div><button class="dr-go">${esc(n.cart.go)}</button></div></aside>`:""}`;
   wire(n, prev);
-  $("#glow").style.background = `radial-gradient(circle, ${n.c}33, transparent 65%)`;
+  $("#glow").style.background = `radial-gradient(circle, ${n.c}66, transparent 65%)`;
   st.textContent = "building…";
 
   const lines = [
@@ -1613,7 +1599,7 @@ async function build(id){
     `<span class="k">${esc(n.tag)}</span> <span class="c">// interactive</span>`,
     `<span class="c">--accent:</span> ${n.c}<span class="c">;</span>`,
     `<span class="c">motion:</span> on <span class="ok">✓</span>`,
-    `<span class="p">$</span> deploy <span class="c">→</span> netlify <span class="ok">✓ live</span>`
+    `<span class="p">$</span> deploy <span class="c">→</span> <span class="ok">live ✓</span>`
   ];
 
   for(let i=0;i<lines.length;i++){
@@ -1627,9 +1613,9 @@ async function build(id){
       await sleep(14);
     }
     ln.innerHTML = html;
-    if(code.children.length>6) code.firstChild.remove();
+    
     prev.querySelectorAll(`[data-s="${i}"]`).forEach(e=>e.classList.add("in"));
-    if(i===5) prev.style.setProperty("--pa", n.c);
+    if(i===5) { prev.style.setProperty("--pa", n.c); prev.classList.add("lit"); }
     if(i===6) prev.classList.add("motion");
     await sleep(i===0?260:180);
   }
@@ -1637,6 +1623,7 @@ async function build(id){
   st.textContent = "● live · клікайте";
   if(lang==="en") st.textContent = "● live · try it";
   want.classList.add("ready");
+  heroNext(my);
 }
 
 /* ---------- 02 problem ---------- */
