@@ -729,37 +729,41 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
 .win-top .st{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
-/* ===== перший екран: рентген ===== */
-.h5{--bg:#edf1f7;--text:#10172b;--muted:#4c566e;--line:#c9d1e0;--acc:#2b4bff;--acc-ink:#f5f8ff;position:relative;z-index:1;overflow:hidden;background:var(--bg);color:var(--text);min-height:max(100svh,600px);display:flex;flex-direction:column;touch-action:pan-y}
-.h5>.wrap{width:100%;flex:1;display:flex;flex-direction:column}
-.h5 .links{color:var(--text)}.h5 .lang button.on{color:var(--bg)}
-.h5 .nav-cta{background:var(--text);color:var(--bg)}.h5 .btn:hover{box-shadow:none}
-.h5-m{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 0 20px}
-.h5 .badge{align-self:flex-start;border:0;background:none;padding:0;font-family:var(--body);font-size:16px}.h5 .badge i{background:#2fae5b;animation:none}
-.h5 h1{font-size:clamp(44px,min(9.7vw,17svh),148px);line-height:.98;letter-spacing:-.055em;margin:18px 0 34px;align-self:flex-start}
-.h5 h1 span{display:block;white-space:nowrap}
-.h5-r{display:flex;align-items:center;justify-content:space-between;gap:28px 48px;flex-wrap:wrap}
-.h5 .sub{font-size:20px;line-height:1.45;max-width:460px;text-wrap:pretty}
-.h5 .ctas{margin:0}.h5 .ctas .btn{padding:19px 30px;font-size:17px}.h5 .btn-ghost{border:2px solid var(--text);padding:17px 28px}
-.h5 a:focus-visible,.h5 button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.xr{position:absolute;inset:0;z-index:4;pointer-events:none;background:#10172b;color:#7f8db5;clip-path:circle(var(--r,150vmax) at var(--x,50%) var(--y,50%));will-change:clip-path}
-.xr pre{position:absolute;inset:0;margin:0;padding:22px 26px;font:400 13.5px/1.62 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;columns:3 340px;column-gap:34px;column-fill:auto;overflow:hidden;opacity:.62}
-.xr pre b{font-weight:400;color:#8fa6ff}.xr pre i{font-style:normal;color:#ffc56b}
-.xr .xb{position:absolute;border:1.5px dashed #5f7bff}.xr .xb em{position:absolute;left:-1.5px;bottom:100%;font:600 12.5px/1 var(--mono);font-style:normal;color:#10172b;background:#a9baff;padding:5px 8px;white-space:nowrap}.xr .xb.in em{bottom:auto;top:100%}
-.h5 .xr h1{position:absolute;margin:0;color:#10172bd9;-webkit-text-stroke:2px #a9baff;paint-order:stroke fill}
-.xr h1 u{display:inline-block;text-decoration:none;animation:fly 1.15s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
-@keyframes fly{from{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}}
-.ring{position:absolute;z-index:5;left:0;top:0;width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1) 0 0 calc(var(--r)*-1);transform:translate(var(--x),var(--y));border-radius:50%;border:5px solid var(--acc);pointer-events:none;opacity:0;transition:opacity .4s}.ring.on{opacity:1}
-@media (max-width:700px){.h5-m{justify-content:flex-start;padding-bottom:26px}.h5-r{margin-top:auto}.h5 h1{font-size:clamp(40px,min(13.9vw,11svh),84px);line-height:1.02;margin:14px 0 18px}.h5 .sub{font-size:17px}.h5-r{gap:22px}.h5 .ctas{width:100%;display:grid;gap:9px}.h5 .ctas .btn{justify-content:center}.xr h1{-webkit-text-stroke-width:1.4px}.xr pre{font-size:12px;padding:14px}.ring{border-width:4px}}
+/* ===== перший екран: панорама робіт ===== */
+.h6{--bg:#edf1f7;--text:#10172b;--muted:#46506a;--line:#c3cce0;--acc:#2b4bff;--acc-ink:#f5f8ff;position:relative;z-index:1;overflow:hidden;color:var(--text);background:linear-gradient(#f1f4f9 0,#e6ecf8 42%,#b9c8ff 100%);height:100svh;min-height:620px;max-height:1200px;display:flex;flex-direction:column}
+.h6>.wrap{width:100%;flex:none;z-index:3}
+.h6 .links{color:var(--text)}.h6 .lang button.on{color:var(--bg)}.h6 .nav-cta{background:var(--text);color:var(--bg)}.h6 .btn:hover{box-shadow:none}
+.h6-t{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(4px,2.6svh,34px)}
+.h6 .badge{font-family:var(--body);font-size:15px;font-weight:600;color:var(--text);background:#fafcff;border:2px solid var(--text);border-radius:100px;padding:9px 18px 9px 15px;gap:10px}
+.h6 .badge i{width:10px;height:10px;background:#1fae57;animation:pg 2.2s infinite}@keyframes pg{0%{box-shadow:0 0 0 0 #1fae5788}70%,100%{box-shadow:0 0 0 9px #1fae5700}}
+.h6 .badge.busy i{background:#e8930c;animation:none}
+.h6 h1{font-size:clamp(38px,min(6.7vw,11.4svh),118px);line-height:1;letter-spacing:-.05em;margin:clamp(12px,2.4svh,24px) 0 clamp(10px,1.8svh,20px)}
+.h6 h1 span{display:block;white-space:nowrap}
+.h6 .sub{font-size:clamp(17px,1.45vw,21px);line-height:1.45;max-width:none;text-wrap:balance}
+.h6 .ctas{margin-top:clamp(14px,2.6svh,28px);justify-content:center}.h6 .ctas .btn{padding:18px 30px;font-size:17px}.h6 .btn-ghost{border:2px solid var(--text);padding:16px 28px;background:#fafcff}
+.h6 a:focus-visible,.h6 button:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.sc{position:relative;flex:1;min-height:0;margin-top:clamp(6px,1.6svh,20px);perspective:var(--p);perspective-origin:50% 38%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.sc.dr{cursor:grabbing}
+.sc-r{position:absolute;left:50%;top:var(--t);width:0;height:0;transform-style:preserve-3d}
+.sc a{position:absolute;left:calc(var(--w)/-2);top:0;width:var(--w);height:var(--h);border-radius:18px;overflow:hidden;background:#10172b;backface-visibility:hidden;-webkit-user-drag:none;box-shadow:0 0 0 1px #10172b22}
+.sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;pointer-events:none}
+.sc .cd{position:absolute;inset:0;background:#10172b;color:#8fa6ff;padding:22px 24px;font:500 15px/1.75 var(--mono);white-space:pre-wrap;text-align:left;overflow:hidden;clip-path:inset(0);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}.sc .cd i{font-style:normal;color:#ffc56b}
+.sc a.ok .cd{clip-path:inset(0 0 100% 0)}
+.sc .nm{position:absolute;left:14px;top:14px;background:#fafcff;color:#10172b;font-weight:700;font-size:16px;padding:9px 15px;border-radius:100px;opacity:0;translate:0 -8px;transition:.25s}
+@media (hover:hover){.sc a:hover .nm{opacity:1;translate:0}}.sc a:focus-visible .nm{opacity:1;translate:0}
+@media (max-width:700px){
+ .h6 h1{font-size:clamp(38px,min(13.2vw,8.4svh),72px);line-height:1.01}.h6 h1 span{display:inline;white-space:normal}.h6 .badge{font-size:14px;padding:7px 14px 7px 12px}
+ .h6 .ctas{width:100%;gap:8px;flex-wrap:nowrap}.h6 .ctas .btn{flex:1 1 auto;justify-content:center;padding:17px 10px;font-size:15px;white-space:nowrap}.h6 .btn-ghost{padding:15px 10px}
+ .sc a{border-radius:16px}.sc .cd{padding:14px;font-size:12px}
+}
 </style>
 </head>
 <body>
 <div class="bg"><div class="grid"></div><div class="glow" id="glow"></div><div class="noise"></div></div>
 
-<header class="h5" id="h5"><div class="wrap">
+<header class="h6" id="h6"><div class="wrap">
   <nav>
-    <a href="#" class="logo" data-x="a.logo">SMOLII<span class="cur"></span></a>
-    <div class="links" data-x="nav">
+    <a href="#" class="logo">SMOLII<span class="cur"></span></a>
+    <div class="links">
       <a href="#works" data-i="nWorks">Роботи</a>
       <a href="#services" data-i="nServices">Послуги</a>
       <a href="#prices" data-i="nPrices">Ціни</a>
@@ -767,21 +771,19 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
     </div>
     <div class="nav-r">
       <div class="lang"><button data-l="uk" class="on">UA</button><button data-l="en">EN</button></div>
-      <a class="btn btn-acc nav-cta" data-x="a.btn" href="#contact" data-go>
+      <a class="btn btn-acc nav-cta" href="#contact" data-go>
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg>
         <span>Telegram</span>
       </a>
     </div>
   </nav>
-  <div class="h5-m">
+  <div class="h6-t">
     <div class="badge"><i></i><span data-i="badge">Беру нові проєкти</span></div>
-    <h1 data-x="h1"><span data-i="hl0">Роблю сайти,</span> <span data-i="hl1">які хочеться</span> <span data-i="hl2">роздивлятись</span></h1>
-    <div class="h5-r">
-      <p class="sub" data-x="p" data-i="sub">Я Максим Смолій. Дизайн, тексти й запуск під ключ до 14 днів.</p>
-      <div class="ctas"><a class="btn btn-acc" href="#works" data-x="a.btn" data-i="cta2">Дивитись роботи</a><a class="btn btn-ghost" href="#contact" data-go data-x="a.btn" data-i="cta1">Обговорити проєкт</a></div>
-    </div>
+    <h1><span data-i="hl0">Роблю сайти, які</span> <span data-i="hl1">хочеться роздивлятись</span></h1>
+    <p class="sub" data-i="sub">Я Максим Смолій. Дизайн, тексти й запуск під ключ до 14 днів.</p>
+    <div class="ctas"><a class="btn btn-acc" href="#works" data-i="cta2">Дивитись роботи</a><a class="btn btn-ghost" href="#contact" data-go data-i="cta1">Обговорити проєкт</a></div>
   </div>
-</div><div class="xr" id="xr" aria-hidden="true"></div><div class="ring" id="ring" aria-hidden="true"></div></header>
+</div><div class="sc" id="sc"><div class="sc-r" id="scR"></div></div></header>
 
 <div class="marquee"><div class="track" id="track"></div></div>
 
@@ -1157,7 +1159,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
 <script>
 const T = {
   uk:{nWorks:"Роботи",nServices:"Послуги",nPrices:"Ціни",nProcess:"Процес",badge:"Беру нові проєкти",
-    hl0:"Роблю сайти,",hl1:"які хочеться",hl2:"роздивлятись",sub:"Я Максим Смолій. Дизайн, тексти й запуск під ключ до 14 днів.",
+    hl0:"Роблю сайти, які",hl1:"хочеться роздивлятись",sub:"Я Максим Смолій. Дизайн, тексти й запуск під ключ до 14 днів.",
     cta1:"Обговорити проєкт",cta2:"Дивитись роботи",f1u:"днів",f1:"від брифу до запуску",f2:"чистий код",f3:"за консультацію",
     stk:"днів<br>до запуску",pick:"// оберіть свою нішу",q:"Подобається? Зробимо такий для вас.",want:"Хочу такий сайт",
     pEy:"проблема",pH:'Сайт є. <s>Заявок немає.</s> <em class="yes">Заявки є.</em>',pLead:"Знайомо? Ось п’ять причин, чому відвідувачі йдуть без заявки. Гортайте, і подивіться, як ми це виправляємо.",pMeter:"Виправлено",pBtn:"Розібрати мій сайт",pSmall:"Безкоштовно, в Telegram",pHint:"↳ натисніть на картку, щоб перемкнути",bfTag:"зараз",afTag:"рішення",
@@ -1263,7 +1265,7 @@ const T = {
       {k:"edu",t:"Курси / навчання",n:"курси",d:["Довгі описи програми ніхто не читає — курс здається «ще одним таким самим».","Програма модулями, результати учнів, автор і чітка ціна.","Міні-урок або квіз «Який рівень підходить вам?».","Записи на курс від тих, хто вже спробував і зацікавився."]}],
     marquee:["Дизайн з нуля","Тексти, що продають","Анімації","Адаптив під мобільні","Чистий код","Хостинг і домен","Запуск до 14 днів","Підтримка після запуску"]},
   en:{nWorks:"Work",nServices:"Services",nPrices:"Pricing",nProcess:"Process",badge:"Taking new projects",
-    hl0:"I build sites",hl1:"you want to",hl2:"explore",sub:"I’m Maxym Smolii. Design, copy and launch, turnkey in up to 14 days.",
+    hl0:"I build websites",hl1:"people want to explore",sub:"I’m Maxym Smolii. Design, copy and launch, turnkey in up to 14 days.",
     cta1:"Discuss a project",cta2:"See the work",f1u:"days",f1:"from brief to launch",f2:"clean code",f3:"for a consultation",
     stk:"days<br>to launch",pick:"// pick your niche",q:"Like it? We’ll build one for you.",want:"I want this site",
     pEy:"the problem",pH:'You have a site. <s>No leads.</s> <em class="yes">Leads.</em>',pLead:"Sound familiar? Here are five reasons visitors leave without contacting you. Scroll to see how we fix each one.",pMeter:"Fixed",pBtn:"Review my website",pSmall:"Free, via Telegram",pHint:"↳ tap a card to toggle",bfTag:"now",afTag:"solution",
@@ -1386,39 +1388,36 @@ function applyLang(){
   });
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on", b.dataset.l===lang));
   const m = T[lang].marquee; $("#track").innerHTML = [...m,...m].map(x=>`<span>${x}</span>`).join("");
-  xr(); renderProblem(); onScrollP(); renderNiches(); if(typeof relang3==="function") relang3(); renderWorks(); renderSteps(); renderPricing(); renderAbout(); renderFaq(); setTimeout(fitAbout,50); renderBrief();
+  h6Lang(); renderProblem(); onScrollP(); renderNiches(); if(typeof relang3==="function") relang3(); renderWorks(); renderSteps(); renderPricing(); renderAbout(); renderFaq(); setTimeout(fitAbout,50); renderBrief();
 }
 
-/* ---------- перший екран: рентген. Під лінзою справжній код цього екрана ---------- */
-const xr=(function(){
-  const S=$("#h5"), X=$("#xr"), R=$("#ring"), calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  let intro=!calm, r=0, x=0, y=0, tx=0, ty=0, last=-1e9, vis=true, t0=0;
-  const size=()=>innerWidth<700?Math.min(118,innerWidth*.3):Math.min(185,innerHeight*.21);
-  const put=()=>{ for(const e of [X,R]){ e.style.setProperty("--x",x.toFixed(1)+"px"); e.style.setProperty("--y",y.toFixed(1)+"px"); e.style.setProperty("--r",r.toFixed(1)+"px"); } };
-  const src=()=>{ const c=S.cloneNode(true); c.querySelectorAll("#xr,#ring").forEach(e=>e.remove());
-    const html=c.outerHTML.replace(/ d="[^"]{40,}"/g,' d="…"').replace(/\n\s*\n/g,"\n"); let css="";
-    for(const s of document.styleSheets){ try{ for(const q of s.cssRules) if(/\.h5|\.xr|\.ring/.test(q.cssText)) css+=q.cssText.replace(/[\w-]+: ;\s?/g,"")+"\n"; }catch(e){} }
-    return esc(html+"\n"+css).replace(/(&lt;\/?[a-z0-9]+)/g,"<b>$1</b>").replace(/("[^"\n]*")/g,"<i>$1</i>"); };
-  function lay(fly){ const o=S.getBoundingClientRect(); let h=`<pre>${src()}</pre>`;
-    S.querySelectorAll("[data-x]").forEach(e=>{ const b=e.getBoundingClientRect(); if(!b.width) return; const c=getComputedStyle(e);
-      h+=`<div class="xb${b.top-o.top<60?" in":""}" style="left:${b.left-o.left-6}px;top:${b.top-o.top-4}px;width:${b.width+12}px;height:${b.height+8}px"><em>${e.dataset.x} ${Math.round(b.width)}×${Math.round(b.height)}${e.tagName==="H1"?", Onest "+c.fontWeight+", "+Math.round(parseFloat(c.fontSize))+"px":""}</em></div>`; });
-    X.innerHTML=h; const a=S.querySelector("h1"), b=a.getBoundingClientRect(), n=a.cloneNode(true); n.removeAttribute("data-x"); n.style.cssText=`left:${b.left-o.left}px;top:${b.top-o.top}px`;
-    if(fly){ let i=0; n.querySelectorAll("span").forEach(s=>{ s.removeAttribute("data-i"); s.innerHTML=[...s.textContent].map(ch=>/\s/.test(ch)?" ":`<u style="--d:${(i++*.022).toFixed(2)}s;--fx:${Math.round(Math.sin(i*7.3)*420)}px;--fy:${Math.round(Math.cos(i*4.1)*340)}px;--fr:${Math.round(Math.sin(i*3)*120)}deg">${esc(ch)}</u>`).join(""); }); }
-    X.appendChild(n); }
-  const move=e=>{ const o=S.getBoundingClientRect(); tx=e.clientX-o.left; ty=e.clientY-o.top; last=performance.now(); };
-  S.addEventListener("pointermove",move); S.addEventListener("pointerdown",move);
-  new IntersectionObserver(e=>{ const v=e[0].isIntersecting; if(v&&!vis){ vis=v; requestAnimationFrame(tick); } vis=v; }).observe(S);
-  const auto=n=>{ const w=S.clientWidth, h=S.clientHeight, m=w<700, t=n/1000; tx=w*(m?.6+.24*Math.sin(t*.55):.62+.2*Math.sin(t*.42)); ty=m?h*(.42+.13*Math.sin(t*.8+1)):h*(.45+.15*Math.sin(t*.63+1)); };
-  function tick(n){ if(!vis) return; if(n-last>2600) auto(n);
-    if(intro){ const big=Math.hypot(S.clientWidth,S.clientHeight), k=Math.min(1,Math.max(0,(n-t0-1750)/950)), q=1-Math.pow(1-k,3); r=big+(size()-big)*q; x+=(tx-x)*.08; y+=(ty-y)*.08; if(k>.55) R.classList.add("on"); if(k===1){ intro=false; lay(); } }
-    else { x+=(tx-x)*.14; y+=(ty-y)*.14; r+=(size()-r)*.1; }
-    put(); requestAnimationFrame(tick); }
-  const start=()=>{ lay(intro); auto(performance.now()); x=tx; y=ty; t0=performance.now();
-    if(calm){ r=size(); x=S.clientWidth*.78; y=S.clientHeight*.4; put(); R.classList.add("on"); } else requestAnimationFrame(tick); };
-  Promise.race([document.fonts.ready,new Promise(q=>setTimeout(q,1200))]).then(start);
-  let z; const re=()=>{ clearTimeout(z); z=setTimeout(()=>{ if(!intro) lay(); },120); };
-  addEventListener("resize",re); new ResizeObserver(re).observe(S.querySelector("h1")); new MutationObserver(re).observe(S.querySelector(".badge"),{childList:true,subtree:true,characterData:true});
-  return re; })();
+/* ---------- перший екран: панорама робіт ---------- */
+(function(){
+  const W=[["shugai","https://shugai.com.ua/",{uk:"Шугай",en:"Shugai"}],["vice-city","vice-city/",{uk:"Vice City, фан-концепт",en:"Vice City, fan concept"}],["brandchef","https://brandchef.netlify.app/",{uk:"Бренд-шеф",en:"Brand Chef"}],["emal","https://emal-smolii.netlify.app/",{uk:"Емаль",en:"Emal"}]];
+  const S=$("#sc"), G=$("#scR"), calm=matchMedia("(prefers-reduced-motion:reduce)").matches, N=12, ST=360/N;
+  let mob=null, R=0, a=0, v=0, drag=0, sx=0, sa=0, moved=0, hov=0, vis=true, px=0, tp=0, lastT=0; const C=[];
+  const code=(k,n)=>`<b>&lt;site</b> <i>"${k}"</i><b>&gt;</b>\n  &lt;h1&gt;${n}&lt;/h1&gt;\n  &lt;design <i>"custom"</i> /&gt;\n  &lt;copy <i>"written"</i> /&gt;\n  &lt;motion <i>"on"</i> /&gt;\n  &lt;button&gt;<i>…</i>&lt;/button&gt;\n<b>&lt;/site&gt;</b>`;
+  function make(){ G.innerHTML=""; C.length=0; for(let i=0;i<N;i++){ const w=W[i%4], e=document.createElement("a"); e.href=w[1]; e.target="_blank"; e.rel="noopener"; e.draggable=false; if(i>3){ e.tabIndex=-1; e.setAttribute("aria-hidden","true"); }
+      e.innerHTML=`<img src="img/hero/${w[0]}-${mob?"m":"d"}.webp" alt="" draggable="false"><span class="cd" aria-hidden="true">${code(w[0],w[2].uk)}</span><span class="nm">${w[2][lang]}</span>`; e.setAttribute("aria-label",w[2][lang]); G.appendChild(e); C.push(e); } }
+  function size(){ const vw=innerWidth, m=vw<700; if(m!==mob){ const first=mob===null; mob=m; make(); if(!first||calm) C.forEach(e=>e.classList.add("ok")); }
+    const sh=S.clientHeight; let w,h; if(m){ w=Math.min(vw*.56,250); h=w*1.846; } else { h=Math.max(250,Math.min(vw*(vw<1100?.5:.235),sh*(vw<1100?.72:.98))); w=h*1.739; }
+    R=w/2/Math.tan(Math.PI/N)*1.045; const p=R*(m?1.15:.93); S.style.setProperty("--p",p+"px"); S.style.setProperty("--w",w+"px"); S.style.setProperty("--h",h+"px"); S.style.setProperty("--t",(m?18:Math.max(10,(sh-h*.86)*(vw<1100?.45:.28)))+"px"); G._z=R*(m?.92:.8); }
+  function draw(){ G.style.transform=`translateZ(${G._z.toFixed(1)}px) rotateX(${(tp*1.6).toFixed(2)}deg) rotateY(${(a+px*2.2).toFixed(3)}deg)`; C.forEach((e,i)=>{ let q=((a-i*ST)%360+540)%360-180; e.style.visibility=Math.abs(q)>78?"hidden":""; }); }
+  function place(){ C.forEach((e,i)=>e.style.transform=`rotateY(${-i*ST}deg) translateZ(${-R}px)`); }
+  function tick(n){ if(!vis) return; const dt=Math.min(50,n-lastT||16); lastT=n; if(!drag){ v*=Math.pow(.94,dt/16); if(!calm&&!hov) a-=dt*.0034; a+=v*dt/16; } px+=(tx-px)*.05; tp+=(ty-tp)*.05; draw(); requestAnimationFrame(tick); }
+  let tx=0, ty=0; $("#h6").addEventListener("pointermove",e=>{ if(e.pointerType==="mouse"){ tx=e.clientX/innerWidth*2-1; ty=1-e.clientY/innerHeight*2; } });
+  S.addEventListener("pointerdown",e=>{ drag=1; sx=e.clientX; sa=a; moved=0; v=0; });
+  addEventListener("pointermove",e=>{ if(!drag) return; const d=e.clientX-sx, k=mob?.2:.075; if(Math.abs(d)>6&&!moved){ moved=1; S.classList.add("dr"); } if(moved){ const na=sa+d*k; v=(na-a)*.5; a=na; if(calm) draw(); } });
+  const up=()=>{ drag=0; S.classList.remove("dr"); }; addEventListener("pointerup",up); addEventListener("pointercancel",up);
+  S.addEventListener("click",e=>{ if(moved){ e.preventDefault(); moved=0; } },true); S.addEventListener("dragstart",e=>e.preventDefault());
+  S.addEventListener("pointerover",e=>{ if(e.pointerType==="mouse") hov=!!e.target.closest("a"); }); S.addEventListener("pointerleave",()=>hov=0);
+  S.addEventListener("focusin",e=>{ const i=C.indexOf(e.target); if(i>=0&&e.target.matches(":focus-visible")){ a=i*ST; hov=1; draw(); } }); S.addEventListener("focusout",()=>hov=0);
+  const re=()=>{ size(); place(); draw(); }; addEventListener("resize",re); re();
+  new IntersectionObserver(e=>{ const q=e[0].isIntersecting; if(q&&!vis){ vis=q; lastT=0; requestAnimationFrame(tick); } vis=q; }).observe(S); requestAnimationFrame(tick);
+  /* код перетворюється на сайти: від центру до країв */
+  const show=()=>[0,1,N-1,2,N-2,3,N-3,4,N-4,5,N-5,6].forEach((i,k)=>setTimeout(()=>C[i]&&C[i].classList.add("ok"),700+k*230)); if(!calm) show();
+  window.h6Lang=()=>C.forEach((e,i)=>{ const t=W[i%4][2][lang]; e.querySelector(".nm").textContent=t; e.setAttribute("aria-label",t); });
+})();
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
 
 /* ---------- 02 problem ---------- */
