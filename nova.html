@@ -780,6 +780,53 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
 @media (max-width:900px){.w7-c{grid-template-columns:1fr;gap:24px;align-content:space-between;min-height:0;padding:26px 20px 20px;border-radius:26px}.w7-c h3{margin:10px 0 10px}.w7-c p{font-size:17px}.w7-c .go{margin-top:20px}.w7-p{aspect-ratio:4/3;border-radius:14px}.w7-l{gap:18px}}
 @media (max-width:430px){.h6 .ctas .btn{font-size:14.5px;padding-left:6px;padding-right:6px}}@media (max-width:374px){.h6 .ctas .btn{font-size:13.5px;letter-spacing:-.01em}}
 @media (prefers-reduced-motion:reduce){.w7-p code{display:none}.w7-p img,.w7-c .go{transition:none}}
+
+/* ===== третій екран: послуги, сайт збирається на очах ===== */
+.w7-c{box-shadow:0 -10px 40px -18px #10172b55,inset 0 0 0 1px #10172b14}
+.s8{--text:#10172b;--muted:#46506a;--acc:#2b4bff;--acc-ink:#f5f8ff;padding:clamp(40px,5vw,72px) 0 clamp(80px,9vw,128px);background:#edf1f7;color:var(--text)}
+.s8 h2{font-size:clamp(36px,5.2vw,76px);font-weight:800;line-height:1.02;letter-spacing:-.045em;text-align:center;text-wrap:balance;margin:0 auto clamp(32px,4vw,56px)}
+.s8-g{display:grid;grid-template-columns:minmax(0,4.6fr) minmax(0,8fr);gap:clamp(24px,3.4vw,52px);align-items:stretch}
+.s8-l{display:flex;flex-direction:column;justify-content:space-between}
+.s8-l button{position:relative;display:block;width:100%;text-align:left;padding:15px 0 17px;border-bottom:2px solid #c3cce0;color:var(--muted);transition:color .25s}
+.s8-l b{display:block;font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.s8-l span{display:block;margin-top:5px;font-size:17px;line-height:1.42;text-wrap:pretty}
+.s8-l button:hover,.s8-l button.on{color:var(--text)}
+.s8-l button::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%}
+.s8-l button.on::after{transform:none}.s8.run .s8-l button.on::after{animation:s8p var(--d,5s) linear both}@keyframes s8p{from{transform:scaleX(0)}to{transform:none}}
+.s8-l button:focus-visible,.s8 .btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}.s8 .btn:focus-visible{border-radius:100px}
+.s8-s{position:relative;display:grid;place-items:center;min-height:clamp(460px,43vw,580px);border-radius:32px;background:#c9d5ff;overflow:hidden;padding:clamp(14px,2.6vw,40px)}
+.s8-f{position:relative;width:100%;height:100%;border-radius:18px;background:#fbf4ea;box-shadow:0 30px 60px -34px #10172b99;overflow:hidden;transition:width .8s cubic-bezier(.6,0,.2,1),border-radius .8s;display:flex;flex-direction:column;container-type:inline-size;font-size:16px}
+.s8-u{flex:none;height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#10172b;color:#c9d5ff;font-size:14px;font-weight:600}.s8-u svg{width:14px;height:14px;opacity:0;margin-left:-22px;transition:.4s;color:#5fe39a}
+.s8-b{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:4.2cqi;gap:3cqi;color:#3a1c10;transition:background .8s;background:#fbf4ea}
+.s8-n{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:max(15px,2.6cqi)}.s8-n i{display:flex;gap:10px}.s8-n i u{width:5.4cqi;height:8px;border-radius:9px;background:#3a1c1033}
+.s8-h{align-self:center}.s8-h strong{display:block;font-size:6.5cqi;line-height:1.04;letter-spacing:-.04em;font-weight:800;min-height:2.08em}
+.s8-h em{display:inline-block;font-style:normal;margin-top:2.6cqi;padding:.8em 1.35em;border-radius:99px;background:#c2461c;color:#fff6ec;font-weight:700;font-size:max(13px,2.1cqi);white-space:nowrap}
+.s8-p{align-self:center;justify-self:center;width:min(100%,36cqi)}.s8-p svg{width:100%;display:block;overflow:visible}
+.s8-m{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.8cqi}.s8-m span{background:#f0dfc8;border-radius:12px;padding:1.5cqi 1.8cqi;font-weight:700;font-size:max(13px,1.9cqi);display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
+.s8-p .st{fill:none;stroke:#c2461c;stroke-width:5;stroke-linecap:round;opacity:0;stroke-dasharray:20 60}
+/* каркас */
+.s8-b *{transition:background-color .7s,color .7s,fill .7s}.s8-f.wire .s8-b{background:#eef1f8;color:#8a94ab}.s8-f.wire .s8-h em{background:#c3cce0;color:#eef1f8}.s8-f.wire .s8-m span{background:#dbe1ee}.s8-f.wire .s8-p [fill]{fill:#c3cce0}.s8-f.wire .s8-n u{background:#c3cce0}
+.s8-h strong.ty::after{content:"";display:inline-block;width:.07em;height:.85em;margin-left:.06em;background:#c2461c;vertical-align:-.08em}
+/* рух */
+.s8-f.mv .st{animation:s8s 2.4s linear infinite}.s8-f.mv .st:nth-of-type(2){animation-delay:-.8s}.s8-f.mv .st:nth-of-type(3){animation-delay:-1.6s}@keyframes s8s{0%{stroke-dashoffset:20;opacity:0}30%,60%{opacity:.8}100%{stroke-dashoffset:-60;opacity:0}}
+.s8-f.mv .cup{animation:s8c 3.2s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}@keyframes s8c{50%{transform:rotate(-4deg) translateY(-5px)}}
+.s8-f.mv .s8-m span{animation:s8m .7s cubic-bezier(.2,.8,.2,1) both}.s8-f.mv .s8-m span:nth-child(2){animation-delay:.12s}.s8-f.mv .s8-m span:nth-child(3){animation-delay:.24s}@keyframes s8m{from{transform:translateY(70px);opacity:0}}
+.s8-f.mv .s8-h em{animation:s8e 2.6s ease-in-out .9s infinite}@keyframes s8e{0%,24%,100%{transform:none}8%{transform:scale(.93)}14%{transform:scale(1.06)}}
+.s8-k{position:absolute;width:26px;height:26px;left:70%;top:86%;opacity:0;z-index:3}.s8-f.mv .s8-k{animation:s8k 2.6s ease-in-out .2s both}@keyframes s8k{0%{opacity:0;left:72%;top:88%}20%{opacity:1}45%,80%{opacity:1;left:24%;top:var(--ky,66%)}100%{opacity:0;left:24%;top:var(--ky,66%)}}
+/* телефон */
+.s8-f.ph{width:min(280px,64%);border-radius:34px}
+@container (max-width:400px){.s8-m span{justify-content:center;font-size:12.5px;padding:8px 4px}.s8-m span{font-size:0}.s8-m b{font-size:12.5px}.s8-h em{font-size:12.5px;padding:.75em 1.1em}.s8-h strong{font-size:7.4cqi}.s8-p{width:40cqi}}
+@container (max-width:310px){.s8-h em{font-size:11.5px;padding:.75em .9em}.s8-m b{font-size:11.5px}}
+@container (max-width:285px){.s8-m span{font-size:13px;justify-content:space-between}.s8-m b{font-size:13px}.s8-h em{font-size:12.5px;padding:.75em 1.1em}.s8-b{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;padding:16px;gap:10px}.s8-n i{display:none}.s8-h strong{font-size:11.4cqi}.s8-p{width:46cqi}.s8-m{grid-template-columns:1fr;gap:6px}.s8-m span{padding:8px 12px}.s8-m span:nth-child(3){display:none}}
+/* запуск */
+.s8-f.lv .s8-u svg{opacity:1;margin-left:0}
+.s8-t{position:absolute;right:clamp(10px,2.4vw,32px);bottom:clamp(10px,2.4vw,32px);z-index:4;display:flex;gap:12px;align-items:center;max-width:calc(100% - 20px);background:#fafcff;border-radius:18px;padding:13px 18px 13px 13px;box-shadow:0 18px 44px -14px #10172b99;font-size:15px;line-height:1.35;transform:translateY(160%);transition:transform .7s cubic-bezier(.2,1.1,.3,1)}.s8-t.on{transform:none;transition-delay:.9s}
+.s8-t svg{flex:none;width:42px;height:42px}.s8-t b{display:block;font-size:16px}
+.s8-e{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;margin-top:clamp(40px,5vw,64px)}.s8-e p{font-size:clamp(19px,1.7vw,24px);font-weight:600;letter-spacing:-.015em;text-wrap:balance}.s8-e .btn{padding:16px 28px;font-size:17px;border:2px solid var(--text);background:#fafcff}.s8-e .btn:hover{border-color:var(--acc)}
+@media (max-width:900px){.s8-g{grid-template-columns:1fr;gap:18px}.s8-s{order:-1;min-height:0;height:min(370px,92vw);border-radius:24px}.s8-u{height:32px;font-size:13px}.s8-l button{padding:12px 0 13px}.s8-l b{font-size:21px}.s8-l span{font-size:16px;margin-top:3px}.s8-t{font-size:14px;border-radius:15px;padding:10px 14px 10px 10px}.s8-t svg{width:36px;height:36px}}
+@media (min-width:600px) and (max-width:900px){.s8-s{height:500px}}
+@media (max-width:560px){.s8-f.ph{width:210px;border-radius:26px}.s8-f.ph .s8-m{display:none}.s8-f.ph .s8-h strong{font-size:25px}}
+@media (prefers-reduced-motion:reduce){.s8-f *,.s8-f,.s8-t{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -816,127 +863,22 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
   <div class="w7-e"><b data-i="wMoreH">Яка ідея буде у вашого?</b><a class="btn btn-acc" href="#contact" data-go data-i="wMoreB">Обговорити проєкт</a></div>
 </div></section>
 
-<section class="sec" id="problem">
-  <div class="wrap prob">
-    <div class="prob-l">
-      <div class="eyebrow"><b>02</b> / <span data-i="pEy">проблема</span></div>
-      <h2 class="h2" id="pH2" data-i="pH" data-html>Сайт є. <s>Заявок немає.</s> <em class="yes">Заявки є.</em></h2>
-      <p class="lead" data-i="pLead">Знайомо? Ось п’ять причин, чому відвідувачі йдуть без заявки. Гортайте, і подивіться, як ми це виправляємо.</p>
-      <div class="meter">
-        <div class="meter-top"><span data-i="pMeter">Виправлено</span><b id="pCount">0 / 5</b></div>
-        <div class="bar"><i id="pBar"></i></div>
-      </div>
-      <div class="prob-cta" id="pCta">
-        <a class="btn btn-acc" href="#contact" data-go><span data-i="pBtn">Розібрати мій сайт</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <small data-i="pSmall">Безкоштовно, в Telegram</small>
-      </div>
-    </div>
-    <div>
-      <p class="lead m-only" data-i="pLead">Знайомо? Ось п’ять причин, чому відвідувачі йдуть без заявки. Гортайте, і подивіться, як ми це виправляємо.</p>
-      <div class="pcards" id="pcards"></div>
-      <div class="hint" data-i="pHint">↳ натисніть на картку, щоб перемкнути</div>
-      <div class="prob-cta m-only" id="pCta2">
-        <a class="btn btn-acc" href="#contact" data-go><span data-i="pBtn">Розібрати мій сайт</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <small data-i="pSmall">Безкоштовно, в Telegram</small>
-      </div>
+<section class="sec s8" id="services"><div class="wrap">
+  <h2 data-i="sH">Ви розповідаєте про бізнес.<br>Решту роблю я.</h2>
+  <div class="s8-g">
+    <div class="s8-l" id="s8L"><button type="button" class="on"><b data-i="s8a0">Дизайн</b><span data-i="s8b0">Малюю з нуля, під ваш бізнес і ваших людей.</span></button><button type="button"><b data-i="s8a1">Тексти</b><span data-i="s8b1">Пишу сам. Вам не треба нічого вигадувати.</span></button><button type="button"><b data-i="s8a2">Анімації</b><span data-i="s8b2">Сайт реагує на людину, тож його хочеться гортати.</span></button><button type="button"><b data-i="s8a3">Телефон</b><span data-i="s8b3">На малому екрані все так само зручно.</span></button><button type="button"><b data-i="s8a4">Запуск</b><span data-i="s8b4">Підключаю домен і хостинг. Заявки приходять вам у Telegram.</span></button></div>
+    <div class="s8-s" id="s8S" aria-hidden="true">
+      <div class="s8-f" id="s8F"><div class="s8-u"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="s8U">чернетка</span></div>
+        <div class="s8-b"><div class="s8-n"><span data-i="s8g">Зерно</span><i><u></u><u></u><u></u></i></div>
+          <div class="s8-h"><strong id="s8H">Ласкаво просимо на сайт</strong><em id="s8E">Детальніше</em></div>
+          <div class="s8-p"><svg viewBox="0 0 240 200"><circle cx="120" cy="104" r="92" fill="#f3c98b"/><path class="st" d="M96 62c-10-12 10-20 0-34s8-16 2-26"/><path class="st" d="M120 62c-10-12 10-20 0-34s8-16 2-26"/><path class="st" d="M144 62c-10-12 10-20 0-34s8-16 2-26"/><g class="cup"><path d="M168 92h14a22 22 0 0 1 0 44h-22v-13h20a9 9 0 0 0 0-18h-12z" fill="#c2461c"/><path d="M66 78h108v40a48 48 0 0 1-48 48h-12a48 48 0 0 1-48-48z" fill="#c2461c"/><ellipse cx="120" cy="79" rx="54" ry="11" fill="#3a1c10"/><ellipse cx="112" cy="79" rx="22" ry="4" fill="#a8663c"/></g><ellipse cx="120" cy="176" rx="84" ry="10" fill="#fff8ee"/></svg></div>
+          <div class="s8-m"><span><b data-i="s8n0">Еспресо</b>55 ₴</span><span><b data-i="s8n1">Лате</b>75 ₴</span><span><b data-i="s8n2">Круасан</b>70 ₴</span></div></div>
+        <svg class="s8-k" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#10172b" stroke="#fafcff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+      <div class="s8-t" id="s8T"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="21" fill="#2aa3e0"/><path d="M9 20.5 31 12l-3.6 18-7-5-3.6 3.4-.6-5.6L27 15.500 13.800 22.500z" fill="#fafcff"/></svg><div><b data-i="s8t0">Нова заявка</b><span data-i="s8t1">Олена, столик на двох о 19:00</span></div></div>
     </div>
   </div>
-</section>
-
-<section class="sec" id="niches">
-  <div class="wrap">
-    <div class="ni-head">
-      <div><div class="eyebrow"><b>03</b> / <span data-i="niEy">рішення під нішу</span></div>
-      <h2 class="h2" data-i="niH">Не полотно тексту, а сайт, який веде до заявки</h2></div>
-      <p data-i="niLead">У кожної ніші свої болі клієнтів. Під кожну продумую структуру і придумую інтерактив, щоб відвідувачу було цікаво, а не нудно.</p>
-    </div>
-    <div class="vs" id="vs">
-      <div>
-        <div class="vs-sw"><button data-v="0" data-i="vs0">Звичайний сайт</button><button class="on s" data-v="1" data-i="vs1">Сайт від SMOLII</button></div>
-        <div class="vs-pic"><div class="vs-wall"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="zz">zzz…</span></div>
-          <div class="vs-fun" id="vsFun"></div></div>
-      </div>
-      <div class="vs-rows" id="vsRows"></div>
-    </div>
-    <div class="nt" id="nt"></div>
-    <div class="np"><div class="np-grid" id="npGrid"></div>
-      <div class="np-f"><span data-i="npNote">Це приклади. Під ваш бізнес придумаємо своє на дзвінку.</span>
-        <a class="btn btn-acc" href="#contact" data-go data-from="niche" id="npGo"><span id="npBtn"></span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    </div>
-  </div>
-</section>
-
-
-
-
-<section class="sec" id="services">
-  <div class="wrap">
-    <div class="tk-head">
-      <div><div class="eyebrow"><b>04</b> / <span data-i="sEy">під ключ</span></div>
-      <h2 class="h2" data-i="sH">Ви розповідаєте про бізнес. Решту робимо ми.</h2></div>
-      <p data-i="sLead">Не треба шукати дизайнера, копірайтера і програміста окремо. Все в одних руках: від першого слова до сайту, що працює на вашому домені.</p>
-    </div>
-    <div class="bento">
-      <div class="bx b-design"><span class="k">01</span>
-        <h3 data-i="s1t">Дизайн з нуля</h3><p data-i="s1d">Жодних шаблонів. Стиль, кольори і шрифти під ваш бренд і вашого клієнта.</p>
-        <div class="vis">
-          <div class="mood" id="mood">
-            <div class="m-big"><small id="mName">01 · Warm bistro</small><div class="aa">Aa</div><small>Onest · 800 / 400</small></div>
-            <div class="m-col"><div class="m-sw" id="mSw"><i></i><i></i><i></i><i></i></div><div class="m-ui"><b></b><b></b><b></b><span data-i="s1b">Кнопка</span></div></div>
-          </div>
-          <div class="d-row"><span data-i="s1h">// спробуйте інший стиль</span><button class="mini-btn" id="mNext" data-i="s1n">Наступний стиль →</button></div>
-        </div>
-      </div>
-      <div class="bx b-copy" id="bCopy"><span class="k">02</span>
-        <h3 data-i="s2t">Тексти, що продають</h3><p data-i="s2d">Пишемо самі. Говоримо мовою клієнта, а не загальними фразами.</p>
-        <div class="vis cp"><div class="was"><small data-i="s2w">було</small><span id="cWas"></span></div><div class="now"><small data-i="s2n">стало</small><span id="cNow"></span><span class="tcar"></span></div></div>
-      </div>
-      <div class="bx b-adapt"><span class="k">03</span>
-        <h3 data-i="s3t">Адаптив</h3><p data-i="s3d">Ідеально на телефоні, планшеті й ноутбуці.</p>
-        <div class="vis">
-          <div class="dev-tabs" id="devTabs">
-            <button class="on" data-d="" aria-label="desktop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg></button>
-            <button data-d="tab" aria-label="tablet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/></svg></button>
-            <button data-d="mob" aria-label="mobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></button>
-          </div>
-          <div class="dev-stage"><div class="dev" id="dev"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-      </div>
-      <div class="bx b-speed" id="bSpeed"><span class="k">04</span>
-        <h3 data-i="s4t">Швидкість</h3><p data-i="s4d">Чистий код без зайвого. Сторінка відкривається миттєво.</p>
-        <div class="vis gauge"><svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="45"/><circle class="vl" id="gV" cx="50" cy="50" r="45"/></svg>
-          <div><div class="num" id="gN">0</div><small data-i="s4s">ціль PageSpeed</small></div></div>
-      </div>
-      <div class="bx b-motion" id="bMotion"><span class="k">05</span>
-        <h3 data-i="s5t">Анімації</h3><p data-i="s5d">Блоки плавно з’являються, кнопки реагують, цифри оживають. Сайт відчувається живим.</p>
-        <div class="vis"><div class="am" id="am"><div class="am-row"><div class="am-blk" style="flex:2"></div><div class="am-blk" style="flex:1"></div></div><div class="am-row"><div class="am-blk" style="flex:1"></div><div class="am-blk" style="flex:1.4"></div></div><span class="am-btn" data-i="amBtn">Кнопка</span><span class="am-num" id="amNum">0</span><i class="am-cur"></i></div>
-          <div class="am-lbl" id="amLbl"><span data-i="am1">поява при скролі</span><span data-i="am2">ховер</span><span data-i="am3">лічильник</span></div></div>
-      </div>
-      <div class="bx b-lead"><span class="k">06</span>
-        <h3 data-i="s6t">Заявка в 1 клік</h3><p data-i="s6d">Кнопка Telegram завжди під рукою.</p>
-        <div class="vis"><div class="chat" id="chat"></div><button class="btn btn-acc tg-btn" id="tgTry" data-i="s6b">Натисніть, як клієнт</button></div>
-      </div>
-      <div class="bx b-seo" id="bSeo"><span class="k">07</span>
-        <h3 data-i="s7t">Пошук і карта</h3><p data-i="s7d">Налаштовуємо сайт під запити «послуга + місто» і додаємо Google Maps з контактами.</p>
-        <div class="vis"><div class="serp" id="serp">
-          <div class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span id="sq"></span><span class="tcar" style="background:#1a1a1a"></span></div>
-          <div class="r"><small>cleanpro.com.ua</small><b data-i="s7r">Прибирання квартир у Києві — CleanPro</b><p data-i="s7p">Чиста квартира за 2 години. Без передоплати, з гарантією результату.</p>
-          <div class="pin"><i></i><span data-i="s7m">вул. Хрещатик, 1 · відкрито до 21:00</span></div></div>
-        </div></div>
-      </div>
-      <div class="bx b-host" id="bHost">
-        <div class="tx"><span class="k" style="position:static;display:block;margin-bottom:14px">08</span>
-          <h3 data-i="s8t">Хостинг, домен і запуск</h3><p data-i="s8d">Підключаємо домен, SSL і хостинг. Ви отримуєте посилання на готовий сайт, а не архів з файлами.</p></div>
-        <div class="term" id="term"></div>
-        <div class="host-cta"><a class="btn btn-acc" href="#contact" data-go><span data-i="s8b">Хочу сайт під ключ</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small data-i="s8s">Все з цього списку входить у вартість.</small></div>
-      </div>
-    </div>
-  </div>
-</section>
+  <div class="s8-e"><p data-i="s8e">Усе це вже входить у ціну.</p><a class="btn" href="#prices" data-i="s8c">Скільки коштує сайт</a></div>
+</div></section>
 
 <section class="sec" id="process">
   <div class="wrap">
@@ -1151,7 +1093,7 @@ const T = {
       ["На телефоні все «їде»","Кнопки не натискаються, текст обрізаний, фото розтягнуті.","Ідеально на будь-якому екрані","Спершу верстаємо під мобільний — саме звідти приходить більшість клієнтів."],
       ["Немає довіри","Ні кейсів, ні відгуків, ні фото — сайту просто не вірять.","Блоки, що знімають сумніви","Кейси, відгуки, гарантії та відповіді на запитання ще до дзвінка."],
       ["Повільний і шаблонний","Конструктор вантажиться вічність і виглядає, як у всіх.","Чистий код — швидко і унікально","Жодних конструкторів: дизайн з нуля і сторінка, що відкривається миттєво."]],
-    sEy:"під ключ",sH:"Ви розповідаєте про бізнес. Решту робимо ми.",sLead:"Не треба шукати дизайнера, копірайтера і програміста окремо. Все в одних руках: від першого слова до сайту, що працює на вашому домені.",
+    sEy:"під ключ",sH:"Ви розповідаєте про бізнес.<br>Решту роблю я.",s8a0:"Дизайн",s8b0:"Малюю з нуля, під ваш бізнес і ваших людей.",s8a1:"Тексти",s8b1:"Пишу сам. Вам не треба нічого вигадувати.",s8a2:"Анімації",s8b2:"Сайт реагує на людину, тож його хочеться гортати.",s8a3:"Телефон",s8b3:"На малому екрані все так само зручно.",s8a4:"Запуск",s8b4:"Підключаю домен і хостинг. Заявки приходять вам у Telegram.",s8m:["Ласкаво просимо на сайт","Детальніше","Кава, по яку повертаються","Забронювати столик","чернетка","vash-biznes.com.ua"],s8t0:"Нова заявка",s8t1:"Олена, столик на двох о 19:00",s8e:"Усе це вже входить у ціну.",s8c:"Скільки коштує сайт",s8n0:"Еспресо",s8n1:"Лате",s8n2:"Круасан",s8g:"Зерно",sLead:"Не треба шукати дизайнера, копірайтера і програміста окремо. Все в одних руках: від першого слова до сайту, що працює на вашому домені.",
     s1t:"Дизайн з нуля",s1d:"Жодних шаблонів. Стиль, кольори і шрифти під ваш бренд і вашого клієнта.",s1b:"Кнопка",s1h:"// спробуйте інший стиль",s1n:"Наступний стиль →",
     s2t:"Тексти, що продають",s2d:"Пишемо самі. Говоримо мовою клієнта, а не загальними фразами.",s2w:"було",s2n:"стало",
     copy:[["Ми надаємо якісні послуги прибирання","Чиста квартира за 2 години. Без передоплати"],["Широкий асортимент страв","Борщ, як у бабусі, — за 15 хвилин"],["Індивідуальний підхід до кожного","Перша консультація — безкоштовно. Запис на завтра"]],
@@ -1252,7 +1194,7 @@ const T = {
       ["Everything breaks on mobile","Buttons don’t work, text is cut off, photos are stretched.","Perfect on any screen","Mobile-first layout — that’s where most of your clients come from."],
       ["Nothing builds trust","No cases, no reviews, no photos — people just don’t believe it.","Blocks that remove doubt","Cases, reviews, guarantees and answers before the first call."],
       ["Slow and generic","A site builder that loads forever and looks like everyone else’s.","Clean code — fast and unique","No builders: custom design and a page that opens instantly."]],
-    sEy:"turnkey",sH:"You tell us about your business. We do the rest.",sLead:"No need to hire a designer, copywriter and developer separately. Everything in one place: from the first word to a site running on your domain.",
+    sEy:"turnkey",sH:"You tell me about your business.<br>I do the rest.",s8a0:"Design",s8b0:"Drawn from scratch for your business and your people.",s8a1:"Copy",s8b1:"I write it. You don’t have to invent anything.",s8a2:"Animation",s8b2:"The site responds to people, so they keep scrolling.",s8a3:"Phone",s8b3:"Just as easy to use on a small screen.",s8a4:"Launch",s8b4:"I connect the domain and hosting. Enquiries land in your Telegram.",s8m:["Welcome to our website","Read more","Coffee worth coming back for","Book a table","draft","your-business.com"],s8t0:"New enquiry",s8t1:"Olena, table for two at 7 pm",s8e:"All of this is already in the price.",s8c:"See prices",s8n0:"Espresso",s8n1:"Latte",s8n2:"Croissant",s8g:"Zerno",sLead:"No need to hire a designer, copywriter and developer separately. Everything in one place: from the first word to a site running on your domain.",
     s1t:"Design from scratch",s1d:"No templates. Style, colours and fonts built around your brand and your client.",s1b:"Button",s1h:"// try another style",s1n:"Next style →",
     s2t:"Copy that sells",s2d:"We write it ourselves — in your client’s words, not generic phrases.",s2w:"before",s2n:"after",
     copy:[["We provide high-quality cleaning services","A spotless flat in 2 hours. No prepayment"],["A wide range of dishes","Borscht like grandma’s — in 15 minutes"],["An individual approach to everyone","First consultation free. Book for tomorrow"]],
@@ -1359,7 +1301,7 @@ function applyLang(){
     if(el.hasAttribute("data-html") || /<br>/.test(v)) el.innerHTML = v; else el.textContent = v;
   });
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on", b.dataset.l===lang));
-  h6Lang(); renderProblem(); onScrollP(); renderNiches(); if(typeof relang3==="function") relang3(); renderWorks(); renderSteps(); renderPricing(); renderAbout(); renderFaq(); setTimeout(fitAbout,50); renderBrief();
+  h6Lang(); s8Set(); renderWorks(); renderSteps(); renderPricing(); renderAbout(); renderFaq(); setTimeout(fitAbout,50); renderBrief();
 }
 
 /* ---------- перший екран: панорама робіт ---------- */
@@ -1391,94 +1333,30 @@ function applyLang(){
 })();
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
 
-/* ---------- 02 problem ---------- */
-const pState = [0,0,0,0,0], pManual = [0,0,0,0,0];
-function renderProblem(){
-  const t = T[lang];
-  $("#pcards").innerHTML = t.probs.map((p,i)=>`
-    <div class="pc${pState[i]?" fixed":""}" data-k="${i}" role="button" tabindex="0" aria-pressed="${!!pState[i]}">
-      <div class="ic">${pState[i]?"✓":"✕"}</div><div class="num">0${i+1}</div>
-      <div class="bf"><span class="tag">${t.bfTag}</span><b>${p[0]}</b><span>${p[1]}</span></div>
-      <div class="af"><span class="tag">${t.afTag}</span><b>${p[2]}</b><span>${p[3]}</span></div>
-    </div>`).join("");
-  $("#pcards").querySelectorAll(".pc").forEach(c=>{ const go=()=>{ const k=+c.dataset.k; pManual[k]=1; setP(k,!pState[k]); }; c.onclick=go; c.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }; });
-  sizeCards(); updMeter();
-}
-function setP(k,v){
-  if(pState[k]===+v) return; pState[k]=+v;
-  const c = $(`#pcards .pc[data-k="${k}"]`); if(!c) return;
-  c.classList.toggle("fixed",!!v); c.setAttribute("aria-pressed",!!v); c.querySelector(".ic").textContent = v?"✓":"✕"; updMeter();
-}
-function updMeter(){
-  const n = pState.reduce((a,b)=>a+b,0);
-  $("#pCount").textContent = `${n} / 5`; $("#pBar").style.width = n*20+"%";
-  $("#pCta").classList.toggle("on", n>=3);
-  $("#pH2").classList.toggle("done", n===5);
-}
-function sizeCards(){ // card height fits the taller of before/after
-  document.querySelectorAll(".pc").forEach(c=>{
-    c.style.minHeight=""; const h=Math.max(c.querySelector(".bf").offsetHeight,c.querySelector(".af").offsetHeight);
-    c.style.minHeight=(h+52)+"px";
-  });
-}
-function onScrollP(){
-  const line = innerHeight*(innerWidth<=980?0.62:0.8);
-  document.querySelectorAll(".pc").forEach(c=>{
-    const k=+c.dataset.k; if(pManual[k]) return;
-    setP(k, c.getBoundingClientRect().top < line);
-  });
-}
-addEventListener("scroll", onScrollP, {passive:true});
-addEventListener("resize", sizeCards);
-
-/* ---------- 03 turnkey ---------- */
-const MOODS=[["01 · Warm bistro","#e8572a","#2b1a12","#fbe9dc","#fff6ef"],["02 · Calm expert","#6a55ff","#ece9ff","#16133a","#ffffff"],["03 · Eco store","#14a874","#0f2a20","#e4f6ec","#f3fff8"],["04 · Bold tech","#c8ff3d","#0b0f00","#1d1f17","#f2f2f0"]];
-let mi=0;
-function setMood(){ const m=MOODS[mi], el=$("#mood");
-  el.style.setProperty("--m1",m[1]); el.style.setProperty("--m2",m[2]); el.style.setProperty("--m3",m[3]); el.style.setProperty("--m4",m[4]);
-  $("#mName").textContent=m[0]; $("#mSw").innerHTML=m.slice(1).map(c=>`<i style="background:${c}"></i>`).join(""); }
-$("#mNext").onclick=()=>{ mi=(mi+1)%MOODS.length; setMood(); };
-setMood();
-
-document.querySelectorAll("#devTabs button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("#devTabs button").forEach(x=>x.classList.toggle("on",x===b));
-  $("#dev").className="dev "+b.dataset.d; });
-
-let ci=0, cRun=0;
-async function copyLoop(){ const my=++cRun;
-  while(my===cRun){ const c=T[lang].copy[ci%T[lang].copy.length];
-    $("#cWas").textContent=c[0]; const el=$("#cNow"); el.textContent="";
-    for(let k=1;k<=c[1].length;k++){ if(my!==cRun) return; el.textContent=c[1].slice(0,k); await sleep(32); }
-    await sleep(2600); ci++; } }
-
-function chatPlay(){ const ch=$("#chat"), m=T[lang].chatMsgs, b=$("#tgTry"); ch.innerHTML=""; b.disabled=true;
-  const t=new Date(); const hm=t.getHours()+":"+String(t.getMinutes()).padStart(2,"0");
-  ch.insertAdjacentHTML("beforeend",`<div class="msg">${m[0]}<small>${hm} ✓✓</small></div>`);
-  setTimeout(()=>{ ch.insertAdjacentHTML("beforeend",`<div class="msg in">${m[1]}<small>${hm}</small></div>`); b.disabled=false; b.textContent=T[lang].s6again; },1100); }
-$("#tgTry").onclick=chatPlay;
-
-async function serpPlay(){ const q=T[lang].s7q, el=$("#sq"); $("#serp").classList.remove("show"); el.textContent="";
-  for(let k=1;k<=q.length;k++){ el.textContent=q.slice(0,k); await sleep(55); }
-  await sleep(300); $("#serp").classList.add("show"); }
-
-async function termPlay(){ const t=$("#term"); t.innerHTML="";
-  const L=['<span class="p">$</span> connect domain <span class="c">→</span> yourbrand.com.ua <span class="ok">✓</span>','<span class="p">$</span> ssl certificate <span class="c">→</span> https <span class="ok">✓</span>','<span class="p">$</span> deploy <span class="c">→</span> netlify cdn <span class="ok">✓</span>','<span class="ok">● live</span> <span class="c">— сайт працює, заявки йдуть у Telegram</span>'];
-  if(lang==="en") L[3]='<span class="ok">● live</span> <span class="c">— site is up, enquiries go to Telegram</span>';
-  for(const l of L){ t.insertAdjacentHTML("beforeend",`<div>${l}</div>`); await sleep(520); } }
-
-const seen=new Set();
-const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const id=e.target.id; if(seen.has(id)) return; seen.add(id);
-  if(id==="bSpeed"){ $("#gV").style.strokeDashoffset=283*(1-.98); let n=0; const iv=setInterval(()=>{ n+=2; $("#gN").textContent=Math.min(n,98); if(n>=98) clearInterval(iv); },30); }
-  if(id==="bCopy") copyLoop();
-  if(id==="bSeo") serpPlay();
-  if(id==="bHost") termPlay();
-  if(id==="bMotion") amLoop();
-}),{threshold:.45});
-["bSpeed","bCopy","bSeo","bHost","bMotion"].forEach(id=>io.observe(document.getElementById(id)));
-function relang3(){ if(seen.has("bCopy")) copyLoop(); if(seen.has("bSeo")) serpPlay(); if(seen.has("bHost")) termPlay(); $("#chat").innerHTML=""; }
+/* ---------- послуги: сайт збирається на очах ---------- */
+let s8Set=()=>{};
+(function(){
+  const S=$("#services"), F=$("#s8F"), B=[...document.querySelectorAll("#s8L button")], H=$("#s8H"), E=$("#s8E"), U=$("#s8U"), Tg=$("#s8T");
+  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches, D=[4200,5600,5200,4600,6500];
+  let cur=0, auto=!calm, seen=false, vis=false, tm=0, run=0;
+  async function type(a,b){ const my=++run; if(calm){ H.textContent=b; return; } H.classList.add("ty"); H.textContent=a; await sleep(500);
+    for(let i=a.length;i>=0;i-=2){ if(my!==run) return; H.textContent=a.slice(0,i); await sleep(22); }
+    for(let i=1;i<=b.length;i++){ if(my!==run) return; H.textContent=b.slice(0,i); await sleep(42); } E.textContent=T[lang].s8m[3]; await sleep(500); if(my===run) H.classList.remove("ty"); }
+  function set(i,quiet){ const m=T[lang].s8m; cur=i; clearTimeout(tm); run++; H.classList.remove("ty");
+    B.forEach((b,k)=>{ b.classList.toggle("on",k===i); b.setAttribute("aria-pressed",k===i); });
+    S.classList.toggle("run",auto&&vis); S.style.setProperty("--d",D[i]+"ms");
+    F.classList.toggle("mv",i>=2); F.classList.toggle("ph",i===3); F.classList.toggle("lv",i===4); Tg.classList.toggle("on",i===4);
+    U.textContent=i===4?m[5]:m[4]; H.textContent=i<1?m[0]:m[2]; E.textContent=i<1?m[1]:m[3];
+    if(!quiet&&i===0&&!calm){ F.classList.add("wire"); const my=run; setTimeout(()=>{ if(my===run) F.classList.remove("wire"); },1300); } else F.classList.remove("wire");
+    if(!quiet&&i===1){ E.textContent=m[1]; type(m[0],m[2]); }
+    if(auto&&vis) tm=setTimeout(()=>set((i+1)%5),D[i]); }
+  B.forEach((b,i)=>b.onclick=()=>{ auto=false; set(i); });
+  new IntersectionObserver(e=>{ vis=e[0].isIntersecting; if(vis){ if(auto||!seen) set(cur); seen=true; } else { clearTimeout(tm); S.classList.remove("run"); } },{threshold:.45}).observe($("#s8S"));
+  s8Set=()=>set(cur,true);
+})();
 
 /* ---------- роботи ---------- */
-const WC={shugai:["#1d4a39","#f3f0e2","#e3a431","#17271f","50% 40%"],"vice-city":["#3b1636","#fff1e6","#ff9142","#2a0f22","60% 50%"],brandchef:["#c93422","#fff6ec","#ffd23f","#2b1408","0% 50%"],emal:["#c4eadd","#0f3329","#0d6f5b","#f2fbf8","0% 0%"]};
+const WC={shugai:["#10172b","#f0f4ff","#2b4bff","#f5f8ff","50% 40%"],"vice-city":["#2b4bff","#f5f8ff","#f5f8ff","#10172b","60% 50%"],brandchef:["#bccaff","#10172b","#10172b","#f5f8ff","0% 50%"],emal:["#fafcff","#10172b","#2b4bff","#f5f8ff","0% 0%"]};
 let wIo=null;
 function renderWorks(){ const t=T[lang]; if(wIo) wIo.disconnect();
   $("#cases").innerHTML=t.cases.map((c,i)=>{ const k=WC[c.key]||["#10172b","#f5f8ff","#2b4bff","#f5f8ff","50% 50%"], u="https://"+c.url;
@@ -1611,16 +1489,6 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a[data-go]"); i
   setTimeout(()=>$(f).focus({preventScroll:true}),750);
 });
 
-/* animation demo loop */
-async function amLoop(){ const am=$("#am"), L=$("#amLbl").children, num=$("#amNum");
-  while(true){
-    am.className="am"; num.textContent="0"; [...L].forEach(x=>x.classList.remove("on")); await sleep(500);
-    am.classList.add("s1"); L[0].classList.add("on"); await sleep(1300);
-    am.classList.add("s2"); L[0].classList.remove("on"); L[1].classList.add("on"); await sleep(1500);
-    am.classList.add("s3"); L[1].classList.remove("on"); L[2].classList.add("on");
-    for(let n=0;n<=98;n+=7){ num.textContent=Math.min(n,98)+"%"; await sleep(45); } num.textContent="98%";
-    await sleep(1600); } }
-
 /* ---------- preloader: max ~1s, once per visit ---------- */
 (function(){ const pl=$("#pl"); if(!pl || pl.classList.contains("skip")) return;
   try{sessionStorage.setItem("smolii-pl","1")}catch(e){}
@@ -1631,23 +1499,6 @@ async function amLoop(){ const am=$("#am"), L=$("#amLbl").children, num=$("#amNu
   pl.addEventListener("click",()=>{ clearInterval(iv); L.textContent=word; finish(); });
   setTimeout(()=>{ clearInterval(iv); L.textContent=word; finish(); },1600);
 })();
-
-/* ---------- 03 niches ---------- */
-const NI_ICO={food:'<path d="M4 3v8a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M6 13v8M17 3c-2 0-3 2.5-3 6s1 4 3 4v8"/>',exp:'<path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',shop:'<path d="M5 7h14l-1 13H6L5 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',serv:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',beauty:'<path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-4 3-6 5-9z"/>',edu:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/>'};
-let niCur=0, vsMode=1;
-function renderNiches(){ const t=T[lang];
-  $("#nt").innerHTML=t.niches.map((n,i)=>`<button class="${i===niCur?"on":""}" data-n="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${NI_ICO[n.k]}</svg>${n.t}</button>`).join("");
-  $("#nt").querySelectorAll("button").forEach(b=>b.onclick=()=>{ niCur=+b.dataset.n; renderNiches(); });
-  const n=t.niches[niCur], cls=["pain","","int","res"], ic=["!","→","★","✓"];
-  $("#npGrid").innerHTML=n.d.map((x,i)=>`<div class="np-c ${cls[i]}"><small><i>${ic[i]}</i>${t.npL[i]}</small><p>${x}</p></div>`).join("");
-  $("#npBtn").textContent=t.npBtn.replace("{n}",n.n); $("#npGo").dataset.niche=n.n;
-  renderVs(); }
-function renderVs(){ const t=T[lang], rows=vsMode?t.vsB:t.vsA;
-  $("#vs").classList.toggle("smolii",!!vsMode);
-  $("#vs").querySelectorAll(".vs-sw button").forEach(b=>{ b.classList.toggle("on",+b.dataset.v===vsMode); });
-  $("#vsRows").innerHTML=t.vsL.map((l,i)=>`<div class="vs-row"><small>${l}</small><span>${rows[i]}</span></div>`).join("");
-  $("#vsFun").innerHTML=t.vsFun.map((x,i)=>`<div><b>${i+1}</b>${x}</div>`).join(""); }
-$("#vs").querySelectorAll(".vs-sw button").forEach(b=>b.onclick=()=>{ vsMode=+b.dataset.v; renderVs(); });
 
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{
   lang=b.dataset.l; try{localStorage.setItem("smolii-lang",lang)}catch(e){} applyLang();
