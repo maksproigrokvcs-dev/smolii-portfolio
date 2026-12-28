@@ -849,6 +849,24 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
 @media (max-width:900px){.p9-g{grid-template-columns:1fr;gap:12px}.p9-c{grid-column:auto;min-height:0;border-radius:24px;padding:20px}.p9-d{padding-bottom:20px}.p9-d i{max-width:44px;border-radius:12px;font-size:16px}.c3 .p9-d i{max-width:none}.p9-f{grid-template-columns:1fr;gap:12px;margin-top:12px;border-radius:24px;padding:22px 20px}}
 @media (prefers-reduced-motion:reduce){.p9-d i{transition:none}}
 @media (max-width:560px){.p9 h2 br{display:none}.s8-f.tb{width:100%;border-radius:18px}}
+
+/* ===== п'ятий екран: ціни, як меню ===== */
+.c11{--text:#10172b;--muted:#46506a;--acc:#2b4bff;padding:clamp(40px,5vw,72px) 0 clamp(80px,9vw,128px);background:#edf1f7;color:var(--text)}
+.c11-h{text-align:center;margin-bottom:clamp(32px,4vw,56px)}.c11-h h2{font-size:clamp(36px,5.2vw,76px);font-weight:800;line-height:1.02;letter-spacing:-.045em;text-wrap:balance}.c11-h p{margin:18px auto 0;font-size:clamp(17px,1.45vw,20px);line-height:1.5;color:var(--muted);text-wrap:balance}
+.c11-m{border-radius:32px;overflow:hidden;background:#10172b;color:#f0f4ff}
+.c11-r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(20px,3.4vw,52px);align-items:center;padding:clamp(24px,2.7vw,38px) clamp(22px,3.2vw,48px);transition:background .25s}
+.c11-r+.c11-r{box-shadow:inset 0 2px 0 #2a3452}
+.c11-r h3{font-size:clamp(25px,2.7vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1.08}
+.c11-r p{margin-top:8px;font-size:17px;line-height:1.42;color:#b9c4e2;max-width:33em;text-wrap:pretty;transition:color .25s}
+.c11-p{font-weight:800;letter-spacing:-.05em;line-height:1;font-size:clamp(44px,5.6vw,80px);white-space:nowrap;font-variant-numeric:tabular-nums}.c11-p small{font-size:.32em;font-weight:600;letter-spacing:-.01em;margin-right:.1em}
+.c11-b{padding:16px 24px;border-radius:100px;background:#f5f8ff;color:#10172b;font-weight:700;font-size:16px;white-space:nowrap}
+@media (hover:hover){.c11-r:hover{background:#2b4bff}.c11-r:hover p{color:#f0f4ff}}
+.c11-r:focus-visible{outline:3px solid #f5f8ff;outline-offset:-6px;border-radius:32px;background:#2b4bff}
+.c11-i{padding:clamp(24px,2.7vw,38px) clamp(22px,3.2vw,48px);background:#bccaff;color:#10172b;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px clamp(24px,4vw,64px);align-items:center}
+.c11-i b{font-size:clamp(20px,1.8vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.12;max-width:8em}
+.c11-i ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}.c11-i li{padding:10px 16px;border-radius:12px;background:#e3e9ff;font-size:16px;font-weight:600;line-height:1.25}.c11-i li:last-child{background:#5fe39a}
+.c11-f{margin:clamp(24px,2.6vw,36px) auto 0;max-width:46em;text-align:center;font-size:17px;line-height:1.5;color:var(--muted);text-wrap:balance}.c11-f b{color:var(--text)}
+@media (max-width:900px){.c11-m{border-radius:26px}.c11-r{grid-template-columns:minmax(0,1fr) auto;gap:14px 16px;padding:24px 20px}.c11-r>div:first-child{grid-column:1/-1}.c11-i{grid-template-columns:1fr;padding:24px 20px}.c11-i b{max-width:none}.c11-i li{font-size:15px;padding:9px 13px}.c11-b{padding:15px 20px}}
 </style>
 </head>
 <body>
@@ -914,19 +932,11 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
   <p class="p9-u"><b data-i="p9n0">Потрібно швидше?</b> <span data-i="p9m0">Можна, з доплатою за терміновість. Строки узгодимо на старті.</span></p>
 </div></section>
 
-<section class="sec" id="prices">
-  <div class="wrap">
-    <div class="pc-head">
-      <div><div class="eyebrow"><b>07</b> / <span data-i="pcEy">ціни</span></div>
-      <h2 class="h2" data-i="pcH">Прозорі ціни без сюрпризів</h2></div>
-      <p data-i="pcLead">Все з блоку «під ключ» уже входить у вартість: дизайн, тексти, анімації, адаптив, хостинг і запуск.</p>
-    </div>
-    <div class="plans" id="plans"></div>
-    <div class="price-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span data-i="pcNote" data-html>Це стартові ціни. <b>Остаточну вартість фіксуємо на старті</b>, коли розберемо вашу задачу, — і вона вже не змінюється.</span></div>
-
-    <div class="price-note fop7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg><span id="esFop"></span></div>
-  </div>
-</section>
+<section class="sec c11" id="prices"><div class="wrap">
+  <div class="c11-h"><h2 data-i="pcH">Скільки коштує сайт</h2><p data-i="pcLead">Точну ціну називаю ще до старту, і потім вона не змінюється.</p></div>
+  <div class="c11-m"><div id="plans"></div><div class="c11-i"><b data-i="c11i">Входить у кожен сайт</b><ul id="c11L"></ul></div></div>
+  <p class="c11-f" id="esFop"></p>
+</div></section>
 
 <section class="sec" id="about" hidden style="display:none"><!-- hidden until real photo is added -->
   <div class="wrap ab">
@@ -1121,7 +1131,7 @@ const T = {
       ["Дні 2–4","Прототип","Збираємо структуру і макет: які блоки, в якому порядку і що в них сказати.","Розробка стартує тільки після вашого «так»"],
       ["Дні 5–12","Дизайн і розробка","Малюємо дизайн, пишемо тексти, верстаємо чистим кодом, додаємо анімації. Показуємо проміжний результат.","Правки — в процесі, а не в останній день"],
       ["Дні 13–14","Запуск","Підключаємо домен і хостинг, тестуємо на всіх пристроях і запускаємо.","Живий сайт — і я залишаюсь на зв’язку"]],
-    pcEy:"ціни",pcH:"Прозорі ціни без сюрпризів",pcLead:"Все з блоку «під ключ» уже входить у вартість: дизайн, тексти, анімації, адаптив, хостинг і запуск.",
+    pcEy:"ціни",pcH:"Скільки коштує сайт",pcLead:"Точну ціну називаю ще до старту, і потім вона не змінюється.",c11b:"Обговорити",c11i:"Входить у кожен сайт",c11r:[[0,"Лендинг","Одна сторінка до 10 блоків. Для послуги, експерта чи реклами."],[2,"Інтернет-магазин","Каталог із фільтрами, кошик і замовлення у ваш Telegram."],[1,"Бізнес-сайт","До 5 сторінок: послуги або меню, налаштування під пошук Google і карта."]],c11l:["Дизайн з нуля","Тексти","Анімації","Адаптація","Підключення домену й хостингу","Заявки в Telegram","2 місяці підтримки"],
     pcNote:"Це стартові ціни. <b>Остаточну вартість фіксуємо на старті</b>, коли розберемо вашу задачу, — і вона вже не змінюється.",
     from:"від",hot:"Найчастіше обирають",pickBtn:"Обговорити",
     plans:[{name:"Лендинг",for:"Для експертів, послуг і запуску продукту. Одна сторінка, яка веде до заявки.",term:"до 14 днів",
@@ -1222,7 +1232,7 @@ const T = {
       ["Days 2–4","Prototype","We build the structure and wireframe: which blocks, in what order, and what they say.","Development starts only after your “yes”"],
       ["Days 5–12","Design & build","Design, copy, clean-code layout and animation. We show progress along the way.","Changes happen during the work, not on the last day"],
       ["Days 13–14","Launch","We connect domain and hosting, test on every device and go live.","A live site — and I stay in touch"]],
-    pcEy:"pricing",pcH:"Clear prices, no surprises",pcLead:"Everything from the turnkey block is already included: design, copy, animation, responsive layout, hosting and launch.",
+    pcEy:"pricing",pcH:"How much a site costs",pcLead:"You get the exact price before we start, and it doesn’t change after that.",c11b:"Discuss",c11i:"Included in every site",c11r:[[0,"Landing page","One page, up to 10 blocks. For a service, an expert or ads."],[2,"Online store","Catalogue with filters, cart and orders to your Telegram."],[1,"Business site","Up to 5 pages: services or a menu, Google search setup and a map."]],c11l:["Custom design","Copy","Animation","Every device","Domain and hosting setup","Enquiries to Telegram","2 months of support"],
     pcNote:"These are starting prices. <b>We fix the final price at the start</b>, once we understand your task — and it doesn’t change after that.",
     from:"from",hot:"Most popular",pickBtn:"Discuss",
     plans:[{name:"Landing page",for:"For experts, services and product launches. One page that leads to an enquiry.",term:"up to 14 days",
@@ -1377,12 +1387,8 @@ function renderWorks(){ const t=T[lang]; if(wIo) wIo.disconnect();
 const PRICE = { plans:[300, 500, 400], extras:[50, 400], urgent:30 }; /* у доларах */
 const fmtU = n => Math.round(n).toLocaleString("uk-UA").replace(/,/g," ").replace(/ /g," ");
 function renderPricing(){ const t=T[lang];
-  const ORDER=[1,0,2]; /* лендинг по центру */
-  $("#plans").innerHTML=ORDER.map(i=>{ const p=t.plans[i], mid=i===0; return `<div class="plan${mid?" hot":""}">
-    <h3>${p.name}</h3><p class="for">${p.for}</p>
-    <div class="price"><small>${t.from}</small><b>${fmtU(PRICE.plans[i])}$</b></div><div class="pterm">${p.term}</div>
-    <ul>${p.inc.map(x=>`<li>${x}</li>`).join("")}</ul>
-    <a class="btn ${mid?"btn-acc":"btn-ghost"}" href="#contact" data-go data-type="${i}">${t.pickBtn}</a></div>`; }).join("");
+  $("#plans").innerHTML=t.c11r.map(r=>`<a class="c11-r" href="#contact" data-go data-type="${r[0]}"><div><h3>${r[1]}</h3><p>${r[2]}</p></div><div class="c11-p"><small>${t.from}</small> ${fmtU(PRICE.plans[r[0]])}$</div><span class="c11-b">${t.c11b}</span></a>`).join("");
+  $("#c11L").innerHTML=t.c11l.map(x=>`<li>${x}</li>`).join("");
   $("#esFop").innerHTML=t.fopNote.replace("{p}",fmtU(PRICE.extras[0]));
 }
 
