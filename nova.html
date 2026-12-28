@@ -844,8 +844,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
 .c2{grid-column:span 5;--b:#bccaff;--t:#10172b;--l:#8b9fe8;--f:#10172b;--ft:#f5f8ff;--p:#10172b;--pt:#f5f8ff}
 .c3{grid-column:span 4;--b:#2b4bff;--t:#f5f8ff;--l:#7e92ff;--f:#f5f8ff;--ft:#2b4bff}
 .c4{grid-column:span 3;--b:#10172b;--t:#f0f4ff;--l:#46506a;--f:#5fe39a;--ft:#10172b;--p:#f5f8ff;--pt:#10172b}
-.p9-n{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);margin-top:clamp(28px,3vw,44px);padding:0 clamp(16px,1.6vw,24px)}.p9-n b{display:block;font-size:20px;letter-spacing:-.02em}.p9-n p{margin-top:5px;font-size:17px;line-height:1.45;color:var(--muted);text-wrap:pretty}
-@media (max-width:900px){.p9-g{grid-template-columns:1fr;gap:12px}.p9-c{grid-column:auto;min-height:0;border-radius:24px;padding:20px}.p9-d{padding-bottom:20px}.p9-d i{max-width:44px;border-radius:12px;font-size:16px}.c3 .p9-d i{max-width:none}.p9-n{grid-template-columns:1fr;padding:0 4px}}
+.p9-f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:14px;padding:clamp(22px,2.4vw,36px) clamp(16px,1.6vw,24px);border-radius:28px;background:#5fe39a;color:#10172b}.p9-f>b{font-size:clamp(38px,5vw,72px);font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap}.p9-f h3{font-size:clamp(23px,2.1vw,31px);font-weight:800;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}.p9-f p{margin-top:8px;font-size:17px;line-height:1.42;text-wrap:pretty}
+.p9-u{margin-top:clamp(24px,2.6vw,36px);text-align:center;font-size:17px;line-height:1.45;color:var(--muted);text-wrap:balance}.p9-u b{color:var(--text)}
+@media (max-width:900px){.p9-g{grid-template-columns:1fr;gap:12px}.p9-c{grid-column:auto;min-height:0;border-radius:24px;padding:20px}.p9-d{padding-bottom:20px}.p9-d i{max-width:44px;border-radius:12px;font-size:16px}.c3 .p9-d i{max-width:none}.p9-f{grid-template-columns:1fr;gap:12px;margin-top:12px;border-radius:24px;padding:22px 20px}}
 @media (prefers-reduced-motion:reduce){.p9-d i{transition:none}}
 @media (max-width:560px){.p9 h2 br{display:none}.s8-f.tb{width:100%;border-radius:18px}}
 </style>
@@ -904,12 +905,13 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
 <section class="sec p9" id="process"><div class="wrap">
   <h2 data-i="prH">Щонайбільше два тижні, <br>і сайт працює</h2>
   <div class="p9-g" id="p9G">
-    <div class="p9-c c1"><div class="p9-d" aria-hidden="true"><i>1</i></div><h3 data-i="p900">Дзвінок</h3><p data-i="p901">Розбираємо ваш бізнес і цілі. Після дзвінка ви знаєте точну ціну.</p><em data-i="p902">Безкоштовно</em></div>
+    <div class="p9-c c1"><div class="p9-d" aria-hidden="true"><i>1</i></div><h3 data-i="p900">Знайомство</h3><p data-i="p901">Пишіть чи телефонуйте, як вам зручно. Розберемо задачу, і ви знатимете точну ціну.</p><em data-i="p902">Безкоштовно</em></div>
     <div class="p9-c c2"><div class="p9-d" aria-hidden="true"><i>2</i><i>3</i><i>4</i></div><h3 data-i="p910">Прототип</h3><p data-i="p911">Показую, які блоки будуть на сайті й що в них сказано. Далі рухаємось тільки після вашого «так».</p><em data-i="p912">50% перед стартом</em></div>
     <div class="p9-c c3"><div class="p9-d" aria-hidden="true"><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i></div><h3 data-i="p920">Дизайн і розробка</h3><p data-i="p921">Малюю, пишу тексти, збираю сайт і показую, що виходить. Правки вносимо по ходу, а не в останній день.</p></div>
     <div class="p9-c c4"><div class="p9-d" aria-hidden="true"><i>13</i><i>14</i></div><h3 data-i="p930">Запуск</h3><p data-i="p931">Підключаю домен, перевіряю на різних пристроях і відкриваю сайт.</p><em data-i="p932">50%, коли сайт вам подобається</em></div>
   </div>
-  <div class="p9-n"><div><b data-i="p9n0">Потрібно швидше?</b><p data-i="p9m0">Можна, з доплатою за терміновість. Строки обговоримо на дзвінку.</p></div><div><b data-i="p9n1">А після запуску?</b><p data-i="p9m1">Я лишаюсь на зв’язку: допоможу з правками, порадою чи новими блоками.</p></div></div>
+  <div class="p9-f"><b data-i="p9x">+2 місяці</b><div><h3 data-i="p9n1">Безкоштовна підтримка</h3><p data-i="p9m1">Після запуску я поруч: щось підправлю, підкажу, відповім. А далі домовимось, як вам зручно.</p></div></div>
+  <p class="p9-u"><b data-i="p9n0">Потрібно швидше?</b> <span data-i="p9m0">Можна, з доплатою за терміновість. Строки узгодимо на старті.</span></p>
 </div></section>
 
 <section class="sec" id="prices">
@@ -920,7 +922,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
       <p data-i="pcLead">Все з блоку «під ключ» уже входить у вартість: дизайн, тексти, анімації, адаптив, хостинг і запуск.</p>
     </div>
     <div class="plans" id="plans"></div>
-    <div class="price-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span data-i="pcNote" data-html>Це стартові ціни. <b>Остаточну вартість фіксуємо після дзвінка</b>, коли розберемо вашу задачу, — і вона вже не змінюється.</span></div>
+    <div class="price-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span data-i="pcNote" data-html>Це стартові ціни. <b>Остаточну вартість фіксуємо на старті</b>, коли розберемо вашу задачу, — і вона вже не змінюється.</span></div>
 
     <div class="price-note fop7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg><span id="esFop"></span></div>
   </div>
@@ -992,10 +994,10 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
       <div class="fin-l">
         <div class="eyebrow"><b>10</b> / <span data-i="fnEy">старт</span></div>
         <h2 class="h2" data-i="fnH">Готові до сайту, який приносить заявки?</h2>
-        <p data-i="fnP">Зберіть заявку за 30 секунд — я отримаю її в Telegram, відповім і запропоную час для дзвінка.</p>
+        <p data-i="fnP">Зберіть заявку за 30 секунд — я отримаю її в Telegram і напишу вам туди, куди зручно.</p>
         <div class="fin-pts">
-          <div><i>✓</i><span data-i="fp1">Дзвінок і консультація — безкоштовно</span></div>
-          <div><i>✓</i><span data-i="fp2">Точна ціна після дзвінка, без сюрпризів</span></div>
+          <div><i>✓</i><span data-i="fp1">Знайомство й консультація безкоштовні</span></div>
+          <div><i>✓</i><span data-i="fp2">Точна ціна ще до старту, без сюрпризів</span></div>
           <div><i>✓</i><span data-i="fp3">Готовий сайт — до 14 днів</span></div>
         </div>
       </div>
@@ -1107,7 +1109,7 @@ const T = {
       {key:"vice-city",url:"smolii.pages.dev/vice-city/",tag:"фан-концепт",name:"Vice City",lead:"Сайт, у який хочеться грати",sol:"Обираєте персонажа, тягнете мапу, берете місію. Про гру розповідає не текст, а сам світ гри.",code:"&lt;map city=<i>\"Vice City\"</i>&gt;\n  &lt;player&gt;Джейсон&lt;/player&gt;\n  &lt;mission&gt;Перший вечір&lt;/mission&gt;\n&lt;/map&gt;"},
       {key:"brandchef",url:"brandchef.netlify.app",tag:"ресторани",name:"Бренд-шеф",lead:"Послуги вибирають, як страви в меню",sol:"Натискаєте на послугу, пляшка соусу влучає в ціль, і чек збирається сам. Лишається додати його до заявки.",code:"&lt;order&gt;\n  &lt;item&gt;Бізнес-план&lt;/item&gt;\n  &lt;item&gt;Меню&lt;/item&gt;\n  &lt;button&gt;До заявки&lt;/button&gt;\n&lt;/order&gt;"},
       {key:"emal",url:"emal-smolii.netlify.app",tag:"стоматологія",name:"Емаль",lead:"Візит до стоматолога, розписаний по хвилинах",sol:"Найбільше лякає невідоме. Тому ще до запису видно, що буде на кожній хвилині й скільки це коштує.",code:"&lt;visit&gt;\n  &lt;min n=<i>\"0\"</i>&gt;Зустріч&lt;/min&gt;\n  &lt;min n=<i>\"5\"</i>&gt;Огляд&lt;/min&gt;\n  &lt;min n=<i>\"10\"</i>&gt;План і ціна&lt;/min&gt;\n&lt;/visit&gt;"}],
-    prEy:"процес",prH:"Щонайбільше два тижні, <br>і сайт працює",p900:"Дзвінок",p901:"Розбираємо ваш бізнес і цілі. Після дзвінка ви знаєте точну ціну.",p902:"Безкоштовно",p910:"Прототип",p911:"Показую, які блоки будуть на сайті й що в них сказано. Далі рухаємось тільки після вашого «так».",p912:"50% перед стартом",p920:"Дизайн і розробка",p921:"Малюю, пишу тексти, збираю сайт і показую, що виходить. Правки вносимо по ходу, а не в останній день.",p930:"Запуск",p931:"Підключаю домен, перевіряю на різних пристроях і відкриваю сайт.",p932:"50%, коли сайт вам подобається",p9n0:"Потрібно швидше?",p9m0:"Можна, з доплатою за терміновість. Строки обговоримо на дзвінку.",p9n1:"А після запуску?",p9m1:"Я лишаюсь на зв’язку: допоможу з правками, порадою чи новими блоками.",prLead:"Чотири кроки без хаосу. На кожному ви знаєте, що відбувається і що отримаєте далі.",
+    prEy:"процес",prH:"Щонайбільше два тижні, <br>і сайт працює",p900:"Знайомство",p901:"Пишіть чи телефонуйте, як вам зручно. Розберемо задачу, і ви знатимете точну ціну.",p902:"Безкоштовно",p910:"Прототип",p911:"Показую, які блоки будуть на сайті й що в них сказано. Далі рухаємось тільки після вашого «так».",p912:"50% перед стартом",p920:"Дизайн і розробка",p921:"Малюю, пишу тексти, збираю сайт і показую, що виходить. Правки вносимо по ходу, а не в останній день.",p930:"Запуск",p931:"Підключаю домен, перевіряю на різних пристроях і відкриваю сайт.",p932:"50%, коли сайт вам подобається",p9n0:"Потрібно швидше?",p9m0:"Можна, з доплатою за терміновість. Строки узгодимо на старті.",p9n1:"Безкоштовна підтримка",p9m1:"Після запуску я поруч: щось підправлю, підкажу, відповім. А далі домовимось, як вам зручно.",p9x:"+2 місяці",prLead:"Чотири кроки без хаосу. На кожному ви знаєте, що відбувається і що отримаєте далі.",
     after:"<b>Після запуску я нікуди не пропадаю.</b> Залишаюсь на зв’язку: допоможу з правками, порадою чи новими блоками, коли бізнес росте.",pin1:"50% · старт",pin2:"50% · перед запуском",urg:"<b>Потрібно терміново?</b> Зробимо швидше — з доплатою за пріоритет. Строки обговоримо на дзвінку.",
     payEy:"оплата",payH:"Працюємо за передоплатою 50/50",payP:"Половина — щоб почати роботу, половина — коли сайт розроблено і він вам подобається. Так обидві сторони однаково зацікавлені довести проєкт до запуску.",
     sp1:"передоплата",sp2:"після розробки",sc1:"→ стартуємо роботу",sc2:"→ запускаємо сайт",
@@ -1120,7 +1122,7 @@ const T = {
       ["Дні 5–12","Дизайн і розробка","Малюємо дизайн, пишемо тексти, верстаємо чистим кодом, додаємо анімації. Показуємо проміжний результат.","Правки — в процесі, а не в останній день"],
       ["Дні 13–14","Запуск","Підключаємо домен і хостинг, тестуємо на всіх пристроях і запускаємо.","Живий сайт — і я залишаюсь на зв’язку"]],
     pcEy:"ціни",pcH:"Прозорі ціни без сюрпризів",pcLead:"Все з блоку «під ключ» уже входить у вартість: дизайн, тексти, анімації, адаптив, хостинг і запуск.",
-    pcNote:"Це стартові ціни. <b>Остаточну вартість фіксуємо після дзвінка</b>, коли розберемо вашу задачу, — і вона вже не змінюється.",
+    pcNote:"Це стартові ціни. <b>Остаточну вартість фіксуємо на старті</b>, коли розберемо вашу задачу, — і вона вже не змінюється.",
     from:"від",hot:"Найчастіше обирають",pickBtn:"Обговорити",
     plans:[{name:"Лендинг",for:"Для експертів, послуг і запуску продукту. Одна сторінка, яка веде до заявки.",term:"до 14 днів",
             inc:["Одна сторінка до 10 блоків","Дизайн з нуля і тексти","Анімації та адаптив","Заявки у ваш Telegram","Хостинг і запуск"]},
@@ -1144,10 +1146,10 @@ const T = {
     skills:[["Дизайн",90],["Код",95],["Анімації",85],["Тексти",80],["Інтерактив",95]],
     fqEy:"питання",fqH:"Часті питання",fqLead:"Зібрав те, що клієнти питають найчастіше перед стартом.",fqAskH:"Не знайшли відповідь?",
     fqAskP:"Напишіть у Telegram — відповім особисто, зазвичай протягом години.",fqAskB:"Поставити питання",fqPh:"Пошук: ціна, терміни, оплата…",fqEmpty:"Нічого не знайшли — напишіть питання в Telegram.",
-    faq:[["Скільки коштує сайт?","Лендинг — <b>від 300$</b>, інтернет-магазин — <b>від 400$</b>, багатосторінковий бізнес-сайт — <b>від 500$</b>. Точну ціну називаю після короткого дзвінка, коли розберемо задачу. Після цього вона вже не змінюється."],
-      ["Скільки часу займає розробка?","<b>До 14 днів</b> від дзвінка до запуску. Якщо потрібно терміново — зробимо швидше з доплатою за пріоритет."],
+    faq:[["Скільки коштує сайт?","Лендинг — <b>від 300$</b>, інтернет-магазин — <b>від 400$</b>, багатосторінковий бізнес-сайт — <b>від 500$</b>. Точну ціну називаю, щойно розберемо вашу задачу. Після цього вона вже не змінюється."],
+      ["Скільки часу займає розробка?","<b>До 14 днів</b> від старту до запуску. Якщо потрібно терміново — зробимо швидше з доплатою за пріоритет."],
       ["Як відбувається оплата?","<b>50% передоплата</b> перед стартом роботи і <b>50% після розробки</b>, коли ви бачите готовий сайт і він вас влаштовує. Тоді запускаємо."],
-      ["Що потрібно від мене?","Розповісти про бізнес на дзвінку і відповісти на короткий бриф. Якщо є логотип, фото чи кольори бренду — надішліть. Тексти, дизайн і все технічне — на мені."],
+      ["Що потрібно від мене?","Розповісти про бізнес, письмово чи голосом, як вам зручно, і відповісти на кілька запитань. Якщо є логотип, фото чи кольори бренду — надішліть. Тексти, дизайн і все технічне — на мені."],
       ["Хто пише тексти для сайту?","Я. Тексти входять у вартість: пишу мовою вашого клієнта, щоб сайт продавав, а не просто розповідав."],
       ["Чи можна вносити правки?","Так. Спершу погоджуємо прототип, потім показую проміжний результат під час розробки. Правки вносимо в процесі, а не в останній день."],
       ["Ви підключаєте домен і хостинг?","Так. Підключаю домен, хостинг і SSL. Ви отримуєте посилання на готовий робочий сайт, а не архів з файлами."],
@@ -1155,9 +1157,9 @@ const T = {
       ["Сайт буде нормально виглядати на телефоні?","Так, верстаю спершу під мобільні — саме звідти приходить більшість клієнтів. Перевіряю на телефонах, планшетах і ноутбуках."],
       ["Чи можна підключити онлайн-оплату?","Так, це <b>+50$</b> до вартості. Важливо: в Україні платіжні системи підключаються <b>тільки на ФОП</b>, тому знадобиться ваш ФОП і рахунок."],
       ["Ви працюєте з іншими країнами?","Так, працюю онлайн з клієнтами з будь-якої країни. Сайт можна зробити кількома мовами."],
-      ["Що буде після запуску?","<b>Я нікуди не пропадаю.</b> Ви отримуєте робочий сайт і всі доступи, а я лишаюсь на зв’язку: допоможу з правками, порадою чи новими блоками — пишіть напряму, коли потрібно."]],
-    fnEy:"старт",fnH:"Готові до сайту, який приносить заявки?",fnP:"Зберіть заявку за 30 секунд — я отримаю її в Telegram, відповім і запропоную час для дзвінка.",
-    fp1:"Дзвінок і консультація — безкоштовно",fp2:"Точна ціна після дзвінка, без сюрпризів",fp3:"Готовий сайт — до 14 днів",
+      ["Що буде після запуску?","<b>Два місяці підтримки безкоштовно.</b> Ви отримуєте робочий сайт і всі доступи, а я лишаюсь на зв’язку: допоможу з правками, порадою чи відповіддю. Далі домовимось, як вам зручно."]],
+    fnEy:"старт",fnH:"Готові до сайту, який приносить заявки?",fnP:"Зберіть заявку за 30 секунд — я отримаю її в Telegram і напишу вам туди, куди зручно.",
+    fp1:"Знайомство й консультація безкоштовні",fp2:"Точна ціна ще до старту, без сюрпризів",fp3:"Готовий сайт — до 14 днів",
     bfT:"Що потрібно",bfN:"Ваша ніша",bfS:"Терміни",bfName:"Як до вас звертатись",bfC:"Опишіть задачу",bfCP:"Що хочете отримати від сайту, побажання, приклади сайтів, які подобаються… (необов’язково)",bfNoteL:"Задача",bfCalcL:"Розрахунок з калькулятора",bfPrev:"ваше повідомлення",bfSend:"Надіслати в Telegram",bfCopy:"Скопіювати",bfCt:"Telegram або телефон",bfCtP:"@username або +380…",bfCtL:"Контакт",bfSubmit:"Надіслати заявку",bfSending:"Надсилаю…",bfDoneH:"Заявку надіслано!",bfDoneP:"Дякую! Зазвичай відповідаю протягом години.",bfAgain:"Надіслати ще одну",bfNeed:"Вкажіть Telegram або телефон, щоб я міг вам відповісти",bfErr:"Не вийшло надіслати. Напишіть мені в Telegram — кнопка поруч, текст заявки вже скопійовано.",
     bfNicheP:"Напр.: кав’ярня, коуч, магазин одягу",bfWhoP:"Ім’я",bfTypes:["Лендинг","Бізнес-сайт","Інтернет-магазин","Ще не знаю"],bfSpeeds:["До 14 днів","Терміново"],
     bfFirstL:"🎁 Хочу безкоштовний перший екран за 24 години",bfCopied:"✓ Скопійовано — вставте в чат Telegram",bfHint:"✓ Текст скопійовано — просто вставте його в чат",
@@ -1208,7 +1210,7 @@ const T = {
       {key:"vice-city",url:"smolii.pages.dev/vice-city/",tag:"fan concept",name:"Vice City",lead:"A site you want to play",sol:"Pick a character, drag the map, take a mission. The game’s own world tells the story, not the text.",code:"&lt;map city=<i>\"Vice City\"</i>&gt;\n  &lt;player&gt;Jason&lt;/player&gt;\n  &lt;mission&gt;First night&lt;/mission&gt;\n&lt;/map&gt;"},
       {key:"brandchef",url:"brandchef.netlify.app",tag:"restaurants",name:"Brand Chef",lead:"Services picked like dishes from a menu",sol:"Tap a service, the sauce bottle hits the target and the bill adds itself up. All that’s left is to attach it to the request.",code:"&lt;order&gt;\n  &lt;item&gt;Business plan&lt;/item&gt;\n  &lt;item&gt;Menu&lt;/item&gt;\n  &lt;button&gt;Add to request&lt;/button&gt;\n&lt;/order&gt;"},
       {key:"emal",url:"emal-smolii.netlify.app",tag:"dentistry",name:"Emal",lead:"A dental visit, planned minute by minute",sol:"The unknown is the scariest part. So before booking you can see what happens each minute and what it costs.",code:"&lt;visit&gt;\n  &lt;min n=<i>\"0\"</i>&gt;Welcome&lt;/min&gt;\n  &lt;min n=<i>\"5\"</i>&gt;Check-up&lt;/min&gt;\n  &lt;min n=<i>\"10\"</i>&gt;Plan and price&lt;/min&gt;\n&lt;/visit&gt;"}],
-    prEy:"process",prH:"Two weeks at most, <br>and your site is live",p900:"Call",p901:"We go through your business and goals. After the call you know the exact price.",p902:"Free",p910:"Prototype",p911:"I show which blocks the site will have and what they say. We move on only after your “yes”.",p912:"50% before the start",p920:"Design and build",p921:"I draw, write, build the site and show you progress. Changes happen along the way, not on the last day.",p930:"Launch",p931:"I connect the domain, test on different devices and open the site.",p932:"50% once you like the site",p9n0:"Need it faster?",p9m0:"Possible, with a rush fee. We’ll agree the dates on the call.",p9n1:"And after launch?",p9m1:"I stay in touch: I’ll help with edits, advice or new blocks.",prLead:"Four steps, no chaos. At each one you know what’s happening and what you get next.",
+    prEy:"process",prH:"Two weeks at most, <br>and your site is live",p900:"First chat",p901:"Write or call, whichever suits you. We go through the task and you know the exact price.",p902:"Free",p910:"Prototype",p911:"I show which blocks the site will have and what they say. We move on only after your “yes”.",p912:"50% before the start",p920:"Design and build",p921:"I draw, write, build the site and show you progress. Changes happen along the way, not on the last day.",p930:"Launch",p931:"I connect the domain, test on different devices and open the site.",p932:"50% once you like the site",p9n0:"Need it faster?",p9m0:"Possible, with a rush fee. We’ll agree the dates at the start.",p9n1:"Free support",p9m1:"I’m around after launch to tweak, advise and answer. After that we’ll agree on what suits you.",p9x:"+2 months",prLead:"Four steps, no chaos. At each one you know what’s happening and what you get next.",
     after:"<b>I don’t disappear after launch.</b> I stay in touch: help with edits, advice or new blocks as your business grows.",pin1:"50% · start",pin2:"50% · before launch",urg:"<b>In a hurry?</b> We can go faster — with a priority fee. We’ll agree the timeline on a call.",
     payEy:"payment",payH:"We work on a 50/50 prepayment",payP:"Half to start the work, half once the site is built and you’re happy with it. That way both sides are equally invested in reaching launch.",
     sp1:"prepayment",sp2:"after development",sc1:"→ work starts",sc2:"→ site goes live",
@@ -1221,7 +1223,7 @@ const T = {
       ["Days 5–12","Design & build","Design, copy, clean-code layout and animation. We show progress along the way.","Changes happen during the work, not on the last day"],
       ["Days 13–14","Launch","We connect domain and hosting, test on every device and go live.","A live site — and I stay in touch"]],
     pcEy:"pricing",pcH:"Clear prices, no surprises",pcLead:"Everything from the turnkey block is already included: design, copy, animation, responsive layout, hosting and launch.",
-    pcNote:"These are starting prices. <b>We fix the final price after a call</b>, once we understand your task — and it doesn’t change after that.",
+    pcNote:"These are starting prices. <b>We fix the final price at the start</b>, once we understand your task — and it doesn’t change after that.",
     from:"from",hot:"Most popular",pickBtn:"Discuss",
     plans:[{name:"Landing page",for:"For experts, services and product launches. One page that leads to an enquiry.",term:"up to 14 days",
             inc:["One page, up to 10 blocks","Custom design and copy","Animation and responsive layout","Enquiries to your Telegram","Hosting and launch"]},
@@ -1245,10 +1247,10 @@ const T = {
     skills:[["Design",90],["Code",95],["Animation",85],["Copy",80],["Interaction",95]],
     fqEy:"faq",fqH:"Frequently asked",fqLead:"The questions clients ask most often before we start.",fqAskH:"Didn’t find an answer?",
     fqAskP:"Message me on Telegram — I reply personally, usually within an hour.",fqAskB:"Ask a question",fqPh:"Search: price, timing, payment…",fqEmpty:"Nothing found — send your question on Telegram.",
-    faq:[["How much does a website cost?","Landing page <b>from 300$</b>, online store <b>from 400$</b>, multi-page business site <b>from 500$</b>. I give the exact price after a short call, once we understand the task. After that it doesn’t change."],
-      ["How long does it take?","<b>Up to 14 days</b> from call to launch. If it’s urgent, we can go faster with a priority fee."],
+    faq:[["How much does a website cost?","Landing page <b>from 300$</b>, online store <b>from 400$</b>, multi-page business site <b>from 500$</b>. I give the exact price as soon as we’ve gone through your task. After that it doesn’t change."],
+      ["How long does it take?","<b>Up to 14 days</b> from start to launch. If it’s urgent, we can go faster with a priority fee."],
       ["How does payment work?","<b>50% upfront</b> before work starts and <b>50% after development</b>, once you see the finished site and you’re happy with it. Then we launch."],
-      ["What do you need from me?","Tell me about your business on a call and answer a short brief. If you have a logo, photos or brand colours — send them. Copy, design and all the tech are on me."],
+      ["What do you need from me?","Tell me about your business, in writing or by voice, and answer a few questions. If you have a logo, photos or brand colours — send them. Copy, design and all the tech are on me."],
       ["Who writes the copy?","I do. Copy is included in the price: I write in your client’s language so the site sells, not just informs."],
       ["Can I request changes?","Yes. First we agree on the prototype, then I show progress during development. Changes happen along the way, not on the last day."],
       ["Do you set up the domain and hosting?","Yes. I connect the domain, hosting and SSL. You get a link to a working site, not a folder of files."],
@@ -1256,9 +1258,9 @@ const T = {
       ["Will the site look good on mobile?","Yes, I build mobile-first — that’s where most clients come from. I test on phones, tablets and laptops."],
       ["Can you connect online payments?","Yes, it’s <b>+50$</b>. Note: in Ukraine, payment systems can only be connected to a <b>sole proprietor (FOP)</b>, so you’ll need your own FOP and bank account."],
       ["Do you work with other countries?","Yes, I work online with clients from any country. The site can be multilingual."],
-      ["What happens after launch?","<b>I don’t disappear.</b> You get a working site and all the access, and I stay in touch: help with edits, advice or new blocks — message me directly whenever you need."]],
-    fnEy:"start",fnH:"Ready for a website that brings leads?",fnP:"Put together a request in 30 seconds — I’ll get it on Telegram, reply and suggest a time for a call.",
-    fp1:"Call and consultation — free",fp2:"Exact price after the call, no surprises",fp3:"Finished site — in up to 14 days",
+      ["What happens after launch?","<b>Two months of support, free.</b> You get a working site and all the access, and I stay in touch: help with edits, advice or new blocks — message me directly whenever you need."]],
+    fnEy:"start",fnH:"Ready for a website that brings leads?",fnP:"Put together a request in 30 seconds — I’ll get it on Telegram and reply wherever suits you.",
+    fp1:"First chat and consultation are free",fp2:"Exact price before we start, no surprises",fp3:"Finished site — in up to 14 days",
     bfT:"What you need",bfN:"Your niche",bfS:"Timing",bfName:"Your name",bfC:"Describe your task",bfCP:"What you want from the site, wishes, sites you like… (optional)",bfNoteL:"Task",bfCalcL:"Calculator estimate",bfPrev:"your message",bfSend:"Send on Telegram",bfCopy:"Copy",bfCt:"Telegram or phone",bfCtP:"@username or +380…",bfCtL:"Contact",bfSubmit:"Send request",bfSending:"Sending…",bfDoneH:"Request sent!",bfDoneP:"Thank you! I usually reply within an hour.",bfAgain:"Send another",bfNeed:"Add your Telegram or phone so I can reply",bfErr:"Couldn’t send. Message me on Telegram — the button is next to it, your request text is copied.",
     bfNicheP:"E.g. coffee shop, coach, clothing store",bfWhoP:"Name",bfTypes:["Landing page","Business site","Online store","Not sure yet"],bfSpeeds:["Up to 14 days","Urgent"],
     bfFirstL:"🎁 I want the free first screen in 24 hours",bfCopied:"✓ Copied — paste it into the Telegram chat",bfHint:"✓ Text copied — just paste it into the chat",
