@@ -795,25 +795,26 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
 .s8-l button.on::after{transform:none}.s8.run .s8-l button.on::after{animation:s8p var(--d,5s) linear both}@keyframes s8p{from{transform:scaleX(0)}to{transform:none}}
 .s8-l button:focus-visible,.s8 .btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}.s8 .btn:focus-visible{border-radius:100px}
 .s8-s{position:relative;display:grid;place-items:center;min-height:clamp(460px,43vw,580px);border-radius:32px;background:#c9d5ff;overflow:hidden;padding:clamp(14px,2.6vw,40px)}
-.s8-f{position:relative;width:100%;height:100%;border-radius:18px;background:#fbf4ea;box-shadow:0 30px 60px -34px #10172b99;overflow:hidden;transition:width .8s cubic-bezier(.6,0,.2,1),border-radius .8s;display:flex;flex-direction:column;container-type:inline-size;font-size:16px}
+.s8-f{position:relative;width:100%;height:100%;border-radius:18px;background:#fdf1f3;box-shadow:0 30px 60px -34px #10172b99;overflow:hidden;transition:width .8s cubic-bezier(.6,0,.2,1),border-radius .8s;display:flex;flex-direction:column;container-type:inline-size;font-size:16px}
 .s8-u{flex:none;height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#10172b;color:#c9d5ff;font-size:14px;font-weight:600}.s8-u svg{width:14px;height:14px;opacity:0;margin-left:-22px;transition:.4s;color:#5fe39a}
-.s8-b{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:4.2cqi;gap:3cqi;color:#3a1c10;transition:background .8s;background:#fbf4ea}
-.s8-n{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:max(15px,2.6cqi)}.s8-n i{display:flex;gap:10px}.s8-n i u{width:5.4cqi;height:8px;border-radius:9px;background:#3a1c1033}
+.s8-b{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:4.2cqi;gap:3cqi;color:#3a1024;transition:background .8s;background:#fdf1f3}
+.s8-n{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:max(15px,2.6cqi)}.s8-n i{display:flex;gap:10px}.s8-n i u{width:5.4cqi;height:8px;border-radius:9px;background:#3a102433}
 .s8-h{align-self:center}.s8-h strong{display:block;font-size:6.5cqi;line-height:1.04;letter-spacing:-.04em;font-weight:800;min-height:2.08em}
-.s8-h em{display:inline-block;font-style:normal;margin-top:2.6cqi;padding:.8em 1.35em;border-radius:99px;background:#c2461c;color:#fff6ec;font-weight:700;font-size:max(13px,2.1cqi);white-space:nowrap}
+.s8-h em{display:inline-block;font-style:normal;margin-top:2.6cqi;padding:.8em 1.35em;border-radius:99px;background:#c2255c;color:#fff5f7;font-weight:700;font-size:max(13px,2.1cqi);white-space:nowrap}
 .s8-p{align-self:center;justify-self:center;width:min(100%,36cqi)}.s8-p svg{width:100%;display:block;overflow:visible}
-.s8-m{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.8cqi}.s8-m span{background:#f0dfc8;border-radius:12px;padding:1.5cqi 1.8cqi;font-weight:700;font-size:max(13px,1.9cqi);display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
-.s8-p .st{fill:none;stroke:#c2461c;stroke-width:5;stroke-linecap:round;opacity:0;stroke-dasharray:20 60}
+.s8-m{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.8cqi}.s8-m span{background:#f8d8e0;border-radius:12px;padding:1.5cqi 1.8cqi;font-weight:700;font-size:max(13px,1.9cqi);display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
+.s8-p .st{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
 /* каркас */
 .s8-b *{transition:background-color .7s,color .7s,fill .7s}.s8-f.wire .s8-b{background:#eef1f8;color:#8a94ab}.s8-f.wire .s8-h em{background:#c3cce0;color:#eef1f8}.s8-f.wire .s8-m span{background:#dbe1ee}.s8-f.wire .s8-p [fill]{fill:#c3cce0}.s8-f.wire .s8-n u{background:#c3cce0}
-.s8-h strong.ty::after{content:"";display:inline-block;width:.07em;height:.85em;margin-left:.06em;background:#c2461c;vertical-align:-.08em}
+.s8-h strong.ty::after{content:"";display:inline-block;width:.07em;height:.85em;margin-left:.06em;background:#c2255c;vertical-align:-.08em}
 /* рух */
-.s8-f.mv .st{animation:s8s 2.4s linear infinite}.s8-f.mv .st:nth-of-type(2){animation-delay:-.8s}.s8-f.mv .st:nth-of-type(3){animation-delay:-1.6s}@keyframes s8s{0%{stroke-dashoffset:20;opacity:0}30%,60%{opacity:.8}100%{stroke-dashoffset:-60;opacity:0}}
-.s8-f.mv .cup{animation:s8c 3.2s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}@keyframes s8c{50%{transform:rotate(-4deg) translateY(-5px)}}
+.s8-f.mv .st{animation:s8s 3s ease-in infinite}.s8-f.mv .st:nth-of-type(2){animation-delay:-1s}.s8-f.mv .st:nth-of-type(3){animation-delay:-2s}@keyframes s8s{0%{opacity:0;transform:none}15%,75%{opacity:1}100%{opacity:0;transform:translate(16px,104px) rotate(200deg)}}
+.s8-f.mv .cup{animation:s8c 3.2s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}@keyframes s8c{50%{transform:rotate(-3.5deg)}}
 .s8-f.mv .s8-m span{animation:s8m .7s cubic-bezier(.2,.8,.2,1) both}.s8-f.mv .s8-m span:nth-child(2){animation-delay:.12s}.s8-f.mv .s8-m span:nth-child(3){animation-delay:.24s}@keyframes s8m{from{transform:translateY(70px);opacity:0}}
 .s8-f.mv .s8-h em{animation:s8e 2.6s ease-in-out .9s infinite}@keyframes s8e{0%,24%,100%{transform:none}8%{transform:scale(.93)}14%{transform:scale(1.06)}}
 .s8-k{position:absolute;width:26px;height:26px;left:70%;top:86%;opacity:0;z-index:3}.s8-f.mv .s8-k{animation:s8k 2.6s ease-in-out .2s both}@keyframes s8k{0%{opacity:0;left:72%;top:88%}20%{opacity:1}45%,80%{opacity:1;left:24%;top:var(--ky,66%)}100%{opacity:0;left:24%;top:var(--ky,66%)}}
 /* телефон */
+.s8-f.tb{width:min(470px,80%);border-radius:26px}
 .s8-f.ph{width:min(280px,64%);border-radius:34px}
 @container (max-width:400px){.s8-m span{justify-content:center;font-size:12.5px;padding:8px 4px}.s8-m span{font-size:0}.s8-m b{font-size:12.5px}.s8-h em{font-size:12.5px;padding:.75em 1.1em}.s8-h strong{font-size:7.4cqi}.s8-p{width:40cqi}}
 @container (max-width:310px){.s8-h em{font-size:11.5px;padding:.75em .9em}.s8-m b{font-size:11.5px}}
@@ -827,6 +828,26 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
 @media (min-width:600px) and (max-width:900px){.s8-s{height:500px}}
 @media (max-width:560px){.s8-f.ph{width:210px;border-radius:26px}.s8-f.ph .s8-m{display:none}.s8-f.ph .s8-h strong{font-size:25px}}
 @media (prefers-reduced-motion:reduce){.s8-f *,.s8-f,.s8-t{animation:none!important;transition:none!important}}
+
+/* ===== четвертий екран: два тижні календарем ===== */
+.p9{--text:#10172b;--muted:#46506a;--acc:#2b4bff;padding:clamp(40px,5vw,72px) 0 clamp(80px,9vw,128px);background:#edf1f7;color:var(--text)}
+.p9 h2{font-size:clamp(36px,5.2vw,76px);font-weight:800;line-height:1.02;letter-spacing:-.045em;text-align:center;text-wrap:balance;margin:0 auto clamp(32px,4vw,56px)}
+.p9-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
+.p9-c{display:flex;flex-direction:column;min-height:300px;padding:clamp(16px,1.6vw,24px);border-radius:28px;background:var(--b);color:var(--t)}
+.p9-d{display:flex;gap:6px;margin-bottom:auto;padding-bottom:28px}
+.p9-d i{flex:1;max-width:64px;aspect-ratio:1;display:grid;place-items:center;border-radius:14px;font-style:normal;font-weight:700;font-size:clamp(15px,1.4vw,20px);box-shadow:inset 0 0 0 2px var(--l);transition:background .35s,color .35s,transform .35s,box-shadow .35s}
+.p9-d i.on{background:var(--f);color:var(--ft);box-shadow:none}.p9-d i.now{transform:scale(1.08)}
+.p9-c h3{font-size:clamp(23px,2.1vw,31px);font-weight:800;letter-spacing:-.035em;line-height:1.08}
+.p9-c p{margin-top:9px;font-size:17px;line-height:1.42;max-width:27em;text-wrap:pretty}
+.p9-c em{align-self:flex-start;font-style:normal;font-weight:700;font-size:15px;line-height:1.25;padding:8px 13px;border-radius:12px;background:var(--p);color:var(--pt);margin-top:16px}
+.c1{grid-column:span 2;--b:#fafcff;--t:#10172b;--l:#c3cce0;--f:#10172b;--ft:#f5f8ff;--p:#dfe6fb;--pt:#10172b}
+.c2{grid-column:span 5;--b:#bccaff;--t:#10172b;--l:#8b9fe8;--f:#10172b;--ft:#f5f8ff;--p:#10172b;--pt:#f5f8ff}
+.c3{grid-column:span 4;--b:#2b4bff;--t:#f5f8ff;--l:#7e92ff;--f:#f5f8ff;--ft:#2b4bff}
+.c4{grid-column:span 3;--b:#10172b;--t:#f0f4ff;--l:#46506a;--f:#5fe39a;--ft:#10172b;--p:#f5f8ff;--pt:#10172b}
+.p9-n{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);margin-top:clamp(28px,3vw,44px);padding:0 clamp(16px,1.6vw,24px)}.p9-n b{display:block;font-size:20px;letter-spacing:-.02em}.p9-n p{margin-top:5px;font-size:17px;line-height:1.45;color:var(--muted);text-wrap:pretty}
+@media (max-width:900px){.p9-g{grid-template-columns:1fr;gap:12px}.p9-c{grid-column:auto;min-height:0;border-radius:24px;padding:20px}.p9-d{padding-bottom:20px}.p9-d i{max-width:44px;border-radius:12px;font-size:16px}.c3 .p9-d i{max-width:none}.p9-n{grid-template-columns:1fr;padding:0 4px}}
+@media (prefers-reduced-motion:reduce){.p9-d i{transition:none}}
+@media (max-width:560px){.p9 h2 br{display:none}.s8-f.tb{width:100%;border-radius:18px}}
 </style>
 </head>
 <body>
@@ -864,57 +885,32 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:4
 </div></section>
 
 <section class="sec s8" id="services"><div class="wrap">
-  <h2 data-i="sH">Ви розповідаєте про бізнес.<br>Решту роблю я.</h2>
+  <h2 data-i="sH">Ви розповідаєте про бізнес. <br>Решту роблю я.</h2>
   <div class="s8-g">
-    <div class="s8-l" id="s8L"><button type="button" class="on"><b data-i="s8a0">Дизайн</b><span data-i="s8b0">Малюю з нуля, під ваш бізнес і ваших людей.</span></button><button type="button"><b data-i="s8a1">Тексти</b><span data-i="s8b1">Пишу сам. Вам не треба нічого вигадувати.</span></button><button type="button"><b data-i="s8a2">Анімації</b><span data-i="s8b2">Сайт реагує на людину, тож його хочеться гортати.</span></button><button type="button"><b data-i="s8a3">Телефон</b><span data-i="s8b3">На малому екрані все так само зручно.</span></button><button type="button"><b data-i="s8a4">Запуск</b><span data-i="s8b4">Підключаю домен і хостинг. Заявки приходять вам у Telegram.</span></button></div>
+    <div class="s8-l" id="s8L"><button type="button" class="on"><b data-i="s8a0">Дизайн</b><span data-i="s8b0">Малюю з нуля, під ваш бізнес і ваших людей.</span></button><button type="button"><b data-i="s8a1">Тексти</b><span data-i="s8b1">Пишу сам. Вам не треба нічого вигадувати.</span></button><button type="button"><b data-i="s8a2">Анімації</b><span data-i="s8b2">Сайт реагує на людину, тож його хочеться гортати.</span></button><button type="button"><b data-i="s8a3">Адаптація</b><span data-i="s8b3">Зручно на телефоні, планшеті й комп’ютері.</span></button><button type="button"><b data-i="s8a4">Запуск</b><span data-i="s8b4">Підключаю домен і хостинг. Заявки приходять вам у Telegram.</span></button></div>
     <div class="s8-s" id="s8S" aria-hidden="true">
       <div class="s8-f" id="s8F"><div class="s8-u"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="s8U">чернетка</span></div>
-        <div class="s8-b"><div class="s8-n"><span data-i="s8g">Зерно</span><i><u></u><u></u><u></u></i></div>
+        <div class="s8-b"><div class="s8-n"><span data-i="s8g">Пелюстка</span><i><u></u><u></u><u></u></i></div>
           <div class="s8-h"><strong id="s8H">Ласкаво просимо на сайт</strong><em id="s8E">Детальніше</em></div>
-          <div class="s8-p"><svg viewBox="0 0 240 200"><circle cx="120" cy="104" r="92" fill="#f3c98b"/><path class="st" d="M96 62c-10-12 10-20 0-34s8-16 2-26"/><path class="st" d="M120 62c-10-12 10-20 0-34s8-16 2-26"/><path class="st" d="M144 62c-10-12 10-20 0-34s8-16 2-26"/><g class="cup"><path d="M168 92h14a22 22 0 0 1 0 44h-22v-13h20a9 9 0 0 0 0-18h-12z" fill="#c2461c"/><path d="M66 78h108v40a48 48 0 0 1-48 48h-12a48 48 0 0 1-48-48z" fill="#c2461c"/><ellipse cx="120" cy="79" rx="54" ry="11" fill="#3a1c10"/><ellipse cx="112" cy="79" rx="22" ry="4" fill="#a8663c"/></g><ellipse cx="120" cy="176" rx="84" ry="10" fill="#fff8ee"/></svg></div>
-          <div class="s8-m"><span><b data-i="s8n0">Еспресо</b>55 ₴</span><span><b data-i="s8n1">Лате</b>75 ₴</span><span><b data-i="s8n2">Круасан</b>70 ₴</span></div></div>
+          <div class="s8-p"><svg viewBox="0 0 240 200"><circle cx="120" cy="104" r="92" fill="#f9c3d0"/><g class="cup"><path d="M116 140 84 72l5-2 32 66zM122 140l-3-90h5l3 90zM126 140l28-66 5 2-28 66z" fill="#1f6b52"/><path d="M98 104c-18 2-26-6-30-16 14-2 26 2 30 16zM146 106c18 2 26-6 30-16-14-2-26 2-30 16z" fill="#2c8a69"/><g><circle cx="82" cy="53.5" r="15.5" fill="#d6336c"/><circle cx="68.25" cy="66" r="15.5" fill="#d6336c"/><circle cx="95.75" cy="66" r="15.5" fill="#d6336c"/><circle cx="74.5" cy="78.5" r="15" fill="#d6336c"/><circle cx="89.5" cy="78.5" r="15" fill="#d6336c"/><circle cx="82" cy="67.25" r="13" fill="#f783ac"/></g><g><circle cx="158" cy="55.5" r="15.5" fill="#e8590c"/><circle cx="144.25" cy="68" r="15.5" fill="#e8590c"/><circle cx="171.75" cy="68" r="15.5" fill="#e8590c"/><circle cx="150.5" cy="80.5" r="15" fill="#e8590c"/><circle cx="165.5" cy="80.5" r="15" fill="#e8590c"/><circle cx="158" cy="69.25" r="13" fill="#ffa94d"/></g><g><circle cx="121" cy="31.5" r="17.98" fill="#c2255c"/><circle cx="105.05" cy="46" r="17.98" fill="#c2255c"/><circle cx="136.95" cy="46" r="17.98" fill="#c2255c"/><circle cx="112.3" cy="60.5" r="17.4" fill="#c2255c"/><circle cx="129.7" cy="60.5" r="17.4" fill="#c2255c"/><circle cx="121" cy="47.45" r="15.08" fill="#faa2c1"/></g><path d="M88 122h66l-9 58a7 7 0 0 1-7 6h-34a7 7 0 0 1-7-6z" fill="#3a1024"/></g><ellipse class="st" cx="70" cy="80" rx="7" ry="4.500" fill="#d6336c"/><ellipse class="st" cx="168" cy="84" rx="7" ry="4.500" fill="#e8590c"/><ellipse class="st" cx="136" cy="66" rx="7" ry="4.500" fill="#c2255c"/></svg></div>
+          <div class="s8-m"><span><b data-i="s8n0">Півонії</b>180 ₴</span><span><b data-i="s8n1">Троянди</b>90 ₴</span><span><b data-i="s8n2">Тюльпани</b>60 ₴</span></div></div>
         <svg class="s8-k" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#10172b" stroke="#fafcff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
-      <div class="s8-t" id="s8T"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="21" fill="#2aa3e0"/><path d="M9 20.5 31 12l-3.6 18-7-5-3.6 3.4-.6-5.6L27 15.500 13.800 22.500z" fill="#fafcff"/></svg><div><b data-i="s8t0">Нова заявка</b><span data-i="s8t1">Олена, столик на двох о 19:00</span></div></div>
+      <div class="s8-t" id="s8T"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="21" fill="#2aa3e0"/><path d="M9 20.5 31 12l-3.6 18-7-5-3.6 3.4-.6-5.6L27 15.500 13.800 22.500z" fill="#fafcff"/></svg><div><b data-i="s8t0">Нова заявка</b><span data-i="s8t1">Олена, букет півоній на 18:00</span></div></div>
     </div>
   </div>
   <div class="s8-e"><p data-i="s8e">Усе це вже входить у ціну.</p><a class="btn" href="#prices" data-i="s8c">Скільки коштує сайт</a></div>
 </div></section>
 
-<section class="sec" id="process">
-  <div class="wrap">
-    <div class="pr-head">
-      <div><div class="eyebrow"><b>06</b> / <span data-i="prEy">процес</span></div>
-      <h2 class="h2" data-i="prH">Від дзвінка до запуску — до 14 днів</h2></div>
-      <p data-i="prLead">Чотири кроки без хаосу. На кожному ви знаєте, що відбувається і що отримаєте далі.</p>
-    </div>
-    <div class="tl" id="tl">
-      <div class="tl-line"><i id="tlFill"></i></div>
-      <span class="pay-pin" style="left:13.5%" data-i="pin1">50% · старт</span>
-      <span class="pay-pin" style="left:63.5%" data-i="pin2">50% · перед запуском</span>
-      <div id="steps" style="display:contents"></div>
-    </div>
-    <div class="urg"><span class="bolt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span data-i="urg" data-html><b>Потрібно терміново?</b> Зробимо швидше — з доплатою за пріоритет. Строки обговоримо на дзвінку.</span></div>
-    <div class="urg" style="margin-top:14px"><span class="bolt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.7z"/></svg></span><span data-i="after" data-html><b>Після запуску я нікуди не пропадаю.</b> Залишаюсь на зв’язку: допоможу з правками, порадою чи новими блоками, коли бізнес росте.</span></div>
-
-    <div class="pay">
-      <div>
-        <div class="eyebrow"><b>50/50</b> / <span data-i="payEy">оплата</span></div>
-        <h3 data-i="payH">Працюємо за передоплатою 50/50</h3>
-        <p data-i="payP">Половина — щоб почати роботу, половина — коли сайт розроблено і він вам подобається. Так обидві сторони однаково зацікавлені довести проєкт до запуску.</p>
-        <div class="split">
-          <div class="split-bar"><div><span>50%</span><small data-i="sp1">передоплата</small></div><div><span>50%</span><small data-i="sp2">після розробки</small></div></div>
-          <div class="split-cap"><span data-i="sc1">→ стартуємо роботу</span><span data-i="sc2">→ запускаємо сайт</span></div>
-        </div>
-      </div>
-      <div class="why">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><b data-i="w1t">Ми в одній команді</b><span data-i="w1d">Передоплата — це спільне рішення. Ви залучені в процес, і ми рухаємось разом, а не «колись потім».</span></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg><b data-i="w2t">Час заброньовано під вас</b><span data-i="w2d">Ваш проєкт стоїть у графіку. Ми не беремо зайвого паралельно і тримаємо строки.</span></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><b data-i="w3t">Проєкт не зависне</b><span data-i="w3d">Обидві сторони зацікавлені дійти до запуску, а не зупинитись на півдорозі.</span></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b data-i="w4t">Решта — за результат</b><span data-i="w4d">Другі 50% ви платите тільки тоді, коли бачите готовий сайт і він вас влаштовує.</span></div>
-      </div>
-    </div>
+<section class="sec p9" id="process"><div class="wrap">
+  <h2 data-i="prH">Щонайбільше два тижні, <br>і сайт працює</h2>
+  <div class="p9-g" id="p9G">
+    <div class="p9-c c1"><div class="p9-d" aria-hidden="true"><i>1</i></div><h3 data-i="p900">Дзвінок</h3><p data-i="p901">Розбираємо ваш бізнес і цілі. Після дзвінка ви знаєте точну ціну.</p><em data-i="p902">Безкоштовно</em></div>
+    <div class="p9-c c2"><div class="p9-d" aria-hidden="true"><i>2</i><i>3</i><i>4</i></div><h3 data-i="p910">Прототип</h3><p data-i="p911">Показую, які блоки будуть на сайті й що в них сказано. Далі рухаємось тільки після вашого «так».</p><em data-i="p912">50% перед стартом</em></div>
+    <div class="p9-c c3"><div class="p9-d" aria-hidden="true"><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i></div><h3 data-i="p920">Дизайн і розробка</h3><p data-i="p921">Малюю, пишу тексти, збираю сайт і показую, що виходить. Правки вносимо по ходу, а не в останній день.</p></div>
+    <div class="p9-c c4"><div class="p9-d" aria-hidden="true"><i>13</i><i>14</i></div><h3 data-i="p930">Запуск</h3><p data-i="p931">Підключаю домен, перевіряю на різних пристроях і відкриваю сайт.</p><em data-i="p932">50%, коли сайт вам подобається</em></div>
   </div>
-</section>
+  <div class="p9-n"><div><b data-i="p9n0">Потрібно швидше?</b><p data-i="p9m0">Можна, з доплатою за терміновість. Строки обговоримо на дзвінку.</p></div><div><b data-i="p9n1">А після запуску?</b><p data-i="p9m1">Я лишаюсь на зв’язку: допоможу з правками, порадою чи новими блоками.</p></div></div>
+</div></section>
 
 <section class="sec" id="prices">
   <div class="wrap">
@@ -1093,7 +1089,7 @@ const T = {
       ["На телефоні все «їде»","Кнопки не натискаються, текст обрізаний, фото розтягнуті.","Ідеально на будь-якому екрані","Спершу верстаємо під мобільний — саме звідти приходить більшість клієнтів."],
       ["Немає довіри","Ні кейсів, ні відгуків, ні фото — сайту просто не вірять.","Блоки, що знімають сумніви","Кейси, відгуки, гарантії та відповіді на запитання ще до дзвінка."],
       ["Повільний і шаблонний","Конструктор вантажиться вічність і виглядає, як у всіх.","Чистий код — швидко і унікально","Жодних конструкторів: дизайн з нуля і сторінка, що відкривається миттєво."]],
-    sEy:"під ключ",sH:"Ви розповідаєте про бізнес.<br>Решту роблю я.",s8a0:"Дизайн",s8b0:"Малюю з нуля, під ваш бізнес і ваших людей.",s8a1:"Тексти",s8b1:"Пишу сам. Вам не треба нічого вигадувати.",s8a2:"Анімації",s8b2:"Сайт реагує на людину, тож його хочеться гортати.",s8a3:"Телефон",s8b3:"На малому екрані все так само зручно.",s8a4:"Запуск",s8b4:"Підключаю домен і хостинг. Заявки приходять вам у Telegram.",s8m:["Ласкаво просимо на сайт","Детальніше","Кава, по яку повертаються","Забронювати столик","чернетка","vash-biznes.com.ua"],s8t0:"Нова заявка",s8t1:"Олена, столик на двох о 19:00",s8e:"Усе це вже входить у ціну.",s8c:"Скільки коштує сайт",s8n0:"Еспресо",s8n1:"Лате",s8n2:"Круасан",s8g:"Зерно",sLead:"Не треба шукати дизайнера, копірайтера і програміста окремо. Все в одних руках: від першого слова до сайту, що працює на вашому домені.",
+    sEy:"під ключ",sH:"Ви розповідаєте про бізнес. <br>Решту роблю я.",s8a0:"Дизайн",s8b0:"Малюю з нуля, під ваш бізнес і ваших людей.",s8a1:"Тексти",s8b1:"Пишу сам. Вам не треба нічого вигадувати.",s8a2:"Анімації",s8b2:"Сайт реагує на людину, тож його хочеться гортати.",s8a3:"Адаптація",s8b3:"Зручно на телефоні, планшеті й комп’ютері.",s8a4:"Запуск",s8b4:"Підключаю домен і хостинг. Заявки приходять вам у Telegram.",s8m:["Ласкаво просимо на сайт","Детальніше","Букет, який запам’ятають","Замовити букет","чернетка","vash-biznes.com.ua"],s8t0:"Нова заявка",s8t1:"Олена, букет півоній на 18:00",s8e:"Усе це вже входить у ціну.",s8c:"Скільки коштує сайт",s8n0:"Півонії",s8n1:"Троянди",s8n2:"Тюльпани",s8g:"Пелюстка",sLead:"Не треба шукати дизайнера, копірайтера і програміста окремо. Все в одних руках: від першого слова до сайту, що працює на вашому домені.",
     s1t:"Дизайн з нуля",s1d:"Жодних шаблонів. Стиль, кольори і шрифти під ваш бренд і вашого клієнта.",s1b:"Кнопка",s1h:"// спробуйте інший стиль",s1n:"Наступний стиль →",
     s2t:"Тексти, що продають",s2d:"Пишемо самі. Говоримо мовою клієнта, а не загальними фразами.",s2w:"було",s2n:"стало",
     copy:[["Ми надаємо якісні послуги прибирання","Чиста квартира за 2 години. Без передоплати"],["Широкий асортимент страв","Борщ, як у бабусі, — за 15 хвилин"],["Індивідуальний підхід до кожного","Перша консультація — безкоштовно. Запис на завтра"]],
@@ -1111,7 +1107,7 @@ const T = {
       {key:"vice-city",url:"smolii.pages.dev/vice-city/",tag:"фан-концепт",name:"Vice City",lead:"Сайт, у який хочеться грати",sol:"Обираєте персонажа, тягнете мапу, берете місію. Про гру розповідає не текст, а сам світ гри.",code:"&lt;map city=<i>\"Vice City\"</i>&gt;\n  &lt;player&gt;Джейсон&lt;/player&gt;\n  &lt;mission&gt;Перший вечір&lt;/mission&gt;\n&lt;/map&gt;"},
       {key:"brandchef",url:"brandchef.netlify.app",tag:"ресторани",name:"Бренд-шеф",lead:"Послуги вибирають, як страви в меню",sol:"Натискаєте на послугу, пляшка соусу влучає в ціль, і чек збирається сам. Лишається додати його до заявки.",code:"&lt;order&gt;\n  &lt;item&gt;Бізнес-план&lt;/item&gt;\n  &lt;item&gt;Меню&lt;/item&gt;\n  &lt;button&gt;До заявки&lt;/button&gt;\n&lt;/order&gt;"},
       {key:"emal",url:"emal-smolii.netlify.app",tag:"стоматологія",name:"Емаль",lead:"Візит до стоматолога, розписаний по хвилинах",sol:"Найбільше лякає невідоме. Тому ще до запису видно, що буде на кожній хвилині й скільки це коштує.",code:"&lt;visit&gt;\n  &lt;min n=<i>\"0\"</i>&gt;Зустріч&lt;/min&gt;\n  &lt;min n=<i>\"5\"</i>&gt;Огляд&lt;/min&gt;\n  &lt;min n=<i>\"10\"</i>&gt;План і ціна&lt;/min&gt;\n&lt;/visit&gt;"}],
-    prEy:"процес",prH:"Від дзвінка до запуску — до 14 днів",prLead:"Чотири кроки без хаосу. На кожному ви знаєте, що відбувається і що отримаєте далі.",
+    prEy:"процес",prH:"Щонайбільше два тижні, <br>і сайт працює",p900:"Дзвінок",p901:"Розбираємо ваш бізнес і цілі. Після дзвінка ви знаєте точну ціну.",p902:"Безкоштовно",p910:"Прототип",p911:"Показую, які блоки будуть на сайті й що в них сказано. Далі рухаємось тільки після вашого «так».",p912:"50% перед стартом",p920:"Дизайн і розробка",p921:"Малюю, пишу тексти, збираю сайт і показую, що виходить. Правки вносимо по ходу, а не в останній день.",p930:"Запуск",p931:"Підключаю домен, перевіряю на різних пристроях і відкриваю сайт.",p932:"50%, коли сайт вам подобається",p9n0:"Потрібно швидше?",p9m0:"Можна, з доплатою за терміновість. Строки обговоримо на дзвінку.",p9n1:"А після запуску?",p9m1:"Я лишаюсь на зв’язку: допоможу з правками, порадою чи новими блоками.",prLead:"Чотири кроки без хаосу. На кожному ви знаєте, що відбувається і що отримаєте далі.",
     after:"<b>Після запуску я нікуди не пропадаю.</b> Залишаюсь на зв’язку: допоможу з правками, порадою чи новими блоками, коли бізнес росте.",pin1:"50% · старт",pin2:"50% · перед запуском",urg:"<b>Потрібно терміново?</b> Зробимо швидше — з доплатою за пріоритет. Строки обговоримо на дзвінку.",
     payEy:"оплата",payH:"Працюємо за передоплатою 50/50",payP:"Половина — щоб почати роботу, половина — коли сайт розроблено і він вам подобається. Так обидві сторони однаково зацікавлені довести проєкт до запуску.",
     sp1:"передоплата",sp2:"після розробки",sc1:"→ стартуємо роботу",sc2:"→ запускаємо сайт",
@@ -1194,7 +1190,7 @@ const T = {
       ["Everything breaks on mobile","Buttons don’t work, text is cut off, photos are stretched.","Perfect on any screen","Mobile-first layout — that’s where most of your clients come from."],
       ["Nothing builds trust","No cases, no reviews, no photos — people just don’t believe it.","Blocks that remove doubt","Cases, reviews, guarantees and answers before the first call."],
       ["Slow and generic","A site builder that loads forever and looks like everyone else’s.","Clean code — fast and unique","No builders: custom design and a page that opens instantly."]],
-    sEy:"turnkey",sH:"You tell me about your business.<br>I do the rest.",s8a0:"Design",s8b0:"Drawn from scratch for your business and your people.",s8a1:"Copy",s8b1:"I write it. You don’t have to invent anything.",s8a2:"Animation",s8b2:"The site responds to people, so they keep scrolling.",s8a3:"Phone",s8b3:"Just as easy to use on a small screen.",s8a4:"Launch",s8b4:"I connect the domain and hosting. Enquiries land in your Telegram.",s8m:["Welcome to our website","Read more","Coffee worth coming back for","Book a table","draft","your-business.com"],s8t0:"New enquiry",s8t1:"Olena, table for two at 7 pm",s8e:"All of this is already in the price.",s8c:"See prices",s8n0:"Espresso",s8n1:"Latte",s8n2:"Croissant",s8g:"Zerno",sLead:"No need to hire a designer, copywriter and developer separately. Everything in one place: from the first word to a site running on your domain.",
+    sEy:"turnkey",sH:"You tell me about your business. <br>I do the rest.",s8a0:"Design",s8b0:"Drawn from scratch for your business and your people.",s8a1:"Copy",s8b1:"I write it. You don’t have to invent anything.",s8a2:"Animation",s8b2:"The site responds to people, so they keep scrolling.",s8a3:"Every device",s8b3:"Easy to use on a phone, tablet and computer.",s8a4:"Launch",s8b4:"I connect the domain and hosting. Enquiries land in your Telegram.",s8m:["Welcome to our website","Read more","Flowers they’ll remember","Order a bouquet","draft","your-business.com"],s8t0:"New enquiry",s8t1:"Olena, peonies for 6 pm",s8e:"All of this is already in the price.",s8c:"See prices",s8n0:"Peonies",s8n1:"Roses",s8n2:"Tulips",s8g:"Petal",sLead:"No need to hire a designer, copywriter and developer separately. Everything in one place: from the first word to a site running on your domain.",
     s1t:"Design from scratch",s1d:"No templates. Style, colours and fonts built around your brand and your client.",s1b:"Button",s1h:"// try another style",s1n:"Next style →",
     s2t:"Copy that sells",s2d:"We write it ourselves — in your client’s words, not generic phrases.",s2w:"before",s2n:"after",
     copy:[["We provide high-quality cleaning services","A spotless flat in 2 hours. No prepayment"],["A wide range of dishes","Borscht like grandma’s — in 15 minutes"],["An individual approach to everyone","First consultation free. Book for tomorrow"]],
@@ -1212,7 +1208,7 @@ const T = {
       {key:"vice-city",url:"smolii.pages.dev/vice-city/",tag:"fan concept",name:"Vice City",lead:"A site you want to play",sol:"Pick a character, drag the map, take a mission. The game’s own world tells the story, not the text.",code:"&lt;map city=<i>\"Vice City\"</i>&gt;\n  &lt;player&gt;Jason&lt;/player&gt;\n  &lt;mission&gt;First night&lt;/mission&gt;\n&lt;/map&gt;"},
       {key:"brandchef",url:"brandchef.netlify.app",tag:"restaurants",name:"Brand Chef",lead:"Services picked like dishes from a menu",sol:"Tap a service, the sauce bottle hits the target and the bill adds itself up. All that’s left is to attach it to the request.",code:"&lt;order&gt;\n  &lt;item&gt;Business plan&lt;/item&gt;\n  &lt;item&gt;Menu&lt;/item&gt;\n  &lt;button&gt;Add to request&lt;/button&gt;\n&lt;/order&gt;"},
       {key:"emal",url:"emal-smolii.netlify.app",tag:"dentistry",name:"Emal",lead:"A dental visit, planned minute by minute",sol:"The unknown is the scariest part. So before booking you can see what happens each minute and what it costs.",code:"&lt;visit&gt;\n  &lt;min n=<i>\"0\"</i>&gt;Welcome&lt;/min&gt;\n  &lt;min n=<i>\"5\"</i>&gt;Check-up&lt;/min&gt;\n  &lt;min n=<i>\"10\"</i>&gt;Plan and price&lt;/min&gt;\n&lt;/visit&gt;"}],
-    prEy:"process",prH:"From call to launch — in up to 14 days",prLead:"Four steps, no chaos. At each one you know what’s happening and what you get next.",
+    prEy:"process",prH:"Two weeks at most, <br>and your site is live",p900:"Call",p901:"We go through your business and goals. After the call you know the exact price.",p902:"Free",p910:"Prototype",p911:"I show which blocks the site will have and what they say. We move on only after your “yes”.",p912:"50% before the start",p920:"Design and build",p921:"I draw, write, build the site and show you progress. Changes happen along the way, not on the last day.",p930:"Launch",p931:"I connect the domain, test on different devices and open the site.",p932:"50% once you like the site",p9n0:"Need it faster?",p9m0:"Possible, with a rush fee. We’ll agree the dates on the call.",p9n1:"And after launch?",p9m1:"I stay in touch: I’ll help with edits, advice or new blocks.",prLead:"Four steps, no chaos. At each one you know what’s happening and what you get next.",
     after:"<b>I don’t disappear after launch.</b> I stay in touch: help with edits, advice or new blocks as your business grows.",pin1:"50% · start",pin2:"50% · before launch",urg:"<b>In a hurry?</b> We can go faster — with a priority fee. We’ll agree the timeline on a call.",
     payEy:"payment",payH:"We work on a 50/50 prepayment",payP:"Half to start the work, half once the site is built and you’re happy with it. That way both sides are equally invested in reaching launch.",
     sp1:"prepayment",sp2:"after development",sc1:"→ work starts",sc2:"→ site goes live",
@@ -1301,7 +1297,7 @@ function applyLang(){
     if(el.hasAttribute("data-html") || /<br>/.test(v)) el.innerHTML = v; else el.textContent = v;
   });
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on", b.dataset.l===lang));
-  h6Lang(); s8Set(); renderWorks(); renderSteps(); renderPricing(); renderAbout(); renderFaq(); setTimeout(fitAbout,50); renderBrief();
+  h6Lang(); s8Set(); renderWorks(); renderPricing(); renderAbout(); renderFaq(); setTimeout(fitAbout,50); renderBrief();
 }
 
 /* ---------- перший екран: панорама робіт ---------- */
@@ -1337,7 +1333,7 @@ const sleep = ms => new Promise(r=>setTimeout(r,ms));
 let s8Set=()=>{};
 (function(){
   const S=$("#services"), F=$("#s8F"), B=[...document.querySelectorAll("#s8L button")], H=$("#s8H"), E=$("#s8E"), U=$("#s8U"), Tg=$("#s8T");
-  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches, D=[4200,5600,5200,4600,6500];
+  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches, D=[4200,5600,5200,6200,6500];
   let cur=0, auto=!calm, seen=false, vis=false, tm=0, run=0;
   async function type(a,b){ const my=++run; if(calm){ H.textContent=b; return; } H.classList.add("ty"); H.textContent=a; await sleep(500);
     for(let i=a.length;i>=0;i-=2){ if(my!==run) return; H.textContent=a.slice(0,i); await sleep(22); }
@@ -1345,7 +1341,7 @@ let s8Set=()=>{};
   function set(i,quiet){ const m=T[lang].s8m; cur=i; clearTimeout(tm); run++; H.classList.remove("ty");
     B.forEach((b,k)=>{ b.classList.toggle("on",k===i); b.setAttribute("aria-pressed",k===i); });
     S.classList.toggle("run",auto&&vis); S.style.setProperty("--d",D[i]+"ms");
-    F.classList.toggle("mv",i>=2); F.classList.toggle("ph",i===3); F.classList.toggle("lv",i===4); Tg.classList.toggle("on",i===4);
+    F.classList.toggle("mv",i>=2); F.classList.remove("tb"); const ph=i===3&&(quiet||calm); F.classList.toggle("ph",ph); if(i===3&&!ph){ F.classList.add("tb"); const my=run; setTimeout(()=>{ if(my===run){ F.classList.remove("tb"); F.classList.add("ph"); } },1900); } F.classList.toggle("lv",i===4); Tg.classList.toggle("on",i===4);
     U.textContent=i===4?m[5]:m[4]; H.textContent=i<1?m[0]:m[2]; E.textContent=i<1?m[1]:m[3];
     if(!quiet&&i===0&&!calm){ F.classList.add("wire"); const my=run; setTimeout(()=>{ if(my===run) F.classList.remove("wire"); },1300); } else F.classList.remove("wire");
     if(!quiet&&i===1){ E.textContent=m[1]; type(m[0],m[2]); }
@@ -1367,17 +1363,12 @@ function renderWorks(){ const t=T[lang]; if(wIo) wIo.disconnect();
   document.querySelectorAll(".w7-p").forEach(e=>wIo.observe(e));
 }
 
-/* ---------- 05 process ---------- */
-function renderSteps(){ const t=T[lang];
-  $("#steps").innerHTML=t.steps.map((x,i)=>`<div class="st" data-st="${i}"><div class="dot">0${i+1}</div><div class="day">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><div class="got">${x[3]}</div></div>`).join("");
-  onScrollTl(); }
-function onScrollTl(){ const tl=$("#tl"); if(!tl) return;
-  const r=tl.getBoundingClientRect(), start=innerHeight*0.75, prog=Math.min(1,Math.max(0,(start-r.top)/(r.height*0.9+innerHeight*0.15)));
-  $("#tlFill").style.width=(prog*100)+"%";
-  document.querySelectorAll("#steps .st").forEach((el,i)=>{ const lineMode=getComputedStyle($(".tl-line")).display!=="none";
-    const on = lineMode ? prog >= i/4 + 0.02 : el.getBoundingClientRect().top < innerHeight*0.8;
-    el.classList.toggle("on", on); }); }
-addEventListener("scroll", onScrollTl, {passive:true}); addEventListener("resize", onScrollTl);
+/* ---------- процес: календар на 14 днів заповнюється під час гортання ---------- */
+(function(){ const G=$("#p9G"), I=[...G.querySelectorAll(".p9-d i")], calm=matchMedia("(prefers-reduced-motion:reduce)").matches; let last=-1, q=0;
+  function step(){ q=0; let n=14; if(!calm){ const r=G.getBoundingClientRect(), m=innerWidth<=900, a=innerHeight*(m?.8:.78), z=m?r.height*.98:innerHeight*.28+r.height*.5; n=Math.max(0,Math.min(14,Math.ceil((a-r.top)/z*14))); }
+    if(n===last) return; last=n; I.forEach((e,i)=>{ e.classList.toggle("on",i<n); e.classList.toggle("now",i===n-1&&n<14); }); }
+  const go=()=>{ if(!q) q=requestAnimationFrame(step); }; addEventListener("scroll",go,{passive:true}); addEventListener("resize",go); step();
+})();
 
 /* ---------- 06 pricing ---------- */
 /* ЗМІНИТИ ЦІНИ ТУТ (гривні). urgent — націнка за терміновість у відсотках */
@@ -1466,8 +1457,8 @@ function fitAbout(){ const v=document.querySelector(".ab-vis"); if(!v) return; v
 addEventListener("resize",fitAbout); addEventListener("load",fitAbout); setTimeout(fitAbout,300);
 
 /* popup mock: builds a first screen for different niches */
-const PM={uk:[["kavarnia-zerno.com","Зерно","Кава, заради якої прокидаються","Замовити",'#b0612a'],["olena-coach.com","Olena","Знайди свій шлях за 8 сесій","Записатися",'#6a55ff'],["woody-toys.com","Woody","Іграшки, що живуть поколіннями","До каталогу",'#14a874']],
-          en:[["zerno-coffee.com","Zerno","Coffee worth waking up for","Order now",'#b0612a'],["olena-coach.com","Olena","Find your path in 8 sessions","Book now",'#6a55ff'],["woody-toys.com","Woody","Toys that last generations","Shop now",'#14a874']]};
+const PM={uk:[["kvity-peliustka.com","Пелюстка","Букети, які запам’ятають","Замовити",'#b0612a'],["olena-coach.com","Olena","Знайди свій шлях за 8 сесій","Записатися",'#6a55ff'],["woody-toys.com","Woody","Іграшки, що живуть поколіннями","До каталогу",'#14a874']],
+          en:[["petal-flowers.com","Petal","Flowers they’ll remember","Order now",'#b0612a'],["olena-coach.com","Olena","Find your path in 8 sessions","Book now",'#6a55ff'],["woody-toys.com","Woody","Toys that last generations","Shop now",'#14a874']]};
 let pmRun=0;
 async function pmPlay(){ const my=++pmRun; let k=0;
   while(my===pmRun && $("#pop").classList.contains("open")){
