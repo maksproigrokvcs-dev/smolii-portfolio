@@ -182,11 +182,6 @@ nav{display:flex;align-items:center;justify-content:space-between;height:84px}
 .c11-f{margin:clamp(24px,2.6vw,36px) auto 0;max-width:46em;text-align:center;font-size:17px;line-height:1.5;color:var(--muted);text-wrap:balance}.c11-f b{color:var(--text)}
 @media (max-width:900px){.c11-m{border-radius:26px}.c11-r{grid-template-columns:minmax(0,1fr) auto;gap:14px 16px;padding:24px 20px}.c11-r>div:first-child{grid-column:1/-1}.c11-i{grid-template-columns:1fr;padding:24px 20px}.c11-i b{max-width:none}.c11-i li{font-size:15px;padding:9px 13px}.c11-b{padding:15px 20px}}
 
-/* ===== про мене ===== */
-.m12{background:#2b4bff;color:#f5f8ff;padding:clamp(88px,11vw,168px) 0}
-.m12 p{max-width:21em;margin:0 auto;font-size:clamp(27px,3.9vw,58px);font-weight:700;line-height:1.2;letter-spacing:-.035em;text-align:center;text-wrap:pretty}
-.m12 p span{opacity:.34;transition:opacity .4s}.m12 p span.on{opacity:1}
-.m12-s{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:clamp(36px,4.4vw,60px)}.m12-s a{padding:14px 22px;border-radius:100px;border:2px solid #8fa1ff;font-weight:700;font-size:16px;transition:.2s}.m12-s a:hover{background:#f5f8ff;border-color:#f5f8ff;color:#2b4bff}.m12-s a:focus-visible{outline:3px solid #f5f8ff;outline-offset:3px}
 /* ===== відгуки ===== */
 .r12{padding:clamp(72px,8vw,112px) 0 0}.r12 h2,.q12 h2,.f12 h2{font-size:clamp(36px,5.2vw,76px);font-weight:800;line-height:1.02;letter-spacing:-.045em;text-align:center;text-wrap:balance}
 .rvw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:clamp(32px,4vw,56px)}.rvw{border-radius:28px;padding:28px;background:#fafcff;display:flex;flex-direction:column;gap:22px}.rvw blockquote{font-size:19px;line-height:1.5}.rvw .who{margin-top:auto;display:flex;flex-direction:column;gap:3px}.rvw .who b{font-size:17px}.rvw .who span{font-size:15px;color:var(--muted)}.rvw .who a{font-size:15px;color:var(--acc);font-weight:600}
@@ -214,7 +209,7 @@ footer{position:relative;z-index:1;background:#b9c8ff;overflow:hidden}
 .w12{display:flex;justify-content:center;align-items:flex-end;margin-top:clamp(28px,4vw,56px);font-weight:800;font-size:23.6vw;line-height:.74;letter-spacing:-.045em;user-select:none}.w12 i{width:.13em;height:.71em;margin:0 0 .015em .09em;background:var(--acc);animation:blink 1s steps(1) infinite}
 .promo-bar{position:relative;z-index:4;display:block;background:var(--acc);color:#f5f8ff;font-weight:600;font-size:15px;line-height:1.35;text-align:center;padding:11px 16px}
 @media (max-width:600px){.f12-2{grid-template-columns:1fr}.f12-c{border-radius:26px}.f12-b{flex-direction:column;align-items:stretch;text-align:center;gap:18px}.f12-b .btn{justify-content:center}.q12 details p{padding-right:0;font-size:17px}.t12{flex-direction:column;align-items:flex-start}}
-@media (prefers-reduced-motion:reduce){.w12 i{animation:none}.m12 p span{opacity:1;transition:none}}
+@media (prefers-reduced-motion:reduce){.w12 i{animation:none}}
 </style>
 </head>
 <body>
@@ -222,7 +217,7 @@ footer{position:relative;z-index:1;background:#b9c8ff;overflow:hidden}
   <nav>
     <a href="#" class="logo">SMOLII<span class="cur"></span></a>
     <div class="links">
-      <a href="#works" data-i="nWorks">Роботи</a><a href="#services" data-i="nServices">Послуги</a><a href="#process" data-i="nProcess">Процес</a><a href="#prices" data-i="nPrices">Ціни</a><a href="#about" data-i="nAbout">Про мене</a>
+      <a href="#works" data-i="nWorks">Роботи</a><a href="#services" data-i="nServices">Послуги</a><a href="#process" data-i="nProcess">Процес</a><a href="#prices" data-i="nPrices">Ціни</a>
     </div>
     <div class="nav-r">
       <div class="lang"><button data-l="uk" class="on">UA</button><button data-l="en">EN</button></div>
@@ -281,8 +276,6 @@ footer{position:relative;z-index:1;background:#b9c8ff;overflow:hidden}
   <p class="c11-f" data-i="fop"><b>Хочете приймати оплату на сайті?</b> Підключу. В Україні для цього потрібен ФОП, тож знадобиться ваш ФОП і рахунок.</p>
 </div></section>
 
-<section class="sec m12" id="about"><div class="wrap"><p id="m12">Привіт, я Максим. Понад три роки роблю сайти сам: дизайн, тексти й код. Ви пишете напряму тому, хто робить, тож нічого не губиться по дорозі. Поза роботою граю у відеоігри, і звідси моя любов до сайтів, де є що натиснути.</p><div class="m12-s"><a href="https://t.me/We1nel" target="_blank" rel="noopener">Telegram</a><a href="https://www.instagram.com/maxym_web/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.com/@maxym_web" target="_blank" rel="noopener">Threads</a></div></div></section>
-
 <section class="sec q12" id="faq"><div class="wrap"><h2 data-i="q12h">Що ще питають</h2><div class="q12-l" id="q12"></div></div></section>
 
 <section class="sec f12" id="contact"><div class="wrap">
@@ -308,7 +301,6 @@ const T = {
     nServices:"Послуги",
     nProcess:"Процес",
     nPrices:"Ціни",
-    nAbout:"Про мене",
     badge:"Беру нові проєкти",
     hl0:"Роблю сайти, які",
     hl1:"хочеться роздивлятись",
@@ -383,7 +375,6 @@ const T = {
     from:"від",
     c11b:"Обговорити",
     c11l:["Дизайн з нуля","Тексти","Анімації","Адаптація","Підключення домену й хостингу","Заявки в Telegram","2 місяці підтримки"],
-    m12:"Привіт, я Максим. Понад три роки роблю сайти сам: дизайн, тексти й код. Ви пишете напряму тому, хто робить, тож нічого не губиться по дорозі. Поза роботою граю у відеоігри, і звідси моя любов до сайтів, де є що натиснути.",
     faq:[["Скільки коштує сайт?","Лендинг <b>від 300$</b>, інтернет-магазин <b>від 400$</b>, бізнес-сайт на кілька сторінок <b>від 500$</b>. Точну ціну називаю, щойно розберемо вашу задачу, і потім вона не змінюється."],["Що потрібно від мене?","Розповісти про бізнес, письмово чи голосом, як вам зручно, і відповісти на кілька запитань. Є логотип, фото чи кольори бренду? Надішліть. Решта на мені."],["Як відбувається оплата?","<b>50% перед стартом</b> і <b>50%, коли сайт готовий</b> і вам подобається. Після цього запускаю."],["Чи можна вносити правки?","Так. Спершу погоджуємо прототип, потім я показую, що виходить. Правки вносимо по ходу, а не в останній день."],["Чи можна приймати оплату на сайті?","Так. В Україні онлайн-оплату підключають <b>тільки на ФОП</b>, тож знадобиться ваш ФОП і рахунок."],["Чому не Tilda чи Wix?","Сайт на чистому коді швидше відкривається, не схожий на шаблон і не прив’язаний до платформи. Він повністю ваш."],["Ви працюєте з іншими країнами?","Так, працюю онлайн, де б ви не були. Сайт можна зробити кількома мовами."],["Що буде після запуску?","<b>Два місяці підтримки безкоштовно.</b> Ви отримуєте сайт і всі доступи, а я лишаюсь на зв’язку: щось підправлю, підкажу, відповім. Далі домовимось, як вам зручно."]],
     f12np:"Ім’я",
     f12cp:"@username або +380…",
@@ -398,7 +389,6 @@ const T = {
     nServices:"Services",
     nProcess:"Process",
     nPrices:"Pricing",
-    nAbout:"About",
     badge:"Taking new projects",
     hl0:"I build websites",
     hl1:"people want to explore",
@@ -473,7 +463,6 @@ const T = {
     from:"from",
     c11b:"Discuss",
     c11l:["Custom design","Copy","Animation","Every device","Domain and hosting setup","Enquiries to Telegram","2 months of support"],
-    m12:"Hi, I’m Maxym. For over three years I’ve been building websites myself: design, copy and code. You write straight to the person doing the work, so nothing gets lost along the way. Outside work I play video games, and that’s where my love for sites with something to click comes from.",
     faq:[["How much does a site cost?","A landing page is <b>from 300$</b>, an online store <b>from 400$</b>, a business site with several pages <b>from 500$</b>. I give the exact price as soon as we’ve gone through your task, and it doesn’t change after that."],["What do you need from me?","Tell me about your business, in writing or by voice, and answer a few questions. Got a logo, photos or brand colours? Send them. The rest is on me."],["How does payment work?","<b>50% before the start</b> and <b>50% when the site is ready</b> and you like it. Then I launch it."],["Can I ask for changes?","Yes. First we agree on the prototype, then I show you progress. Changes happen along the way, not on the last day."],["Can the site take payments?","Yes. In Ukraine online payments only work through a <b>registered sole proprietor (FOP)</b>, so you’ll need your own FOP and bank account."],["Why not Tilda or Wix?","A hand-coded site opens faster, doesn’t look like a template and isn’t tied to a platform. It’s fully yours."],["Do you work with other countries?","Yes, I work online wherever you are. The site can be made in several languages."],["What happens after launch?","<b>Two months of support, free.</b> You get the site and all the access, and I stay around to tweak, advise and answer. After that we’ll agree on what suits you."]],
     f12np:"Name",
     f12cp:"@username or +380…",
@@ -493,7 +482,7 @@ function applyLang(){
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i]").forEach(el=>{ const v = T[lang][el.dataset.i]; if(v==null) return; if(el.hasAttribute("data-html") || /<\w/.test(v)) el.innerHTML = v; else el.textContent = v; });
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on", b.dataset.l===lang));
-  h6Lang(); s8Set(); renderWorks(); renderPricing(); renderAbout(); renderFaq(); renderBrief();
+  h6Lang(); s8Set(); renderWorks(); renderPricing(); renderFaq(); renderBrief();
 }
 
 /* ---------- перший екран: панорама робіт ---------- */
@@ -573,15 +562,6 @@ const fmtU = n => Math.round(n).toLocaleString("uk-UA").replace(/,/g," ");
 function renderPricing(){ const t=T[lang];
   $("#plans").innerHTML=t.c11r.map(r=>`<a class="c11-r" href="#contact" data-go data-type="${r[0]}"><div><h3>${r[1]}</h3><p>${r[2]}</p></div><div class="c11-p"><small>${t.from}</small> ${fmtU(PRICE.plans[r[0]])}$</div><span class="c11-b">${t.c11b}</span></a>`).join("");
   $("#c11L").innerHTML=t.c11l.map(x=>`<li>${x}</li>`).join(""); }
-
-/* ---------- про мене: слова загораються під час гортання ---------- */
-let m12Step=()=>{};
-function renderAbout(){ $("#m12").innerHTML=T[lang].m12.split(" ").map(w=>`<span>${w}</span>`).join(" "); m12Step(true); }
-(function(){ let q=0,last=-1; const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  m12Step=f=>{ q=0; const b=$("#m12"), I=b.children, r=b.getBoundingClientRect(), a=innerHeight*.86, z=innerHeight*.36+r.height*.5, n=calm?I.length:Math.max(0,Math.min(I.length,Math.round((a-r.top)/z*I.length)));
-    if(n===last&&f!==true) return; last=n; for(let i=0;i<I.length;i++) I[i].classList.toggle("on",i<n); };
-  const go=()=>{ if(!q) q=requestAnimationFrame(m12Step); }; addEventListener("scroll",go,{passive:true}); addEventListener("resize",go);
-})();
 
 /* ---------- питання ---------- */
 function renderFaq(){ $("#q12").innerHTML=T[lang].faq.map((q,i)=>`<details${i?"":" open"}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join(""); }
