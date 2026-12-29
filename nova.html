@@ -131,11 +131,11 @@ html{--g1:#f1f4f9;--g2:#e6ecf8;--g3:#b9c8ff;transition:--g1 .35s,--g2 .35s,--g3 
 .o7-n svg{position:relative;width:48%;height:48%;fill:none;stroke:#d9e1ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
 .o7-n b{position:relative;font-size:26px;font-weight:800;color:#d9e1ff}
 .o7-n span{position:absolute;top:calc(100% + 11px);left:50%;translate:-50%;white-space:nowrap;font-size:16px;line-height:1.2;font-weight:700;color:#f5f8ff;background:#10172b;border-radius:100px;padding:4px 11px}
-.o7-n.on i{background:#2b4bff;border-color:#f5f8ff;box-shadow:0 0 0 8px #10172bcc,0 0 44px 6px #2b4bff}.o7-n.on svg{stroke:#f5f8ff}
+.o7-n.bk span{left:calc(100% + 14px);top:50%;translate:0 -50%;font-size:calc(16px/var(--k,1))}.o7-n.on i{background:#2b4bff;border-color:#f5f8ff;box-shadow:0 0 0 8px #10172bcc,0 0 44px 6px #2b4bff}.o7-n.on svg{stroke:#f5f8ff}
 @media (hover:hover){.o7-n:hover:not(.on) i{background:#2a3866}}
 .o7-e{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 28px;margin-top:clamp(28px,4.4svh,48px);text-align:center}.o7-e b{font-size:clamp(24px,2.3vw,32px);font-weight:800;letter-spacing:-.03em}.o7-e .btn{padding:17px 28px;font-size:16px;background:#2b4bff;color:#f5f8ff}
 .o7-i{position:absolute;z-index:4;left:calc(50% + var(--w)*.27);bottom:4px;display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;line-height:1.2;color:#10172b;background:#d9e1ff;border-radius:100px;padding:9px 16px;white-space:nowrap;pointer-events:none;transition:opacity .35s}.o7-i::before{content:"";width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310172b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500'/%3E%3C/svg%3E") center/contain no-repeat}.o7-i[hidden]{display:none}.o7-i.off{opacity:0}
-@media (max-width:900px){.o7-i{left:50%;bottom:auto;top:calc(var(--h) - 46px);translate:-50%;font-size:15px}.o7-p{border-radius:32px;padding:40px 0}.o7-g{grid-template-columns:minmax(0,1fr);gap:22px}.o7-s{order:-1}.o7-t{text-align:center;min-height:var(--th,0)}.o7-t h3{margin:8px auto 10px;font-size:clamp(26px,6.8vw,38px)}.o7-t p{font-size:17px;max-width:32em;margin:0 auto}.o7-t a{margin-top:18px}.o7-f{border-radius:16px}.o7-n i{box-shadow:0 0 0 5px #10172bcc}.o7-n span{top:calc(100% + 6px);font-size:15px;padding:2px 8px}}
+@media (max-width:900px){.o7-i{left:50%;bottom:auto;top:calc(var(--h) - 46px);translate:-50%;font-size:15px}.o7-p{border-radius:32px;padding:40px 0}.o7-g{grid-template-columns:minmax(0,1fr);gap:22px}.o7-s{order:-1}.o7-t{text-align:center;min-height:var(--th,0)}.o7-t h3{margin:8px auto 10px;font-size:clamp(26px,6.8vw,38px)}.o7-t p{font-size:17px;max-width:32em;margin:0 auto}.o7-t a{margin-top:18px}.o7-f{border-radius:16px}.o7-n i{box-shadow:0 0 0 5px #10172bcc}.o7-n span{top:calc(100% + 6px);font-size:15px;padding:2px 8px}.o7-n.bk span{left:calc(100% + 10px);font-size:calc(15px/var(--k,1))}}
 @media (max-width:430px){.h6 .ctas .btn{font-size:14.5px;padding-left:6px;padding-right:6px}}@media (max-width:374px){.h6 .ctas .btn{font-size:13.5px;letter-spacing:-.01em}}
 @media (prefers-reduced-motion:reduce){.o7-t{transition:none}}
 
@@ -193,26 +193,24 @@ html{--g1:#f1f4f9;--g2:#e6ecf8;--g3:#b9c8ff;transition:--g1 .35s,--g2 .35s,--g3 
 .v8-n{display:none}.v8-r{margin-top:18px}.v8-e{flex-direction:column;text-align:center;gap:18px;margin-top:14px}.v8-e p{min-height:92px;font-size:18px}.v8-e p b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}}
 @media (prefers-reduced-motion:reduce){.lv .fw .sw,.v8-r.hi input::-webkit-slider-thumb{animation:none}}
 
-/* ===== четвертий екран: два тижні календарем ===== */
-.p9{--text:#10172b;--muted:#46506a;--acc:#2b4bff;padding:clamp(40px,5vw,72px) 0 clamp(80px,9vw,128px);background:#edf1f7;color:var(--text)}
-.p9 h2{font-size:clamp(36px,5.2vw,76px);font-weight:800;line-height:1.02;letter-spacing:-.045em;text-align:center;text-wrap:balance;margin:0 auto clamp(32px,4vw,56px)}
-.p9-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
-.p9-c{display:flex;flex-direction:column;min-height:300px;padding:clamp(16px,1.6vw,24px);border-radius:28px;background:var(--b);color:var(--t)}
-.p9-d{display:flex;gap:6px;margin-bottom:auto;padding-bottom:28px}
-.p9-d i{flex:1;max-width:64px;aspect-ratio:1;display:grid;place-items:center;border-radius:14px;font-style:normal;font-weight:700;font-size:clamp(15px,1.4vw,20px);box-shadow:inset 0 0 0 2px var(--l);transition:background .35s,color .35s,transform .35s,box-shadow .35s}
-.p9-d i.on{background:var(--f);color:var(--ft);box-shadow:none}.p9-d i.now{transform:scale(1.08)}
-.p9-c h3{font-size:clamp(23px,2.1vw,31px);font-weight:800;letter-spacing:-.035em;line-height:1.08}
-.p9-c p{margin-top:9px;font-size:17px;line-height:1.42;max-width:27em;text-wrap:pretty}
-.p9-c em{align-self:flex-start;font-style:normal;font-weight:700;font-size:15px;line-height:1.25;padding:8px 13px;border-radius:12px;background:var(--p);color:var(--pt);margin-top:16px}
-.c1{grid-column:span 2;--b:#fafcff;--t:#10172b;--l:#c3cce0;--f:#10172b;--ft:#f5f8ff;--p:#dfe6fb;--pt:#10172b}
-.c2{grid-column:span 5;--b:#bccaff;--t:#10172b;--l:#8b9fe8;--f:#10172b;--ft:#f5f8ff;--p:#10172b;--pt:#f5f8ff}
-.c3{grid-column:span 4;--b:#2b4bff;--t:#f5f8ff;--l:#7e92ff;--f:#f5f8ff;--ft:#2b4bff}
-.c4{grid-column:span 3;--b:#10172b;--t:#f0f4ff;--l:#46506a;--f:#5fe39a;--ft:#10172b;--p:#f5f8ff;--pt:#10172b}
-.p9-f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:14px;padding:clamp(22px,2.4vw,36px) clamp(16px,1.6vw,24px);border-radius:28px;background:#5fe39a;color:#10172b}.p9-f>b{font-size:clamp(38px,5vw,72px);font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap}.p9-f h3{font-size:clamp(23px,2.1vw,31px);font-weight:800;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}.p9-f p{margin-top:8px;font-size:17px;line-height:1.42;text-wrap:pretty}
-.p9-u{margin-top:clamp(24px,2.6vw,36px);text-align:center;font-size:17px;line-height:1.45;color:var(--muted);text-wrap:balance}.p9-u b{color:var(--text)}
-@media (max-width:900px){.p9-g{grid-template-columns:1fr;gap:12px}.p9-c{grid-column:auto;min-height:0;border-radius:24px;padding:20px}.p9-d{padding-bottom:20px}.p9-d i{max-width:44px;border-radius:12px;font-size:16px}.c3 .p9-d i{max-width:none}.p9-f{grid-template-columns:1fr;gap:12px;margin-top:12px;border-radius:24px;padding:22px 20px}}
-@media (prefers-reduced-motion:reduce){.p9-d i{transition:none}}
-@media (max-width:560px){.p9 h2 br{display:none}}
+/* ===== четвертий екран: доріжка на 14 днів ===== */
+.r9{background:#edf1f7;color:#f5f8ff}
+.r9-p{position:relative;overflow:hidden;border-radius:44px;background:#2b4bff;padding:clamp(36px,5.6svh,60px) 0 clamp(26px,3.6svh,40px)}
+.r9 h2{font-size:clamp(34px,min(4.6vw,7.8svh),68px);font-weight:800;line-height:1.02;letter-spacing:-.045em;text-align:center;text-wrap:balance}
+.r9-g{position:relative;height:var(--rh,400px);margin-top:clamp(12px,2.4svh,28px)}
+.r9-g svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round}
+.r9-g .q{stroke:#1a35d4;stroke-width:62}.r9-g .f{stroke:#b9c8ff;stroke-width:62}.r9-g .n{stroke:#b9c8ff;stroke-width:5;stroke-dasharray:1 17}
+.r9-d{position:absolute;left:0;top:0;width:42px;height:42px;margin:-21px;display:grid;place-items:center;border-radius:50%;font-size:18px;font-weight:800;color:#f5f8ff;transition:background .25s,color .25s,scale .35s cubic-bezier(.3,1.8,.5,1)}
+.r9-d.on{background:#f5f8ff;color:#1a35d4}.r9-d.now{scale:1.22}
+.r9-c{position:absolute;width:var(--cw,280px)}
+.r9-c h3{font-size:clamp(24px,2vw,30px);font-weight:800;line-height:1.1;letter-spacing:-.035em}
+.r9-c p{margin-top:8px;font-size:17px;line-height:1.42;text-wrap:pretty}
+.r9-c em{display:inline-block;margin-top:12px;font-style:normal;font-size:16px;font-weight:700;line-height:1.25;color:#10172b;background:#f5f8ff;border-radius:12px;padding:8px 14px}
+.r9-f{display:flex;align-items:center;gap:clamp(20px,3vw,44px);margin-top:clamp(10px,1.8svh,20px);padding:clamp(16px,2.4svh,24px) clamp(22px,2.6vw,36px);border-radius:28px;background:#10172b}
+.r9-f>b{flex:none;font-size:clamp(38px,4.2vw,60px);font-weight:800;line-height:1;letter-spacing:-.05em}
+.r9-f h3{font-size:clamp(20px,1.7vw,24px);font-weight:800;letter-spacing:-.03em;line-height:1.15}.r9-f p{margin-top:4px;font-size:17px;line-height:1.42;color:#d3dbf8;text-wrap:pretty}
+.r9-u{margin-top:clamp(12px,2svh,20px);text-align:center;font-size:17px;line-height:1.4;text-wrap:balance}
+@media (max-width:900px){.r9-p{border-radius:32px;padding:48px 0 36px}.r9-g{height:auto;margin-top:28px;padding-left:76px}.r9-c{position:relative;width:auto;left:auto!important;top:auto!important;min-height:var(--m,0);padding-bottom:30px}.r9-g .q,.r9-g .f{stroke-width:52}.r9-d{width:36px;height:36px;margin:-18px;font-size:17px}.r9-f{flex-direction:column;align-items:flex-start;gap:12px;margin-top:6px;border-radius:24px}}
 
 /* ===== п'ятий екран: ціни, як меню ===== */
 .c11{--text:#10172b;--muted:#46506a;--acc:#2b4bff;padding:clamp(40px,5vw,72px) 0 clamp(80px,9vw,128px);background:#edf1f7;color:var(--text)}
@@ -305,17 +303,17 @@ footer{position:relative;z-index:1;background:#b9c8ff;overflow:hidden}
   <div class="v8-e"><p id="vT"></p><a class="btn" href="#prices" data-i="s8c">Скільки коштує сайт</a></div>
 </div></section>
 
-<section class="sec p9" id="process"><div class="wrap">
-  <h2 data-i="prH">Щонайбільше два тижні, <br>і сайт працює</h2>
-  <div class="p9-g" id="p9G">
-    <div class="p9-c c1"><div class="p9-d" aria-hidden="true"><i>1</i></div><h3 data-i="p900">Знайомство</h3><p data-i="p901">Пишіть чи телефонуйте, як вам зручно. Розберемо задачу, і ви знатимете точну ціну.</p><em data-i="p902">Безкоштовно</em></div>
-    <div class="p9-c c2"><div class="p9-d" aria-hidden="true"><i>2</i><i>3</i><i>4</i></div><h3 data-i="p910">Прототип</h3><p data-i="p911">Показую, які блоки будуть на сайті й що в них сказано. Далі рухаємось тільки після вашого «так».</p><em data-i="p912">50% перед стартом</em></div>
-    <div class="p9-c c3"><div class="p9-d" aria-hidden="true"><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i></div><h3 data-i="p920">Дизайн і розробка</h3><p data-i="p921">Малюю, пишу тексти, збираю сайт і показую, що виходить. Правки вносимо по ходу, а не в останній день.</p></div>
-    <div class="p9-c c4"><div class="p9-d" aria-hidden="true"><i>13</i><i>14</i></div><h3 data-i="p930">Запуск</h3><p data-i="p931">Підключаю домен, перевіряю на різних пристроях і відкриваю сайт.</p><em data-i="p932">50%, коли сайт вам подобається</em></div>
+<section class="sec r9" id="process"><div class="r9-p"><div class="wrap">
+  <h2 data-i="prH">14 днів, і сайт працює</h2>
+  <div class="r9-g" id="rG"><svg aria-hidden="true"><path class="q"/><path class="n"/><path class="f"/></svg>
+    <div class="r9-c"><h3 data-i="p900">Знайомство</h3><p data-i="p901"></p><em data-i="p902"></em></div>
+    <div class="r9-c"><h3 data-i="p910">Прототип</h3><p data-i="p911"></p><em data-i="p912"></em></div>
+    <div class="r9-c"><h3 data-i="p920">Дизайн і розробка</h3><p data-i="p921"></p></div>
+    <div class="r9-c"><h3 data-i="p930">Запуск</h3><p data-i="p931"></p><em data-i="p932"></em></div>
   </div>
-  <div class="p9-f"><b data-i="p9x">+2 місяці</b><div><h3 data-i="p9n1">Безкоштовна підтримка</h3><p data-i="p9m1">Після запуску я поруч: щось підправлю, підкажу, відповім. А далі домовимось, як вам зручно.</p></div></div>
-  <p class="p9-u"><b data-i="p9n0">Потрібно швидше?</b> <span data-i="p9m0">Можна, з доплатою за терміновість. Строки узгодимо на старті.</span></p>
-</div></section>
+  <div class="r9-f"><b data-i="p9x">+2 місяці</b><div><h3 data-i="p9n1">Безкоштовна підтримка</h3><p data-i="p9m1"></p></div></div>
+  <p class="r9-u"><b data-i="p9n0">Потрібно швидше?</b> <span data-i="p9m0"></span></p>
+</div></div></section>
 
 <section class="sec c11" id="prices"><div class="wrap">
   <div class="c11-h"><h2 data-i="pcH">Скільки коштує сайт</h2><p data-i="pcLead">Точну ціну називаю ще до старту, і потім вона не змінюється.</p></div>
@@ -363,21 +361,21 @@ const T = {
     s8t0:"Нова заявка",
     s8t1:"Олена, букет півоній на 18:00",
     s8c:"Скільки коштує сайт",
-    prH:"Щонайбільше два тижні, <br>і сайт працює",
+    prH:"14 днів, і сайт працює",
     p900:"Знайомство",
-    p901:"Пишіть чи телефонуйте, як вам зручно. Розберемо задачу, і ви знатимете точну ціну.",
+    p901:"Напишіть чи зателефонуйте, як вам зручно. Після розмови ви знаєте точну ціну.",
     p902:"Безкоштовно",
     p910:"Прототип",
-    p911:"Показую, які блоки будуть на сайті й що в них сказано. Далі рухаємось тільки після вашого «так».",
+    p911:"Бачите, які блоки будуть на сайті й що в них сказано. Далі тільки після вашого «так».",
     p912:"50% перед стартом",
     p920:"Дизайн і розробка",
-    p921:"Малюю, пишу тексти, збираю сайт і показую, що виходить. Правки вносимо по ходу, а не в останній день.",
+    p921:"Сайт росте на ваших очах. Правки вносимо по ходу, а не в останній день.",
     p930:"Запуск",
-    p931:"Підключаю домен, перевіряю на різних пристроях і відкриваю сайт.",
-    p932:"50%, коли сайт вам подобається",
+    p931:"Домен, перевірка на різних пристроях, і сайт відкрито.",
+    p932:"50%, коли все подобається",
     p9x:"+2 місяці",
     p9n1:"Безкоштовна підтримка",
-    p9m1:"Після запуску я поруч: щось підправлю, підкажу, відповім. А далі домовимось, як вам зручно.",
+    p9m1:"Щось підправити, підказати чи відповісти після запуску. А далі домовимось, як вам зручно.",
     p9n0:"Потрібно швидше?",
     p9m0:"Можна, з доплатою за терміновість. Строки узгодимо на старті.",
     pcH:"Скільки коштує сайт",
@@ -436,21 +434,21 @@ const T = {
     s8t0:"New enquiry",
     s8t1:"Olena, peonies for 6 pm",
     s8c:"See prices",
-    prH:"Two weeks at most, <br>and your site is live",
+    prH:"14 days and your site is live",
     p900:"First chat",
-    p901:"Write or call, whichever suits you. We go through the task and you know the exact price.",
+    p901:"Write or call, whichever suits you. After that you know the exact price.",
     p902:"Free",
     p910:"Prototype",
-    p911:"I show which blocks the site will have and what they say. We move on only after your “yes”.",
+    p911:"You see which blocks the site will have and what they say. Next step only after your “yes”.",
     p912:"50% before the start",
     p920:"Design and build",
-    p921:"I draw, write, build the site and show you progress. Changes happen along the way, not on the last day.",
+    p921:"The site grows in front of you. Changes happen along the way, not on the last day.",
     p930:"Launch",
-    p931:"I connect the domain, test on different devices and open the site.",
-    p932:"50% once you like the site",
+    p931:"Domain, a check on different devices, and the site is open.",
+    p932:"50% once you like it",
     p9x:"+2 months",
     p9n1:"Free support",
-    p9m1:"I’m around after launch to tweak, advise and answer. After that we’ll agree on what suits you.",
+    p9m1:"Small tweaks, advice and answers after launch. Then we’ll agree on what suits you.",
     p9n0:"Need it faster?",
     p9m0:"Possible, with a rush fee. We’ll agree the dates at the start.",
     pcH:"How much a site costs",
@@ -499,7 +497,7 @@ function applyLang(){
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i]").forEach(el=>{ const v = T[lang][el.dataset.i]; if(v==null) return; if(el.hasAttribute("data-html") || /<\w/.test(v)) el.innerHTML = v; else el.textContent = v; });
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on", b.dataset.l===lang));
-  h6Lang(); s8Set(); renderWorks(); renderPricing(); renderFaq(); renderBrief();
+  h6Lang(); s8Set(); r9Set(); renderWorks(); renderPricing(); renderFaq(); renderBrief();
 }
 
 /* ---------- перший екран: клавіатура SMOLII ---------- */
@@ -606,7 +604,7 @@ let renderWorks=()=>{};
   function fill(i){ const c=C[i]; if(!c) return; X.children[0].textContent=cap(c.tag); X.children[1].textContent=c.lead; X.children[2].textContent=c.sol; const l=X.children[3]; l.href="https://"+c.url; l.textContent=T[lang].wOpen; l.setAttribute("aria-label",T[lang].wOpen+": "+c.tag); }
   function draw(){ R.style.transform=`translateZ(${-g.ap}px)`;
     for(let i=0;i<n;i++){ const t=a+i*st, r=t*Math.PI/180, c=Math.cos(r), s=Math.sin(r), k=g.back+(1-g.back)*(c+1)/2; F[i].style.transform=`rotateY(${t.toFixed(2)}deg) translateZ(${g.ap+.5}px)`; F[i].style.setProperty("--d",(Math.min(1,Math.abs(s))*.6).toFixed(3)); F[i].style.visibility=c<-.2&&n>2?"hidden":"";
-      N[i].style.transform=`translate(${(g.rx*s).toFixed(1)}px,${(g.cy+g.ry*c).toFixed(1)}px) scale(${k.toFixed(3)})`; N[i].style.zIndex=g.m?(c>-.3?4:1):(c>-.6?4:1); }
+      N[i].style.transform=`translate(${(g.rx*s).toFixed(1)}px,${(g.cy+g.ry*c).toFixed(1)}px) scale(${k.toFixed(3)})`; N[i].classList.toggle("bk",c<-.8); N[i].style.setProperty("--k",k.toFixed(2)); N[i].style.zIndex=g.m?(c>-.3?4:1):(c>-.6?4:1); }
     O[1].style.strokeDashoffset=(-a*Math.PI/180*(g.rx+g.ry)/2).toFixed(1);
     const j=mod(Math.round(-a/st),n);
     if(j!==cur){ cur=j; N.forEach((e,i)=>{ e.classList.toggle("on",i===j); e.setAttribute("aria-pressed",i===j); }); clearTimeout(X._t); if(calm) fill(j); else { X.classList.add("sw"); X._t=setTimeout(()=>{ fill(cur); X.classList.remove("sw"); },190); } } }
@@ -625,11 +623,30 @@ let renderWorks=()=>{};
     N.forEach((b,i)=>b.querySelector("span").textContent=cap(C[i].tag.split(",")[0])); size(); fill(cur<0?0:cur); X.classList.remove("sw"); };
 })();
 
-/* ---------- процес: календар на 14 днів заповнюється під час гортання ---------- */
-(function(){ const G=$("#p9G"), I=[...G.querySelectorAll(".p9-d i")], calm=matchMedia("(prefers-reduced-motion:reduce)").matches; let last=-1, q=0;
-  function step(){ q=0; let n=14; if(!calm){ const r=G.getBoundingClientRect(), m=innerWidth<=900, a=innerHeight*(m?.8:.78), z=m?r.height*.98:innerHeight*.28+r.height*.5; n=Math.max(0,Math.min(14,Math.ceil((a-r.top)/z*14))); }
-    if(n===last) return; last=n; I.forEach((e,i)=>{ e.classList.toggle("on",i<n); e.classList.toggle("now",i===n-1&&n<14); }); }
-  const go=()=>{ if(!q) q=requestAnimationFrame(step); }; addEventListener("scroll",go,{passive:true}); addEventListener("resize",go); step();
+/* ---------- процес: доріжка на 14 днів заповнюється за гортанням ---------- */
+let r9Set=()=>{};
+(function(){
+  const G=$("#rG"), sv=G.querySelector("svg"), [Q,Nn,Fp]=sv.querySelectorAll("path"), C=[...G.querySelectorAll(".r9-c")], DAYS=[1,3,8,2], calm=matchMedia("(prefers-reduced-motion:reduce)").matches, D=[];
+  for(let i=1;i<=14;i++){ const e=document.createElement("span"); e.className="r9-d"; e.textContent=i; e.setAttribute("aria-hidden","true"); G.appendChild(e); D.push(e); }
+  let P=[], len=0, L=[], p=0, to=0, raf=0, m=false, H=0, last=-1;
+  /* крива з точок: довжину рахуємо самі, щоб дні стояли рівно на ній */
+  const path=a=>"M"+a.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join("L");
+  function size(){ m=innerWidth<=900; const W=G.clientWidth; P=[]; const days=[];
+    if(m){ G.style.removeProperty("--rh"); const st=46; C.forEach((c,i)=>{ c.style.cssText=`--m:${DAYS[i]*st+(i===3?0:10)}px`; }); H=G.offsetHeight; const X=y=>30+Math.sin(y/95)*9; C.forEach((c,i)=>{ for(let k=0;k<DAYS[i];k++) days.push(c.offsetTop+20+k*st); }); const end=H-6; for(let y=days[0];y<=end;y+=2) P.push([X(y),y]); L=days.map(y=>Math.round((y-days[0])/2)); }
+    else { const vh=innerHeight; C.forEach(c=>c.style.cssText=""); const wt=[1.15,1.2,1.62,1.1], sum=wt.reduce((a,b)=>a+b), x=[]; let q=0; wt.forEach(w=>{ x.push([q,w/sum*W]); q+=w/sum*W; }); C.forEach((c,i)=>c.style.setProperty("--cw",Math.min(330,x[i][1]-(i<3?26:0))+"px"));
+      const hs=C.map(c=>c.offsetHeight), up=Math.max(hs[1],hs[3]), dn=Math.max(hs[0],hs[2]), amp=Math.max(44,Math.min(74,(vh-560)*.22)), mid=0, tops=[];
+      const lo=mid+amp, hi=mid-amp, cx=x.map(v=>v[0]+v[1]/2), cy=[hi,lo,hi,lo], S=[[-W*.3,lo],...cx.map((v,i)=>[v,cy[i]]),[W*1.3,hi]], Y=X=>{ for(let i=0;i<S.length-1;i++) if(X<=S[i+1][0]){ const t=(X-S[i][0])/(S[i+1][0]-S[i][0]); return S[i][1]+(S[i+1][1]-S[i][1])*(1-Math.cos(Math.PI*t))/2; } return hi; };
+      const x0=-W*.3; for(let X=x0;X<=W*1.3;X+=2) P.push([X,Y(X)]);
+      DAYS.forEach((n,i)=>{ const st=Math.min(54,(x[i][1]-20)/n), a=x[i][0]+(n===1?24:24); for(let k=0;k<n;k++) days.push(a+k*st); }); L=days.map(X=>Math.round((X-x0)/2));
+      C.forEach((c,i)=>{ const yy=P[Math.round((x[i][0]+c.offsetWidth/2-x0)/2)][1]; const a=Math.round((x[i][0]-x0)/2), b=Math.round((x[i][0]+c.offsetWidth-x0)/2), seg=P.slice(a,b+1).map(z=>z[1]); c.style.left=x[i][0]+"px"; tops.push(i%2?Math.min(...seg)-46-hs[i]:Math.max(...seg)+46); });
+      /* зсуваємо все так, щоб найвищий текст починався рівно від верху */
+      const off=-Math.min(...tops); P.forEach(q=>q[1]+=off); C.forEach((c,i)=>c.style.top=tops[i]+off+"px"); H=Math.ceil(Math.max(...tops.map((t,i)=>t+hs[i]))+off); G.style.setProperty("--rh",H+"px"); }
+    const cum=[0]; for(let i=1;i<P.length;i++) cum.push(cum[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])); len=cum[cum.length-1]; const z=L[13]; Q.setAttribute("d",path(P.slice(0,z+1))); Nn.setAttribute("d",path(P.slice(z+Math.round((m?44:50)/2)))); Fp.setAttribute("d",path(P.slice(0,z+1)));
+    D.forEach((e,i)=>{ const q=P[L[i]]; e.style.left=q[0]+"px"; e.style.top=q[1]+"px"; }); size.c=L.map(i=>cum[i]); size.t=cum[z]; last=-1; target(); p=to; draw(); }
+  function target(){ const r=G.getBoundingClientRect(), vh=innerHeight; if(calm) to=14; else if(m){ const y=vh*.66-r.top; let n=0; D.forEach((e,i)=>{ if(P[L[i]][1]<=y) n=i+1; }); const a=n?P[L[n-1]][1]:P[L[0]][1]-60, b=n<14?P[L[n]][1]:a+1; to=Math.max(0,Math.min(14,n+(n<14?Math.max(0,Math.min(.99,(y-a)/(b-a))):0))); } else to=Math.max(0,Math.min(14,(vh*.86-r.top)/Math.max(220,Math.min(vh*.62,r.height*1.15))*14)); }
+  function draw(){ const c=size.c, i=Math.floor(p), at=i<1?c[0]*Math.max(0,p):i>=14?c[13]:c[i-1]+(c[i]-c[i-1])*(p-i); Fp.style.strokeDasharray=`${size.t} ${size.t+200}`; Fp.style.strokeDashoffset=(size.t-at).toFixed(1); Fp.style.opacity=p>.02?1:0; const n=Math.floor(p+.001); if(n!==last){ last=n; D.forEach((e,k)=>{ e.classList.toggle("on",k<n); e.classList.toggle("now",k===n-1&&n<14); }); } }
+  function run(){ raf=0; p+=(to-p)*.16; if(Math.abs(to-p)<.01) p=to; draw(); if(p!==to) raf=requestAnimationFrame(run); }
+  addEventListener("scroll",()=>{ target(); if(p!==to&&!raf) raf=requestAnimationFrame(run); },{passive:true}); addEventListener("resize",size); r9Set=size; if(document.fonts) document.fonts.ready.then(size);
 })();
 
 /* ---------- ціни ---------- */
