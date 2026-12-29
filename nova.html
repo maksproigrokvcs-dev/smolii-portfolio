@@ -268,7 +268,7 @@ html{--g1:#f1f4f9;--g2:#e6ecf8;--g3:#b9c8ff;transition:--g1 .35s,--g2 .35s,--g3 
 .f12-c{max-width:760px;margin:clamp(28px,3.4vw,48px) auto 0;padding:clamp(22px,3.4vw,48px);border-radius:32px;background:#fafcff}
 .f12-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .f12 label,.f12 .lb{display:block;font-size:16px;font-weight:700;margin-bottom:9px}.f12 label em,.f12 .lb em{font-style:normal;font-weight:500;color:var(--muted)}
-.f12 input,.f12 textarea{width:100%;font:500 17px/1.4 var(--body);color:var(--text);background:#edf1f7;border:2px solid #8a96b5;border-radius:16px;padding:15px 17px;transition:border-color .2s}.f12 textarea{resize:vertical;min-height:112px;display:block}.f12 input::placeholder,.f12 textarea::placeholder{color:#5d6883}.f12 input:focus,.f12 textarea:focus{outline:none;border-color:var(--acc)}.f12 input.err{border-color:#c4232f}
+.f12 input,.f12 textarea{width:100%;font:500 17px/1.4 var(--body);color:var(--text);background:#edf1f7;border:2px solid #8a96b5;border-radius:16px;padding:15px 17px;transition:border-color .2s}.f12 textarea{resize:vertical;min-height:112px;display:block}.f12 input::placeholder,.f12 textarea::placeholder{color:#5d6883}.f12 input:focus,.f12 textarea:focus{outline:none;border-color:var(--acc)}.f12 .err{border-color:#c4232f}
 .f12-r{margin-top:22px}.f12-t{display:flex;flex-wrap:wrap;gap:8px}.f12-t button{padding:12px 17px;border-radius:14px;border:2px solid #8a96b5;font-weight:600;font-size:16px;transition:.2s}.f12-t button:hover{border-color:var(--text)}.f12-t button.on{background:var(--text);border-color:var(--text);color:#f5f8ff}.f12 button:focus-visible,.f12 a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .f12-b{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px}.f12-b .btn{padding:18px 32px;font-size:17px}.f12-b .btn:disabled{opacity:.65;transform:none}.f12-b a{font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}.f12-b a:hover{color:var(--acc)}
 .f12-o{font-size:16px;line-height:1.45;font-weight:600}.f12-o:not(:empty){margin-top:16px}.f12-o.bad{color:#b01c28}
@@ -280,9 +280,59 @@ footer{position:relative;z-index:1;background:#b9c8ff;overflow:hidden}
 .promo-bar{position:relative;z-index:4;display:block;background:var(--acc);color:#f5f8ff;font-weight:600;font-size:15px;line-height:1.35;text-align:center;padding:11px 16px}
 @media (max-width:600px){.f12-2{grid-template-columns:1fr}.f12-c{border-radius:26px}.f12-b{flex-direction:column;align-items:stretch;text-align:center;gap:18px}.f12-b .btn{justify-content:center}.t12{flex-direction:column;align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){.w12 i{animation:none}}
+/* ===== заставка: клавіша стрибає по літерах і стає останньою ===== */
+#sp{display:none}.sp #sp{display:block;position:fixed;inset:0;z-index:999;overflow:hidden;font:800 clamp(64px,min(17vw,30svh),210px)/.72 var(--body);color:#f5f8ff;cursor:pointer}
+.sp-b{position:absolute;inset:0;background:#2b4bff}
+.sp-w{position:absolute;left:0;right:0;top:calc(50% + .3em);translate:0 -50%;display:flex;justify-content:center;align-items:center;gap:.035em}
+.sl{position:relative;display:block}.sl i{position:relative;display:block;font-style:normal;transform-origin:50% 100%}
+.sl b{position:absolute;left:50%;top:50%;width:.86em;height:.86em;margin:-.43em;border-radius:27%;background:#fafcff;transform:scale(0)}
+.sl.k{width:.86em;height:.86em;margin-left:.05em;color:#10172b}.sl.k span{display:block;width:100%;height:100%}.sl.k .r{position:relative;transform-origin:50% 100%}.sl.k b{transform:none;box-shadow:0 .075em 0 #10172b}.sl.k i{position:absolute;inset:0;display:grid;place-items:center;font-size:.62em;transform-origin:50% 50%}
+/* м'яка поява */
+@keyframes rv{from{opacity:0;transform:translateY(22px)}}
+.hw .h6-t>*,.rv.wait>*{opacity:0}
+.hgo .h6-t>*,.rv.go>*{animation:rv .6s cubic-bezier(.2,.8,.3,1) backwards}
+.hgo .h6-t>:nth-child(2),.rv.go>:nth-child(2){animation-delay:.07s}.hgo .h6-t>:nth-child(3),.rv.go>:nth-child(3){animation-delay:.14s}.hgo .h6-t>:nth-child(4),.rv.go>:nth-child(4){animation-delay:.21s}.rv.go>:nth-child(5){animation-delay:.28s}.rv.go>:nth-child(n+6){animation-delay:.34s}
 </style>
 </head>
 <body>
+<div id="sp" aria-hidden="true"><div class="sp-b"></div><div class="sp-w"><span class="sl"><b></b><i>S</i></span><span class="sl"><b></b><i>M</i></span><span class="sl"><b></b><i>O</i></span><span class="sl"><b></b><i>L</i></span><span class="sl"><b></b><i>I</i></span><span class="sl k"><span class="x"><span class="y"><span class="r"><b></b><i>I</i></span></span></span></span></div></div>
+<script>
+/* заставка до 3 секунд; дотик, клавіша чи гортання її пропускають */
+(function(){
+  const R=document.documentElement, E=document.getElementById("sp"); if(matchMedia("(prefers-reduced-motion:reduce)").matches){ E.remove(); return; }
+  const text=()=>{ if(!R.classList.contains("hw")) return; R.classList.remove("hw"); R.classList.add("hgo"); setTimeout(()=>R.classList.remove("hgo"),1100); };
+  R.classList.add("hw");
+  const nav=performance.getEntriesByType("navigation")[0], inner=document.referrer.startsWith(location.origin+"/")&&!(nav&&nav.type==="reload");
+  if(location.hash||inner||(nav&&nav.type==="back_forward")){ E.remove(); setTimeout(text,120); return; }
+  R.classList.add("sp"); let land; const T=[], SP=window.SP={land:new Promise(r=>land=r)}, at=(ms,f)=>T.push(setTimeout(f,ms)), ev=["pointerdown","wheel","touchmove","keydown"];
+  const end=()=>{ if(SP.off) return; SP.off=true; T.forEach(clearTimeout); ev.forEach(n=>removeEventListener(n,end)); R.classList.remove("sp"); E.remove(); land(); text(); };
+  ev.forEach(n=>addEventListener(n,end,{passive:true})); setTimeout(end,3400);
+  function play(){ if(SP.off) return;
+    const L=[...E.querySelectorAll(".sl")], F=parseFloat(getComputedStyle(E).fontSize), mid=e=>{ const r=e.getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height/2]; }, C=L.map(mid), s=C[5], q=n=>E.querySelector(".k ."+n), O={fill:"both"};
+    const run=(e,k,t0,t1)=>e.animate(k.map(([t,v,ea])=>({offset:Math.max(0,Math.min(1,(t-t0)/(t1-t0))),transform:v,easing:ea||"linear"})),{...O,delay:t0,duration:t1-t0});
+    const up="cubic-bezier(.2,.7,.5,1)", dn="cubic-bezier(.5,0,.8,.3)", px=v=>(v*F).toFixed(1)+"px", S0=230, J=235, A=i=>510+i*J, Z=A(4)+300;
+    const X=[[S0,`translateX(${-s[0]-F}px)`]], Y=[[S0,`translateY(${px(-1.15)})`,up],[S0+110,`translateY(${px(-1.75)})`,dn]], Q=[[S0,"rotate(-14deg)"]];
+    for(let i=0;i<5;i++){ const t=A(i), x=`translateX(${(C[i][0]-s[0]).toFixed(1)}px)`, nx=i<4?A(i+1):Z, m=(t+75+nx)/2; X.push([t,x],[t+75,x]);
+      Y.push([t,`translateY(${px(-.78)})`,"ease-out"],[t+45,`translateY(${px(-.45)})`,"ease-in"],[t+75,`translateY(${px(-.72)})`,up],[m,`translateY(${px(i<4?-1.5:-1.95)})`,dn]);
+      Q.push([t-15,`scale(.95,1.08) rotate(0deg)`],[t+45,"scale(1.16,.78) rotate(0deg)"],[t+85,"scale(.94,1.1) rotate(0deg)"],[m,i<4?"scale(1) rotate(9deg)":"scale(1) rotate(180deg)"]);
+      L[i].lastChild.animate([{transform:"translateY(.9em)",opacity:0},{transform:"none",opacity:1}],{duration:260,delay:i*35,easing:"cubic-bezier(.2,.9,.3,1.2)",fill:"backwards"});
+      run(L[i].lastChild,[[t,"scaleY(1)","ease-out"],[t+45,"scale(1.08,.52)","ease-out"],[t+150,"scale(.96,1.16)","ease-in-out"],[t+240,"scale(1.02,.96)","ease-in-out"],[t+320,"none"]],t,t+320).effect.updateTiming({fill:"none"}); }
+    X.push([Z,"none"]); Y.push([Z,"none"]); Q.push([Z-10,"scale(.95,1.08) rotate(360deg)","ease-out"],[Z+55,"scale(1.2,.72) rotate(360deg)","ease-out"],[Z+140,"scale(.95,1.08) rotate(360deg)","ease-in-out"],[Z+190,"scale(1) rotate(360deg)"]);
+    run(q("x"),X,S0,Z); run(q("y"),Y,S0,Z); run(q("r"),Q,S0,Z+190);
+    L.slice(0,5).forEach((e,i)=>e.animate([{transform:"none"},{transform:`translateY(${px(-.12)})`,easing:"ease-in"},{transform:"none"}],{duration:200,delay:Z+(4-i)*14}));
+    /* літери стають клавішами й падають на свої місця */
+    at(Z+200,()=>{ const K=[...document.querySelectorAll("#kbB .ky")]; const r=K.map(k=>k.getBoundingClientRect()); if(K.length<6||r[0].bottom<0||r[0].top>innerHeight){ E.animate([{opacity:1},{opacity:0}],{duration:250,fill:"both"}); at(250,end); return; }
+      E.querySelector(".sp-b").animate([{clipPath:"inset(0 0 0 0 round 0 0 0 0)"},{clipPath:"inset(0 0 100% 0 round 0 0 60px 60px)"}],{duration:560,delay:40,easing:"cubic-bezier(.65,0,.25,1)",fill:"both"});
+      L.forEach((e,i)=>{ const o={duration:500,delay:i*28,easing:"cubic-bezier(.5,-.15,.3,1)",fill:"both"}, a=r[i], w=a.width*.84/(F*.86), h=a.height*.9/(F*.86), b=e.querySelector("b"), g=e.querySelector("i"), k=i===5;
+        e.animate([{transform:"none"},{transform:`translate(${a.left+a.width/2-C[i][0]}px,${a.top+a.height/2-C[i][1]}px)`}],o);
+        b.animate(k?[{transform:"none"},{transform:`scale(${w},${h})`}]:[{transform:"scale(0)"},{transform:`scale(${(1+w)/2},${(1+h)/2})`,offset:.35},{transform:`scale(${w},${h})`}],o);
+        g.animate([{transform:"none",color:k?"#10172b":"#f5f8ff"},{color:"#10172b",offset:.3},{transform:`scale(${.47*a.width/(F*(k?.62:1))})`,color:"#10172b"}],o).effect.updateTiming(o); if(!k) g.style.transformOrigin="50% 50%";
+        e.animate([{opacity:1},{opacity:0}],{duration:130,delay:i*28+490,fill:"forwards"}); });
+      at(330,text); at(500,land); at(800,end); });
+  }
+  const f=document.fonts&&document.fonts.load?document.fonts.load("800 100px Onest","SMOLI"):null; Promise.race([f,new Promise(r=>setTimeout(r,350))]).then(play,play);
+})();
+</script>
 <header class="h6" id="h6"><div class="wrap">
   <nav>
     <a href="#" class="logo">SMOLII<span class="cur"></span></a>
@@ -349,17 +399,17 @@ footer{position:relative;z-index:1;background:#b9c8ff;overflow:hidden}
 </div></div></section>
 
 <section class="sec f12" id="contact"><div class="wrap">
-  <h2 data-i="f12h">Розкажіть, який сайт вам потрібен</h2><p class="f12-p" data-i="f12p">Відповім особисто, зазвичай протягом години.</p>
+  <h2 data-i="f12h">Розкажіть, який сайт вам потрібен</h2><p class="f12-p" data-i="f12p">Відповідь зазвичай протягом години.</p>
   <div class="f12-c">
     <form id="fForm" novalidate>
       <div class="f12-2"><div><label for="fName" data-i="f12n">Як вас звати</label><input id="fName" maxlength="40" autocomplete="name"></div><div><label for="fCt" data-i="f12c">Telegram або телефон</label><input id="fCt" maxlength="60" autocomplete="off" required aria-describedby="fOk"></div></div>
       <div class="f12-r"><div class="lb" data-i="f12ty">Який сайт</div><div class="f12-t" id="fType"></div></div>
-      <div class="f12-r"><label for="fNote" data-i="f12t" data-html>Кілька слів про задачу <em>(необов’язково)</em></label><textarea id="fNote" rows="3" maxlength="500"></textarea></div>
+      <div class="f12-r"><label for="fNote" data-i="f12t" data-html>Кілька слів про бізнес і задачу</label><textarea id="fNote" rows="3" maxlength="500" required aria-describedby="fOk"></textarea></div>
       <input class="hp" id="fWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="f12-b"><button class="btn btn-acc" id="fBtn" type="submit" data-i="f12b">Надіслати</button><a id="fTg" href="https://t.me/We1nel" target="_blank" rel="noopener" data-i="f12or">Або напишіть у Telegram</a></div>
       <div class="f12-o" id="fOk" role="status"></div>
     </form>
-    <div class="f12-d" id="fDone" hidden><b data-i="f12dh">Заявка в мене</b><p data-i="f12dp">Дякую! Зазвичай відповідаю протягом години.</p><button class="btn" id="fAgain" type="button" data-i="f12a">Надіслати ще одну</button></div>
+    <div class="f12-d" id="fDone" hidden><b data-i="f12dh">Заявку отримано</b><p data-i="f12dp">Дякую! Відповідь зазвичай протягом години.</p><button class="btn" id="fAgain" type="button" data-i="f12a">Надіслати ще одну</button></div>
   </div>
 </div></section>
 
@@ -410,15 +460,15 @@ const T = {
     q12m:"Своє питання в Telegram",
     q12h:"Питайте просто тут",
     f12h:"Розкажіть, який сайт вам потрібен",
-    f12p:"Відповім особисто, зазвичай протягом години.",
+    f12p:"Відповідь зазвичай протягом години.",
     f12n:"Як вас звати",
     f12c:"Telegram або телефон",
     f12ty:"Який сайт",
-    f12t:"Кілька слів про задачу <em>(необов’язково)</em>",
+    f12t:"Кілька слів про бізнес і задачу",
     f12b:"Надіслати",
     f12or:"Або напишіть у Telegram",
-    f12dh:"Заявка в мене",
-    f12dp:"Дякую! Зазвичай відповідаю протягом години.",
+    f12dh:"Заявку отримано",
+    f12dp:"Дякую! Відповідь зазвичай протягом години.",
     f12a:"Надіслати ще одну",
     ft:"Смолій Максим",
     cases:[
@@ -438,9 +488,10 @@ const T = {
     f12types:["Лендинг","Бізнес-сайт","Інтернет-магазин","Ще не знаю"],
     f12hi:"Привіт, Максиме! Пишу із сайту SMOLII.",
     f12nm:"Ім’я",
-    f12need:"Вкажіть Telegram або телефон, щоб я міг вам відповісти.",
-    f12ing:"Надсилаю…",
-    f12err:"Не вийшло надіслати. Напишіть мені в Telegram, посилання поруч: текст уже підставлено."},
+    f12nt:"Напишіть кілька слів про бізнес і задачу.",
+    f12need:"Вкажіть Telegram або телефон, щоб отримати відповідь.",
+    f12ing:"Надсилається…",
+    f12err:"Не вийшло надіслати. Напишіть у Telegram, посилання поруч: текст уже підставлено."},
   en:{nWorks:"Work",
     nServices:"Services",
     nProcess:"Process",
@@ -483,16 +534,16 @@ const T = {
     fop:"<b>Want to take payments on the site?</b> It can be connected. In Ukraine this requires a registered sole proprietor (FOP), so you’ll need your own FOP and bank account.",
     q12m:"Your own question on Telegram",
     q12h:"Ask right here",
-    f12h:"Tell me what site you need",
-    f12p:"I reply personally, usually within an hour.",
+    f12h:"Tell us what site you need",
+    f12p:"You usually get a reply within an hour.",
     f12n:"Your name",
     f12c:"Telegram or phone",
     f12ty:"What kind of site",
-    f12t:"A few words about the task <em>(optional)</em>",
+    f12t:"A few words about the business and the task",
     f12b:"Send",
     f12or:"Or write on Telegram",
     f12dh:"Got your request",
-    f12dp:"Thank you! I usually reply within an hour.",
+    f12dp:"Thank you! You usually get a reply within an hour.",
     f12a:"Send another",
     ft:"Maxym Smolii",
     cases:[
@@ -512,9 +563,10 @@ const T = {
     f12types:["Landing page","Business site","Online store","Not sure yet"],
     f12hi:"Hi Maxym! I’m writing from the SMOLII website.",
     f12nm:"Name",
-    f12need:"Add your Telegram or phone so I can reply.",
+    f12nt:"Write a few words about the business and the task.",
+    f12need:"Add your Telegram or phone to get a reply.",
     f12ing:"Sending…",
-    f12err:"Couldn’t send it. Message me on Telegram, the link is right here and the text is already filled in."}
+    f12err:"Couldn’t send it. Write on Telegram, the link is right here and the text is already filled in."}
 };
 let lang = "uk";
 try{ const s = localStorage.getItem("smolii-lang"); if(s && T[s]) lang = s; }catch(e){}
@@ -576,7 +628,7 @@ function applyLang(){
   addEventListener("resize",size); size(); if(document.fonts) document.fonts.ready.then(size);
   new IntersectionObserver(e=>{ vis=e[0].isIntersecting; },{threshold:.15}).observe(H);
   /* клавіші виринають по черзі, потім одна тихо підказує */
-  if(calm) K.classList.remove("in"); else (async()=>{ keys.forEach(k=>k.classList.add("dn")); await wait(350); K.classList.remove("in"); for(const k of keys){ k.classList.remove("dn"); await wait(95); }
+  if(calm) K.classList.remove("in"); else (async()=>{ keys.forEach(k=>k.classList.add("dn")); if(window.SP) await SP.land; else await wait(350); K.classList.remove("in"); for(const k of keys){ k.classList.remove("dn"); await wait(window.SP?55:95); }
     for(let n=0;n<3;n++){ await wait(n?10000:2200); if(touched) return; if(vis){ keys[n].classList.add("dn"); setTimeout(()=>keys[n].classList.remove("dn"),170); } } })();
   window.h6Lang=()=>{ clearTimeout(hop.t); plain(); keys.forEach((k,i)=>{ k.querySelector("small").textContent=X[lang].w[i]; k.setAttribute("aria-label",`${L[i]}, ${X[lang].w[i]}`); }); say(); };
 })();
@@ -715,9 +767,10 @@ function renderBrief(){ const t=T[lang]; $("#fName").placeholder=t.f12np; $("#fC
 function fText(){ const n=$("#fName").value.trim(), c=$("#fCt").value.trim(), m=$("#fNote").value.trim(), t=T[lang];
   return [t.f12hi, n&&t.f12nm+": "+n, t.f12ty+": "+t.f12types[fT], c&&t.f12c+": "+c, m].filter(Boolean).join("\n"); }
 function fMsg(){ $("#fTg").href="https://t.me/We1nel?text="+encodeURIComponent(fText()); }
-["#fName","#fCt","#fNote"].forEach(q=>$(q).addEventListener("input",()=>{ fMsg(); if(q==="#fCt") $(q).classList.remove("err"); }));
+["#fName","#fCt","#fNote"].forEach(q=>$(q).addEventListener("input",()=>{ fMsg(); $(q).classList.remove("err"); }));
 $("#fForm").addEventListener("submit",async e=>{ e.preventDefault(); const t=T[lang], c=$("#fCt"), o=$("#fOk"), b=$("#fBtn"); o.className="f12-o"; o.textContent="";
   if(!c.value.trim()){ c.classList.add("err"); o.classList.add("bad"); o.textContent=t.f12need; c.focus(); return; }
+  { const m=$("#fNote"); if(!m.value.trim()){ m.classList.add("err"); o.classList.add("bad"); o.textContent=t.f12nt; m.focus(); return; } }
   b.disabled=true; b.textContent=t.f12ing;
   try{ const r=await fetch("/api/lead",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:$("#fName").value,contact:c.value,type:t.f12types[fT],note:$("#fNote").value,lang,website:$("#fWeb").value})});
     const j=await r.json().catch(()=>({})); if(!r.ok||!j.ok) throw 0; $("#fForm").hidden=true; $("#fDone").hidden=false; }
@@ -818,6 +871,13 @@ applyLang();
   // перемикання мови — перемальовуємо і наші блоки
   try { const orig = applyLang; applyLang = function () { orig.apply(this, arguments); renderPromo(); renderReviews(); }; } catch (e) {}
 })();
+</script>
+<script>
+/* м'яка поява: кожен блок один раз, рухоме (коло, повзунок, доріжка) не чіпаємо */
+(function(){ if(matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver" in window)) return;
+  const G=["#works .wrap>h2","#services .wrap>h2","#process h2"].map(q=>document.querySelector(q)).filter(Boolean).map(h=>{ const w=document.createElement("div"); w.className="rv-h"; h.before(w); w.append(h); return w; }).concat([".c11-h","#plans","#c11L","#q12q",".f12 .wrap"].map(q=>document.querySelector(q)).filter(Boolean));
+  const io=new IntersectionObserver(l=>l.forEach(e=>{ const x=e.target; if(!e.isIntersecting&&e.boundingClientRect.top>0) return; io.unobserve(x); x.classList.remove("wait"); if(e.isIntersecting){ x.classList.add("go"); setTimeout(()=>x.classList.remove("go"),1100); } }),{rootMargin:"0px 0px -12% 0px"});
+  G.forEach(x=>{ x.classList.add("rv","wait"); io.observe(x); }); })();
 </script>
 </body>
 </html>
