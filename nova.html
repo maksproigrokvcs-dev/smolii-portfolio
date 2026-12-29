@@ -44,7 +44,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:84px}
 @media (max-width:1100px){.links{gap:20px}}@media (max-width:980px){.links{display:none}}@media (max-width:560px){.wrap{padding:0 18px}.nav-cta span{display:none}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.logo .cur,.badge i{animation:none!important}}
 
-/* ===== перший екран: панорама робіт ===== */
+/* ===== перший екран ===== */
 .h6{--bg:#edf1f7;--text:#10172b;--muted:#46506a;--line:#c3cce0;--acc:#2b4bff;--acc-ink:#f5f8ff;position:relative;z-index:1;overflow:hidden;color:var(--text);background:linear-gradient(#f1f4f9 0,#e6ecf8 42%,#b9c8ff 100%);height:100svh;min-height:620px;max-height:1200px;display:flex;flex-direction:column}
 .h6>.wrap{width:100%;flex:none;z-index:3}
 .h6 .links{color:var(--text)}.h6 .lang button.on{color:var(--bg)}.h6 .nav-cta{background:var(--text);color:var(--bg)}.h6 .btn:hover{box-shadow:none}
@@ -57,24 +57,58 @@ nav{display:flex;align-items:center;justify-content:space-between;height:84px}
 .h6 .sub{font-size:clamp(17px,1.45vw,21px);line-height:1.45;max-width:none;text-wrap:balance}
 .h6 .ctas{margin-top:clamp(14px,2.6svh,28px);justify-content:center}.h6 .ctas .btn{padding:18px 30px;font-size:17px}.h6 .btn-ghost{border:2px solid var(--text);padding:16px 28px;background:#fafcff}
 .h6 a:focus-visible,.h6 button:focus-visible{outline:3px solid var(--text);outline-offset:3px}
-.sc{position:relative;flex:1;min-height:0;margin-top:clamp(6px,1.6svh,20px);perspective:var(--p);perspective-origin:50% 38%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.sc.dr{cursor:grabbing}
-.sc-r{position:absolute;left:50%;top:var(--t);width:0;height:0;transform-style:preserve-3d}
-.sc a{position:absolute;left:calc(var(--w)/-2);top:0;width:var(--w);height:var(--h);border-radius:18px;overflow:hidden;background:#10172b;backface-visibility:hidden;-webkit-user-drag:none;box-shadow:0 0 0 1px #10172b22}
-.sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;pointer-events:none}
-.sc .cd{position:absolute;inset:0;background:#10172b;color:#8fa6ff;padding:22px 24px;font:500 15px/1.75 var(--mono);white-space:pre-wrap;text-align:left;overflow:hidden;clip-path:inset(0);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}.sc .cd i{font-style:normal;color:#ffc56b}
-.sc a.ok .cd{clip-path:inset(0 0 100% 0)}
-.sc .nm{position:absolute;left:14px;top:14px;background:#fafcff;color:#10172b;font-weight:700;font-size:16px;padding:9px 15px;border-radius:100px;opacity:0;translate:0 -8px;transition:.25s}
-@media (hover:hover){.sc a:hover .nm{opacity:1;translate:0}}.sc a:focus-visible .nm{opacity:1;translate:0}
+/* ===== перший екран: клавіатура SMOLII ===== */
+@property --g1{syntax:"<color>";inherits:true;initial-value:#f1f4f9}@property --g2{syntax:"<color>";inherits:true;initial-value:#e6ecf8}@property --g3{syntax:"<color>";inherits:true;initial-value:#b9c8ff}
+html{--g1:#f1f4f9;--g2:#e6ecf8;--g3:#b9c8ff;transition:--g1 .35s,--g2 .35s,--g3 .35s}html.night{--g1:#10172b;--g2:#16204a;--g3:#2036b8}
+.h6{background:linear-gradient(var(--g1) 0,var(--g2) 42%,var(--g3) 100%)}
+.h6 .links a{transition:none}
+.night .h6{--text:#f5f8ff;--muted:#d3dbf8;--bg:#10172b;--line:#5a6795;--acc:#3d59ff}
+.night .h6 .badge,.night .h6 .btn-ghost{color:#10172b;border-color:#fafcff}.night .h6 .links a:hover{color:#b9c8ff}
+.h6 .btn{border-radius:var(--br,100px);transition:transform .2s,border-radius .4s}
+.h6 h1{--f:1em;line-height:1em}.h6 h1 span{font-size:var(--f)}
+.h6 h1.f1{font-family:var(--mono);--f:.76em;letter-spacing:-.07em}.h6 h1.f2{text-transform:uppercase;--f:.8em;letter-spacing:-.045em}
+.h6 h1 em{font-style:normal;display:inline-block;animation:hop .62s cubic-bezier(.3,.7,.3,1) calc(var(--n)*20ms) both}
+@keyframes hop{30%{transform:translateY(-.26em) rotate(-4deg)}62%{transform:translateY(.05em)}}
+.kb{position:relative;flex:1;min-height:0;z-index:2;perspective:1500px;perspective-origin:50% -20%;user-select:none;-webkit-user-select:none;--cap:#fafcff;--ink:#10172b;--pl:#2b4bff}
+.kb.c1{--cap:#2b4bff;--ink:#f5f8ff;--pl:#10172b}.kb.c2{--cap:#2a3866;--ink:#f5f8ff;--pl:#fafcff}
+.kb-b{position:absolute;left:50%;top:calc(50% - 40px);display:grid;grid-template-columns:repeat(6,var(--k));gap:calc(var(--k)*.09);padding:calc(var(--k)*.17);transform-style:preserve-3d;--h:calc(var(--k)*.36);transform:translate(-50%,-50%) rotateX(calc(var(--rx)*1deg)) rotateY(calc(var(--ry)*1deg)) rotateZ(calc(var(--rz)*1deg))}
+.kb-b>i{position:absolute;inset:0;border-radius:calc(var(--k)*.3);background:color-mix(in srgb,var(--pl),#10172b 45%);transform:translateZ(calc(var(--z)*var(--k)*-.05));transition:background .4s}
+.kb-b>i.t{background:var(--pl);box-shadow:inset 0 0 0 1.5px #ffffff30}
+.kb-b>i.s{background:#10172b;filter:blur(26px);opacity:.3;transform:translateZ(calc(var(--k)*-.5)) translateY(calc(var(--k)*.24)) scale(.97)}
+.ky{position:relative;width:var(--k);height:var(--k);transform-style:preserve-3d;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:none!important}
+.ky .o{position:absolute;inset:0;border-radius:var(--r);background:#10172b;opacity:.5;transform:translateZ(.6px);transition:border-radius .4s}
+.ky .g{position:absolute;inset:-34%;border-radius:50%;background:radial-gradient(closest-side,#dfe6ff 30%,#8fa6ff99 60%,#8fa6ff00);transform:translateZ(1.2px);opacity:0;transition:opacity .5s}
+.ky.dn .g{opacity:1;transition:opacity .04s}
+.ky .m{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(0);transition:transform .34s cubic-bezier(.3,1.9,.5,1)}
+.ky.dn .m{transform:translateZ(calc(var(--h)*-.62));transition:transform .055s cubic-bezier(.2,0,.4,1)}
+.ky .m b{position:absolute;inset:0;border-radius:var(--r);background:var(--cap);background:color-mix(in srgb,var(--cap),#10172b var(--d));transform:translateZ(calc(var(--h)*var(--q))) scale(var(--s));transition:border-radius .4s,background .4s}
+.ky .m .f{background:var(--cap);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--k)*.045);color:var(--ink);box-shadow:inset 0 0 0 1.5px #ffffff40}
+.ky .f::before{content:"";position:absolute;inset:7%;border-radius:inherit;background:linear-gradient(#10172b1c,#10172b05 55%,#ffffff2e);transition:border-radius .4s}
+.ky .f span{position:relative;font-weight:800;font-size:calc(var(--k)*.47);line-height:.86;letter-spacing:-.03em}.kb.f1 .f span{font-family:var(--mono)}
+.ky .f small{position:relative;font-size:max(12px,calc(var(--k)*.105));font-weight:600;line-height:1}
+.ky:focus-visible .f{box-shadow:inset 0 0 0 5px var(--ink)}
+@media (hover:hover){.ky:hover:not(.dn) .m{transform:translateZ(calc(var(--h)*-.1))}}
+.kb.in .ky .m{transform:translateZ(calc(var(--h)*-1.15));transition:none}
+.kb{--r:27%}.kb.r1{--r:50%}.kb.r2{--r:9%}
+.kb-s{position:absolute;left:0;right:0;bottom:clamp(12px,2.2svh,22px);display:flex;justify-content:center;align-items:center;gap:12px;padding:0 14px}
+.kb-s span{background:#fafcff;color:#10172b;border-radius:22px;padding:11px 20px;font-size:17px;font-weight:600;line-height:22px;text-align:center;text-wrap:balance}
+.kb-s button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:#fafcff;color:#10172b}.kb-s svg{width:21px;height:21px}.kb-s button .x,.kb-s button.off .w{display:none}.kb-s button.off .x{display:inline}
+.rip{position:absolute;z-index:0;width:10px;height:10px;margin:-5px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 1.5px #2b4bff55,inset 0 0 0 1px #2b4bff33;animation:rip 1s cubic-bezier(.1,.6,.3,1) forwards}.night .rip{box-shadow:0 0 0 1.5px #b9c8ff66}
+@keyframes rip{to{transform:scale(150);opacity:0}}
+.h6 .ctas .btn.call{animation:call .7s 3}@keyframes call{40%{transform:scale(1.07)}}
+@media (max-width:700px),(max-width:1000px) and (orientation:portrait){.kb-b{grid-template-columns:repeat(3,var(--k))}.ky .f span{font-size:calc(var(--k)*.44)}}
 @media (max-width:700px){
- .h6 h1{font-size:clamp(38px,min(13.2vw,8.4svh),72px);line-height:1.01}.h6 h1 span{display:inline;white-space:normal}.h6 .badge{font-size:14px;padding:7px 14px 7px 12px}
+ .h6{min-height:700px}
+ .h6 h1{font-size:clamp(38px,min(13.2vw,8.4svh),72px);line-height:1.01em}.h6 h1 span{display:inline;white-space:normal}.h6 h1.f1{--f:.72em}.h6 h1.f2{--f:.8em}.h6 h1.f1,.h6 h1.f2{min-height:3.03em}.h6 .badge{font-size:14px;padding:7px 14px 7px 12px}
  .h6 .ctas{width:100%;gap:8px;flex-wrap:nowrap}.h6 .ctas .btn{flex:1 1 auto;justify-content:center;padding:17px 10px;font-size:15px;white-space:nowrap}.h6 .btn-ghost{padding:15px 10px}
- .sc a{border-radius:16px}.sc .cd{padding:14px;font-size:12px}
+ .kb-s{bottom:10px;gap:8px}.kb-s span{font-size:16px;padding:11px 16px}
 }
+@media (prefers-reduced-motion:reduce){.rip,.h6 h1 em,.h6 .ctas .btn.call{animation:none}.rip{display:none}}
 
 /* ===== другий екран: роботи ===== */
 .links{position:absolute;left:50%;transform:translateX(-50%)}nav{position:relative}
 .h6-t{padding-top:clamp(12px,4svh,48px)}
-.w7{--text:#10172b;--muted:#46506a;--acc:#2b4bff;--acc-ink:#f5f8ff;padding:clamp(72px,9vw,128px) 0 clamp(72px,8vw,112px);color:var(--text);background:linear-gradient(#b9c8ff 0,#edf1f7 460px)}
+.w7{--text:#10172b;--muted:#46506a;--acc:#2b4bff;--acc-ink:#f5f8ff;padding:clamp(72px,9vw,128px) 0 clamp(72px,8vw,112px);color:var(--text);background:linear-gradient(var(--g3) 120px,#edf1f7 0)}.w7::before{content:"";position:absolute;inset:0;border-radius:44px 44px 0 0;background:linear-gradient(#b9c8ff 0,#edf1f7 460px)}
 .w7-h{max-width:1180px;margin:0 auto clamp(36px,4.5vw,64px);text-align:center}
 .w7-h h2{font-size:clamp(36px,5.2vw,76px);font-weight:800;line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
 .w7-h p{margin:18px auto 0;max-width:34em;font-size:clamp(17px,1.45vw,20px);line-height:1.5;color:var(--muted);text-wrap:balance}
@@ -230,10 +264,10 @@ footer{position:relative;z-index:1;background:#b9c8ff;overflow:hidden}
   <div class="h6-t">
     <div class="badge"><i></i><span data-i="badge">Беру нові проєкти</span></div>
     <h1><span data-i="hl0">Роблю сайти, які</span> <span data-i="hl1">хочеться роздивлятись</span></h1>
-    <p class="sub" data-i="sub">Я Максим Смолій. Дизайн, тексти й запуск під ключ до 14 днів.</p>
+    <p class="sub" data-i="sub">Дизайн, тексти й запуск під ключ до 14 днів.</p>
     <div class="ctas"><a class="btn btn-acc" href="#contact" data-go data-i="cta1">Обговорити проєкт</a><a class="btn btn-ghost" href="#prices" data-i="cta2">Скільки коштує сайт</a></div>
   </div>
-</div><div class="sc" id="sc"><div class="sc-r" id="scR"></div></div></header>
+</div><div class="kb in" id="kb"><div class="kb-b" id="kbB"></div><div class="kb-s"><span id="kbT" role="status"></span><button id="kbM" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.500L11 19z" fill="currentColor"/><path class="w" d="M15 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="m16 9.500 5 5m0-5-5 5"/></svg></button></div></div></header>
 
 <section class="sec w7" id="works"><div class="wrap">
   <div class="w7-h"><h2 data-i="wH">У кожного сайту своя ідея</h2><p data-i="wLead">Шаблонів не беру. Спершу шукаю, що зачепить саме ваших клієнтів, і вже довкола цього будую сайт.</p></div>
@@ -304,7 +338,7 @@ const T = {
     badge:"Беру нові проєкти",
     hl0:"Роблю сайти, які",
     hl1:"хочеться роздивлятись",
-    sub:"Я Максим Смолій. Дизайн, тексти й запуск під ключ до 14 днів.",
+    sub:"Дизайн, тексти й запуск під ключ до 14 днів.",
     cta1:"Обговорити проєкт",
     cta2:"Скільки коштує сайт",
     wH:"У кожного сайту своя ідея",
@@ -392,7 +426,7 @@ const T = {
     badge:"Taking new projects",
     hl0:"I build websites",
     hl1:"people want to explore",
-    sub:"I’m Maxym Smolii. Design, copy and launch, turnkey in up to 14 days.",
+    sub:"Design, copy and launch, turnkey in up to 14 days.",
     cta1:"Discuss a project",
     cta2:"See prices",
     wH:"Every site has its own idea",
@@ -485,32 +519,58 @@ function applyLang(){
   h6Lang(); s8Set(); renderWorks(); renderPricing(); renderFaq(); renderBrief();
 }
 
-/* ---------- перший екран: панорама робіт ---------- */
+/* ---------- перший екран: клавіатура SMOLII ---------- */
 (function(){
-  const W=[["shugai","https://shugai.com.ua/",{uk:"Шугай",en:"Shugai"}],["vice-city","vice-city/",{uk:"Vice City, фан-концепт",en:"Vice City, fan concept"}],["brandchef","https://brandchef.netlify.app/",{uk:"Бренд-шеф",en:"Brand Chef"}],["emal","https://emal-smolii.netlify.app/",{uk:"Емаль",en:"Emal"}]];
-  const S=$("#sc"), G=$("#scR"), calm=matchMedia("(prefers-reduced-motion:reduce)").matches, N=12, ST=360/N;
-  let mob=null, R=0, a=0, v=0, drag=0, sx=0, sa=0, moved=0, hov=0, vis=true, px=0, tp=0, lastT=0; const C=[];
-  const code=(k,n)=>`<b>&lt;site</b> <i>"${k}"</i><b>&gt;</b>\n  &lt;h1&gt;${n}&lt;/h1&gt;\n  &lt;design <i>"custom"</i> /&gt;\n  &lt;copy <i>"written"</i> /&gt;\n  &lt;motion <i>"on"</i> /&gt;\n  &lt;button&gt;<i>…</i>&lt;/button&gt;\n<b>&lt;/site&gt;</b>`;
-  function make(){ G.innerHTML=""; C.length=0; for(let i=0;i<N;i++){ const w=W[i%4], e=document.createElement("a"); e.href=w[1]; e.target="_blank"; e.rel="noopener"; e.draggable=false; if(i>3){ e.tabIndex=-1; e.setAttribute("aria-hidden","true"); }
-      e.innerHTML=`<img src="img/hero/${w[0]}-${mob?"m":"d"}.webp" alt="" draggable="false"><span class="cd" aria-hidden="true">${code(w[0],w[2].uk)}</span><span class="nm">${w[2][lang]}</span>`; e.setAttribute("aria-label",w[2][lang]); G.appendChild(e); C.push(e); } }
-  function size(){ const vw=innerWidth, m=vw<700; if(m!==mob){ const first=mob===null; mob=m; make(); if(!first||calm) C.forEach(e=>e.classList.add("ok")); }
-    const sh=S.clientHeight; let w,h; if(m){ w=Math.min(vw*.56,250); h=w*1.846; } else { h=Math.max(250,Math.min(vw*(vw<1100?.5:.235),sh*(vw<1100?.72:.98))); w=h*1.739; }
-    R=w/2/Math.tan(Math.PI/N)*1.045; const p=R*(m?1.15:.93); S.style.setProperty("--p",p+"px"); S.style.setProperty("--w",w+"px"); S.style.setProperty("--h",h+"px"); S.style.setProperty("--t",(m?18:Math.max(10,(sh-h*.86)*(vw<1100?.45:.28)))+"px"); G._z=R*(m?.92:.8); }
-  function draw(){ G.style.transform=`translateZ(${G._z.toFixed(1)}px) rotateX(${(tp*1.6).toFixed(2)}deg) rotateY(${(a+px*2.2).toFixed(3)}deg)`; C.forEach((e,i)=>{ let q=((a-i*ST)%360+540)%360-180; e.style.visibility=Math.abs(q)>78?"hidden":""; }); }
-  function place(){ C.forEach((e,i)=>e.style.transform=`rotateY(${-i*ST}deg) translateZ(${-R}px)`); }
-  function tick(n){ if(!vis) return; const dt=Math.min(50,n-lastT||16); lastT=n; if(!drag){ v*=Math.pow(.94,dt/16); if(!calm&&!hov) a-=dt*.0034; a+=v*dt/16; } px+=(tx-px)*.05; tp+=(ty-tp)*.05; draw(); requestAnimationFrame(tick); }
-  let tx=0, ty=0; $("#h6").addEventListener("pointermove",e=>{ if(e.pointerType==="mouse"){ tx=e.clientX/innerWidth*2-1; ty=1-e.clientY/innerHeight*2; } });
-  S.addEventListener("pointerdown",e=>{ drag=1; sx=e.clientX; sa=a; moved=0; v=0; });
-  addEventListener("pointermove",e=>{ if(!drag) return; const d=e.clientX-sx, k=mob?.2:.075; if(Math.abs(d)>6&&!moved){ moved=1; S.classList.add("dr"); } if(moved){ const na=sa+d*k; v=(na-a)*.5; a=na; if(calm) draw(); } });
-  const up=()=>{ drag=0; S.classList.remove("dr"); }; addEventListener("pointerup",up); addEventListener("pointercancel",up);
-  S.addEventListener("click",e=>{ if(moved){ e.preventDefault(); moved=0; } },true); S.addEventListener("dragstart",e=>e.preventDefault());
-  S.addEventListener("pointerover",e=>{ if(e.pointerType==="mouse") hov=!!e.target.closest("a"); }); S.addEventListener("pointerleave",()=>hov=0);
-  S.addEventListener("focusin",e=>{ const i=C.indexOf(e.target); if(i>=0&&e.target.matches(":focus-visible")){ a=i*ST; hov=1; draw(); } }); S.addEventListener("focusout",()=>hov=0);
-  const re=()=>{ size(); place(); draw(); }; addEventListener("resize",re); re();
-  new IntersectionObserver(e=>{ const q=e[0].isIntersecting; if(q&&!vis){ vis=q; lastT=0; requestAnimationFrame(tick); } vis=q; }).observe(S); requestAnimationFrame(tick);
-  /* код перетворюється на сайти: від центру до країв */
-  const show=()=>[0,1,N-1,2,N-2,3,N-3,4,N-4,5,N-5,6].forEach((i,k)=>setTimeout(()=>C[i]&&C[i].classList.add("ok"),700+k*230)); if(!calm) show();
-  window.h6Lang=()=>C.forEach((e,i)=>{ const t=W[i%4][2][lang]; e.querySelector(".nm").textContent=t; e.setAttribute("aria-label",t); });
+  const X={uk:{w:["світло","рух","форма","шрифт","колір","разом"],hint:"Натисніть будь-яку клавішу",did:["Змінили світло","Додали рух","Змінили форму","Змінили шрифт","Змінили колір","Усе разом"],left:n=>n===1?"Ще 1 клавіша":n<5?`Ще ${n} клавіші`:`Ще ${n} клавіш`,all:"Шість натисків, і сайт уже інший. Яким буде ваш?",son:"Вимкнути звук",soff:"Увімкнути звук"},
+    en:{w:["light","motion","shape","type","colour","all"],hint:"Press any key",did:["Light changed","Motion added","Shape changed","Type changed","Colour changed","All together"],left:n=>n===1?"1 key left":`${n} keys left`,all:"Six presses and it’s a different site. What will yours be?",son:"Mute sound",soff:"Turn sound on"}};
+  const H=$("#h6"), K=$("#kb"), B=$("#kbB"), Tx=$("#kbT"), Mu=$("#kbM"), h1=H.querySelector("h1"), root=document.documentElement, calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const L=[..."SMOLII"], Q=innerWidth<700?7:10, keys=[], seen=new Set(), wait=ms=>new Promise(r=>setTimeout(r,ms));
+  let font=0, shape=0, col=0, msg=null, mute=false, vis=true, busy=false, fin=false, touched=false, ptr="", nextI=4;
+  /* будуємо об'єм шарами */
+  let h='<i class="s"></i>'; for(let z=5;z>=0;z--) h+=`<i class="${z?"":"t"}" style="--z:${z}"></i>`; B.innerHTML=h;
+  L.forEach((c,i)=>{ const b=document.createElement("button"); b.type="button"; b.className="ky"; let s='<span class="o"></span><span class="g"></span><span class="m">';
+    for(let q=0;q<=Q;q++){ const p=q/Q, e=p>.86?(p-.86)/.14:0; s+=`<b style="--q:${p.toFixed(3)};--s:${(1-p*.13-e*e*.025).toFixed(4)};--d:${Math.round(40-p*28)}%"${q===Q?' class="f"':""}>${q===Q?`<span>${c}</span><small></small>`:""}</b>`; }
+    b.innerHTML=s+"</span>"; B.appendChild(b); keys.push(b);
+    b.addEventListener("pointerdown",e=>{ ptr=e.pointerType; if(ptr==="mouse"&&e.button===0) hit(i); });
+    b.addEventListener("click",e=>{ if(e.detail===0||ptr!=="mouse") hit(i); }); });
+
+  /* звук: механічний клац і м'яка нота, усе синтезоване */
+  let A=null, out, rev, nz; const N=[261.63,329.63,392,440,523.25,659.25];
+  function audio(){ if(mute) return false; if(!A){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return false; A=new C(); const c=A.createDynamicsCompressor(); out=A.createGain(); out.gain.value=2.4; c.threshold.value=-14; c.knee.value=8; c.ratio.value=14; c.attack.value=.001; c.release.value=.12; const z=A.createGain(); z.gain.value=1; out.connect(c); c.connect(z); z.connect(A.destination);
+      nz=A.createBuffer(1,A.sampleRate*.2,A.sampleRate); const d=nz.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+      const ir=A.createBuffer(2,A.sampleRate*.9,A.sampleRate); for(let k=0;k<2;k++){ const r=ir.getChannelData(k); for(let i=0;i<r.length;i++) r[i]=(Math.random()*2-1)*Math.pow(1-i/r.length,3.2); } rev=A.createConvolver(); rev.buffer=ir; const g=A.createGain(); g.gain.value=.16; rev.connect(g); g.connect(out); }
+    if(A.state!=="running") A.resume(); return true; }
+  function noise(t,f,q,v,d){ const s=A.createBufferSource(), b=A.createBiquadFilter(), g=A.createGain(); s.buffer=nz; b.type="bandpass"; b.frequency.value=f; b.Q.value=q; g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0004,t+d); s.connect(b); b.connect(g); g.connect(out); s.start(t,Math.random()*.05,d+.02); }
+  function tone(t,f,v,d,f2){ const o=A.createOscillator(), g=A.createGain(); o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+d); g.gain.setValueAtTime(.0004,t); g.gain.exponentialRampToValueAtTime(v,t+.004); g.gain.exponentialRampToValueAtTime(.0004,t+d); o.connect(g); g.connect(out); if(!f2) g.connect(rev); o.start(t); o.stop(t+d+.03); }
+  function down(i,v=1){ if(!audio()) return; const t=A.currentTime+.002, r=.94+Math.random()*.12; noise(t,3100*r,1.1,.55*v,.022); noise(t+.004,720*r,1.6,1.15*v,.06); tone(t+.003,215*r,.55*v,.085,92); tone(t+.012,N[i],.17*v,.75); tone(t+.012,N[i]*3.98,.035*v,.16); }
+  function up(v=1){ if(mute||!A) return; const t=A.currentTime+.002; noise(t,4300,1.4,.2*v,.014); noise(t,1300,1.6,.22*v,.028); }
+
+  function say(){ const x=X[lang]; Tx.textContent=msg===null?x.hint:msg==="all"?x.all:seen.size<6?`${x.did[msg]}. ${x.left(6-seen.size)}`:x.did[msg]+"."; Mu.setAttribute("aria-label",mute?x.soff:x.son); Mu.setAttribute("aria-pressed",mute); }
+  function hop(){ if(calm) return; let n=0; h1.querySelectorAll("[data-i]").forEach(s=>{ const t=T[lang][s.dataset.i]; s.setAttribute("aria-label",t); s.innerHTML=t.split(" ").map(w=>`<span style="display:inline-block;white-space:nowrap;font-size:1em" aria-hidden="true">${[...w].map(c=>`<em style="--n:${n++}">${c}</em>`).join("")}</span>`).join(" "); }); clearTimeout(hop.t); hop.t=setTimeout(plain,1500); }
+  function plain(){ h1.querySelectorAll("[data-i]").forEach(s=>{ s.textContent=T[lang][s.dataset.i]; s.removeAttribute("aria-label"); }); }
+  const setF=n=>{ font=n; h1.classList.toggle("f1",n===1); h1.classList.toggle("f2",n===2); K.classList.toggle("f1",n===1); };
+  const setS=n=>{ shape=n; K.classList.toggle("r1",n===1); K.classList.toggle("r2",n===2); H.style.setProperty("--br",["100px","22px","10px"][n]); };
+  const setC=n=>{ col=n; K.classList.toggle("c1",n===1); K.classList.toggle("c2",n===2); };
+  const FX=[()=>root.classList.toggle("night"),hop,()=>setS((shape+1)%3),()=>setF((font+1)%3),()=>setC((col+1)%3),null];
+  function press(i,v,ms=95){ const k=keys[i]; k.classList.add("dn"); down(i,v); ripple(k); clearTimeout(k._t); k._t=setTimeout(()=>{ k.classList.remove("dn"); up(v); },ms); }
+  function ripple(k){ if(calm) return; const a=k.getBoundingClientRect(), b=H.getBoundingClientRect(), e=document.createElement("span"); e.className="rip"; e.style.left=a.left+a.width/2-b.left+"px"; e.style.top=a.top+a.height/2-b.top+"px"; H.prepend(e); setTimeout(()=>e.remove(),1000); }
+  async function wave(end){ busy=true; hop(); for(let i=0;i<6;i++){ press(i,.8,120); if(end){ if(i===1) root.classList.add("night"); if(i===2) setS(1); if(i===3) setF(0); if(i===4) setC(0); } else { if(i===1) FX[0](); if(i===2) FX[2](); if(i===4) FX[4](); } await wait(105); } await wait(260); if(audio()){ const t=A.currentTime+.01; [0,2,4,5].forEach((n,j)=>tone(t+j*.012,N[n]/(j?1:2),.13,1.5)); } keys.forEach((k,i)=>{ k.classList.add("dn"); setTimeout(()=>k.classList.remove("dn"),160); }); await wait(300); busy=false; }
+  async function hit(i){ touched=true; K.classList.remove("in"); if(busy) return; seen.add(i); msg=i; if(i===5) await wave(); else { press(i,1); FX[i](); }
+    say(); if(seen.size===6&&!fin){ fin=true; busy=true; await wait(i===5?500:800); await wave(1); busy=false; msg="all"; say(); const c=H.querySelector(".ctas .btn-acc"); c.classList.add("call"); setTimeout(()=>c.classList.remove("call"),2300); } }
+  Mu.onclick=()=>{ mute=!mute; Mu.classList.toggle("off",mute); say(); if(!mute) down(4,.6); };
+  /* справжня клавіатура теж працює */
+  addEventListener("keydown",e=>{ if(!vis||e.repeat||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||"")) return; let i=["KeyS","KeyM","KeyO","KeyL"].indexOf(e.code); if(e.code==="KeyI"){ i=nextI; nextI=nextI===4?5:4; } if(i>=0) hit(i); });
+
+  function size(){ const w=innerWidth, m=matchMedia("(max-width:700px),(max-width:1000px) and (orientation:portrait)").matches, sh=K.clientHeight; const k=m?Math.min((w-52)/3.7,(sh-70)/2.08,176):Math.min((sh-78)/1.24,(w-90)/7.5,184); K.style.setProperty("--k",Math.max(46,k).toFixed(1)+"px"); base=m?40:50; draw(); }
+  let base=50, tx=0, ty=0, px=0, py=0, on=0; function draw(){ B.style.setProperty("--rx",(base-py*5).toFixed(2)); B.style.setProperty("--ry",(px*5).toFixed(2)); B.style.setProperty("--rz",(px*-2.5).toFixed(2)); }
+  function tick(){ px+=(tx-px)*.09; py+=(ty-py)*.09; draw(); if(vis&&Math.abs(tx-px)+Math.abs(ty-py)>.002) requestAnimationFrame(tick); else on=0; }
+  if(!calm) H.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse") return; tx=e.clientX/innerWidth*2-1; ty=e.clientY/innerHeight*2-1; if(!on){ on=1; requestAnimationFrame(tick); } });
+  addEventListener("resize",size); size(); if(document.fonts) document.fonts.ready.then(size);
+  new IntersectionObserver(e=>{ vis=e[0].isIntersecting; },{threshold:.15}).observe(H);
+  /* клавіші виринають по черзі, потім одна тихо підказує */
+  if(calm) K.classList.remove("in"); else (async()=>{ keys.forEach(k=>k.classList.add("dn")); await wait(350); K.classList.remove("in"); for(const k of keys){ k.classList.remove("dn"); await wait(95); }
+    for(let n=0;n<3;n++){ await wait(n?10000:2200); if(touched) return; if(vis){ keys[n].classList.add("dn"); setTimeout(()=>keys[n].classList.remove("dn"),170); } } })();
+  window.h6Lang=()=>{ clearTimeout(hop.t); plain(); keys.forEach((k,i)=>{ k.querySelector("small").textContent=X[lang].w[i]; k.setAttribute("aria-label",`${L[i]}, ${X[lang].w[i]}`); }); say(); };
 })();
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
 
