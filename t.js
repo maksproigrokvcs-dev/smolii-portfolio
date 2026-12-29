@@ -2,9 +2,10 @@
    Рахує: час на кожному блоці, глибину прокрутки, натискання, блок виходу.
    Жодних імен, контактів чи вмісту полів — тільки поведінка на сторінці. */
 (() => {
-  if (navigator.webdriver) return;
+  if (navigator.webdriver || /bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)) return;
   const rnd = () => [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2, "0")).join("");
-  const site = (location.pathname.match(/\/concepts\/([^/]+)/) || [])[1];
+  const main = /^\/(index(\.html)?)?$/.test(location.pathname); // головна SMOLII
+  const site = main ? "smolii" : (location.pathname.match(/\/concepts\/([^/]+)/) || [])[1];
   if (!site) return;
 
   let n = 1;
@@ -20,7 +21,7 @@
 
   const clean = s => String(s || "").replace(/\s+/g, " ").trim();
   // блоки сторінки: секції верхнього рівня з видимою висотою
-  const blocks = [...document.querySelectorAll("section, footer")]
+  const blocks = [...document.querySelectorAll(main ? "#h6, section, footer" : "section, footer")]
     .filter(el => !el.parentElement.closest("section, footer"))
     .map((el, i) => {
       const h = el.querySelector("h1, h2");
@@ -52,18 +53,18 @@
 
   addEventListener("click", e => {
     const t = e.target.closest("a, button, [role=button], summary, label, img, input, select, .slot, [data-slot]");
-    if (!t) return;
+    if (!t || t.closest(".ky")) return; // клавіатуру рахуємо окремо, числом
     let l = t.dataset.track || t.getAttribute("aria-label") || "";
     if (!l && t.tagName === "IMG") l = "фото" + (t.alt ? ": " + t.alt : "");
     if (!l && /^(INPUT|SELECT)$/.test(t.tagName)) l = "поле: " + (t.name || t.placeholder || t.type || "");
-    if (!l) l = t.textContent;
+    if (!l) l = (t.closest("#q12q") ? "питання: " : "") + t.textContent;
     l = clean(l).slice(0, 50); if (!l) return;
     const b = blocks.find(x => x.el.contains(t)) || cur();
     if (S.clicks.length < 80) S.clicks.push([S.dur, l, b ? b.label : ""]);
     dirty = true;
   }, true);
 
-  const pack = end => JSON.stringify({ ...S, end, secs: live().map(b => [b.label, b.t]) });
+  const pack = end => JSON.stringify({ ...S, ...(window.SMS || {}), end, secs: live().map(b => [b.label, b.t]) });
   const send = end => {
     if (!dirty && !end) return;
     dirty = false;
@@ -73,7 +74,7 @@
   };
 
   setTimeout(() => send(false), 4000);
-  setInterval(() => send(false), 20000);
+  setInterval(() => send(false), main ? 60000 : 20000);
   addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") send(true); });
   addEventListener("pagehide", () => send(true));
 })();

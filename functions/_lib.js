@@ -36,9 +36,12 @@ export function memLimit(key, limit, windowMs) {
 export async function kvLimit(env, key, limit, windowSec) {
   if (!env.DB) return true;
   const k = `rl:${key}:${Math.floor(Date.now() / 1000 / windowSec)}`;
-  const n = parseInt((await env.DB.get(k)) || "0", 10);
-  if (n >= limit) return false;
-  await env.DB.put(k, String(n + 1), { expirationTtl: Math.max(60, windowSec * 2) });
+  // якщо сховище вичерпало денний ліміт, заявку краще пропустити, ніж загубити
+  try {
+    const n = parseInt((await env.DB.get(k)) || "0", 10);
+    if (n >= limit) return false;
+    await env.DB.put(k, String(n + 1), { expirationTtl: Math.max(60, windowSec * 2) });
+  } catch {}
   return true;
 }
 
