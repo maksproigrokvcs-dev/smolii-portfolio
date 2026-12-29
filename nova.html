@@ -134,7 +134,8 @@ html{--g1:#f1f4f9;--g2:#e6ecf8;--g3:#b9c8ff;transition:--g1 .35s,--g2 .35s,--g3 
 .o7-n.on i{background:#2b4bff;border-color:#f5f8ff;box-shadow:0 0 0 8px #10172bcc,0 0 44px 6px #2b4bff}.o7-n.on svg{stroke:#f5f8ff}
 @media (hover:hover){.o7-n:hover:not(.on) i{background:#2a3866}}
 .o7-e{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 28px;margin-top:clamp(28px,4.4svh,48px);text-align:center}.o7-e b{font-size:clamp(24px,2.3vw,32px);font-weight:800;letter-spacing:-.03em}.o7-e .btn{padding:17px 28px;font-size:16px;background:#2b4bff;color:#f5f8ff}
-@media (max-width:900px){.o7-p{border-radius:32px;padding:40px 0}.o7-g{grid-template-columns:minmax(0,1fr);gap:22px}.o7-s{order:-1}.o7-t{text-align:center;min-height:var(--th,0)}.o7-t h3{margin:8px auto 10px;font-size:clamp(26px,6.8vw,38px)}.o7-t p{font-size:17px;max-width:32em;margin:0 auto}.o7-t a{margin-top:18px}.o7-f{border-radius:16px}.o7-n i{box-shadow:0 0 0 5px #10172bcc}.o7-n span{top:calc(100% + 6px);font-size:15px;padding:2px 8px}}
+.o7-i{position:absolute;z-index:4;left:calc(50% + var(--w)*.27);bottom:4px;display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;line-height:1.2;color:#10172b;background:#d9e1ff;border-radius:100px;padding:9px 16px;white-space:nowrap;pointer-events:none;transition:opacity .35s}.o7-i::before{content:"";width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310172b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500'/%3E%3C/svg%3E") center/contain no-repeat}.o7-i[hidden]{display:none}.o7-i.off{opacity:0}
+@media (max-width:900px){.o7-i{left:50%;bottom:auto;top:calc(var(--h) - 46px);translate:-50%;font-size:15px}.o7-p{border-radius:32px;padding:40px 0}.o7-g{grid-template-columns:minmax(0,1fr);gap:22px}.o7-s{order:-1}.o7-t{text-align:center;min-height:var(--th,0)}.o7-t h3{margin:8px auto 10px;font-size:clamp(26px,6.8vw,38px)}.o7-t p{font-size:17px;max-width:32em;margin:0 auto}.o7-t a{margin-top:18px}.o7-f{border-radius:16px}.o7-n i{box-shadow:0 0 0 5px #10172bcc}.o7-n span{top:calc(100% + 6px);font-size:15px;padding:2px 8px}}
 @media (max-width:430px){.h6 .ctas .btn{font-size:14.5px;padding-left:6px;padding-right:6px}}@media (max-width:374px){.h6 .ctas .btn{font-size:13.5px;letter-spacing:-.01em}}
 @media (prefers-reduced-motion:reduce){.o7-t{transition:none}}
 
@@ -288,7 +289,7 @@ footer{position:relative;z-index:1;background:#b9c8ff;overflow:hidden}
   <h2 data-i="wH">У кожного сайту своя ідея</h2>
   <div class="o7-g">
     <div class="o7-t" id="oT" aria-live="polite"><small></small><h3></h3><p></p><a target="_blank" rel="noopener"></a></div>
-    <div class="o7-s" id="cases"><svg class="o7-o" aria-hidden="true"><ellipse class="b"/><ellipse/></svg><div class="o7-c"><div class="o7-r" id="oR"></div></div></div>
+    <div class="o7-s" id="cases"><svg class="o7-o" aria-hidden="true"><ellipse class="b"/><ellipse/></svg><div class="o7-c"><div class="o7-r" id="oR"></div></div><span class="o7-i" id="oI" data-i="oHint">Покрутіть коло</span></div>
   </div>
   <div class="o7-e"><b data-i="wMoreH">Яка ідея буде у вашого?</b><a class="btn" href="#contact" data-go data-i="wMoreB">Обговорити проєкт</a></div>
 </div></div></section>
@@ -353,6 +354,7 @@ const T = {
     sub:"Дизайн, тексти й запуск під ключ до 14 днів.",
     cta1:"Обговорити проєкт",
     cta2:"Скільки коштує сайт",
+    oHint:"Покрутіть коло",
     wH:"У кожного сайту своя ідея",
     wMoreH:"Яка ідея буде у вашого?",
     wMoreB:"Обговорити проєкт",
@@ -425,6 +427,7 @@ const T = {
     sub:"Design, copy and launch, turnkey in up to 14 days.",
     cta1:"Discuss a project",
     cta2:"See prices",
+    oHint:"Spin the ring",
     wH:"Every site has its own idea",
     wMoreH:"What will yours be?",
     wMoreB:"Discuss a project",
@@ -558,7 +561,7 @@ const sleep = ms => new Promise(r=>setTimeout(r,ms));
 let s8Set=()=>{};
 (function(){
   const S=$("#vS"), A=$("#vA"), B=$("#vB"), P=$("#vP"), Nv=$("#vN"), Rg=$("#vR"), I=$("#vI"), Tx=$("#vT"), U=$("#vU"), calm=matchMedia("(prefers-reduced-motion:reduce)").matches, cl=v=>Math.max(0,Math.min(1,v));
-  let p=0, to=0, raf=0, used=false, cur=-1, txt=[], sp=[], mode=0, sx=0, sp0=0, seen=false;
+  let p=1/6, to=1/6, raf=0, used=false, cur=-1, txt=[], sp=[], mode=0, sx=0, sp0=0;
   const fl=(x,y,r,c,m,i)=>`<g class="fl" style="--x:${x};--y:${y};--i:${i}">${[0,1,2,3,4,5,6].map(k=>`<ellipse cx="0" cy="${-r*.62}" rx="${r*.36}" ry="${r*.52}" fill="${c}" transform="rotate(${k*360/7})"/>`).join("")}<circle r="${r*.34}" fill="${m}"/></g>`;
   const art=`<svg viewBox="0 0 380 320"><circle class="ci" cx="190" cy="152" r="146"/><g class="sw"><path class="st" d="M190 262C176 200 130 170 104 126M190 262C190 200 186 150 186 92M190 262C204 200 252 172 276 128M190 262C182 214 156 196 146 186M190 262C200 214 226 198 236 190"/><path class="lf" d="M162 214c-34 4-52-10-58-28 28-4 48 6 58 28zM218 214c34 4 52-10 58-28-28-4-48 6-58 28z"/>${fl(104,118,58,"#d6336c","#ffd43b",1)}${fl(276,120,58,"#e8590c","#ffe8cc",2)}${fl(146,190,38,"#ff8fab","#fff0f3",3)}${fl(238,192,38,"#f06595","#ffd43b",4)}${fl(188,82,66,"#b01e52","#ffa8c5",0)}</g><path d="M136 236h108l-15 74q-1 8-9 8h-60q-8 0-9-8z" fill="#3d0f22"/><path d="M128 226h124v20H128z" fill="#5a1b35"/></svg>`;
   const row=(c,k,h)=>`<div class="${c}" style="--k:${k}">${h}</div>`;
@@ -580,7 +583,8 @@ let s8Set=()=>{};
   S.addEventListener("pointerdown",e=>{ if(e.button) return; mode=1; sx=e.clientX; sp0=to; }); addEventListener("pointermove",e=>{ if(mode!==1) return; const d=e.clientX-sx; if(Math.abs(d)>6||used&&to!==sp0){ touch(); to=cl(sp0+d/S.clientWidth*1.15); go(); } }); const up=()=>{ if(mode) mode=0; }; addEventListener("pointerup",up); addEventListener("pointercancel",up);
   function size(){ const m=innerWidth<=700, W=S.clientWidth, h=m?Math.min(W/480*600*.94+26,innerHeight*.62):Math.max(330,Math.min(640,W*.62+30,innerHeight-378)); S.style.setProperty("--sh",h.toFixed(0)+"px"); S.style.setProperty("--s",Math.min((W-(m?24:120))/(m?480:960),(h-(m?26:36))/(m?600:520)).toFixed(4)); }
   addEventListener("resize",size); s8Set=()=>{ build(); size(); draw(); };
-  new IntersectionObserver((e,o)=>{ if(!e[0].isIntersecting||seen) return; seen=true; o.disconnect(); if(used) return; to=1/6; go(); if(!calm) setTimeout(()=>{ if(used) return; to=.27; go(); setTimeout(()=>{ if(used) return; to=1/6; go(); },900); },1700); },{threshold:.5}).observe(S);
+  /* підказка: повзунок ворухнеться, лише коли його вже добре видно */
+  if(!calm) new IntersectionObserver((e,o)=>{ if(!e[0].isIntersecting) return; o.disconnect(); setTimeout(()=>{ if(used) return; to=.3; go(); setTimeout(()=>{ if(used) return; to=1/6; go(); },1000); },450); },{threshold:1,rootMargin:"0px 0px -9% 0px"}).observe(Rg);
 })();
 
 /* ---------- роботи: кільце крутить об'ємний екран ---------- */
@@ -607,20 +611,18 @@ let renderWorks=()=>{};
     const j=mod(Math.round(-a/st),n);
     if(j!==cur){ cur=j; N.forEach((e,i)=>{ e.classList.toggle("on",i===j); e.setAttribute("aria-pressed",i===j); }); clearTimeout(X._t); if(calm) fill(j); else { X.classList.add("sw"); X._t=setTimeout(()=>{ fill(cur); X.classList.remove("sw"); },190); } } }
   function run(){ raf=0; if(mode===1) return; const f=to-a; v=v*.78+f*.055; a+=v; if(Math.abs(f)<.05&&Math.abs(v)<.05){ a=to; v=0; draw(); return; } draw(); raf=requestAnimationFrame(run); }
-  const go=()=>{ if(calm){ a=to; draw(); return; } if(!raf) raf=requestAnimationFrame(run); };
+  const go=()=>{ $("#oI").classList.add("off"); if(calm){ a=to; draw(); return; } if(!raf) raf=requestAnimationFrame(run); };
   function pick(i){ const q=-i*st; to=q+360*Math.round((a-q)/360); if(Math.abs(to-a)>.1)go(); }
   S.addEventListener("pointerdown",e=>{ if(e.button) return; mode=1; sx=lx=e.clientX; lt=e.timeStamp; sa=a; v=0; moved=false; });
-  addEventListener("pointermove",e=>{ if(mode!==1) return; const d=e.clientX-sx; if(!moved&&Math.abs(d)>7){ moved=true; S.classList.add("dr"); } if(moved){ const dt=Math.max(1,e.timeStamp-lt); v=v*.6+(e.clientX-lx)/dt*.4; lx=e.clientX; lt=e.timeStamp; a=sa+d*(g.m?.42:.24); draw(); } });
+  addEventListener("pointermove",e=>{ if(mode!==1) return; const d=e.clientX-sx; if(!moved&&Math.abs(d)>7){ moved=true; $("#oI").classList.add("off"); S.classList.add("dr"); } if(moved){ const dt=Math.max(1,e.timeStamp-lt); v=v*.6+(e.clientX-lx)/dt*.4; lx=e.clientX; lt=e.timeStamp; a=sa+d*(g.m?.42:.24); draw(); } });
   const up=()=>{ if(mode!==1) return; mode=0; S.classList.remove("dr"); if(moved){ to=Math.round((a+v*(g.m?70:60))/st)*st; to=Math.max(sa-st*Math.max(1,Math.round(Math.abs(a-sa)/st)+1),Math.min(sa+st*Math.max(1,Math.round(Math.abs(a-sa)/st)+1),to)); v*=5; go(); } else if(a!==to) go(); }; addEventListener("pointerup",up); addEventListener("pointercancel",up);
   S.addEventListener("click",e=>{ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } },true); S.addEventListener("dragstart",e=>e.preventDefault());
   S.addEventListener("keydown",e=>{ const k=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0; if(k&&n>1){ e.preventDefault(); const j=mod(cur+k,n); pick(j); N[j].focus({preventScroll:true}); } });
   addEventListener("resize",size);
-  renderWorks=()=>{ const id=T[lang].cases.map(c=>c.key).join(), same=id===ids; ids=id; C=[...T[lang].cases]; n=C.length; $("#works").hidden=!n; if(!n) return;
+  renderWorks=()=>{ const id=T[lang].cases.map(c=>c.key).join(), same=id===ids; ids=id; C=[...T[lang].cases]; n=C.length; $("#works").hidden=!n; $("#oI").hidden=n<2; if(!n) return;
     if(!same){ st=360/n; a=to=v=0; cur=-1; R.innerHTML=C.map((c,i)=>`<a class="o7-f" href="https://${c.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" draggable="false"><img src="img/first/${c.key}.webp" alt="" draggable="false" loading="lazy" decoding="async"></a>`).join(""); F=[...R.children];
       N.forEach(e=>e.remove()); N=C.map((c,i)=>{ const b=document.createElement("button"); b.type="button"; b.className="o7-n"; b.innerHTML=`<i></i>${IC[c.key]?`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[c.key]}</svg>`:`<b>${esc(cap(c.tag)[0])}</b>`}<span></span>`; b.onclick=()=>pick(i); S.appendChild(b); return b; }); }
     N.forEach((b,i)=>b.querySelector("span").textContent=cap(C[i].tag.split(",")[0])); size(); fill(cur<0?0:cur); X.classList.remove("sw"); };
-  /* коли блок з'являється вперше, кільце саме робить один оберт */
-  if(!calm) new IntersectionObserver((e,o)=>{ if(e[0].isIntersecting&&n>1){ o.disconnect(); if(mode!==1&&a===to&&cur===0){ a=-st*1.5; v=0; go(); } } },{threshold:.55}).observe(S);
 })();
 
 /* ---------- процес: календар на 14 днів заповнюється під час гортання ---------- */
