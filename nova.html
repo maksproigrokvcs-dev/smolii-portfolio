@@ -110,7 +110,7 @@ html{--g1:#f1f4f9;--g2:#e6ecf8;--g3:#b9c8ff;transition:--g1 .35s,--g2 .35s,--g3 
 .h6-t{padding-top:clamp(12px,4svh,48px)}
 .o7{color:#f5f8ff;background:linear-gradient(var(--g3) 50%,#edf1f7 0)}
 .o7-p{position:relative;overflow:hidden;border-radius:44px;background:#10172b;padding:clamp(40px,6.4svh,64px) 0 clamp(36px,5svh,56px)}
-.o7 .wrap{max-width:1500px}.o7 h2,.o7-e{position:relative;z-index:3}.o7 h2{font-size:clamp(34px,min(4.6vw,7.8svh),68px);font-weight:800;line-height:1.02;letter-spacing:-.045em;text-align:center;text-wrap:balance}
+@media (min-width:1700px){.o7 .wrap{max-width:1500px}}.o7 h2,.o7-e{position:relative;z-index:3}.o7 h2{font-size:clamp(34px,min(4.6vw,7.8svh),68px);font-weight:800;line-height:1.02;letter-spacing:-.045em;text-align:center;text-wrap:balance}
 .o7-g{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;margin-top:clamp(14px,2.6svh,30px)}
 .o7-t{position:relative;z-index:3;transition:opacity .2s,translate .3s}.o7-t.sw{opacity:0;translate:0 10px}
 .o7-t small{display:block;font-size:16px;font-weight:600;color:#b9c8ff}
@@ -411,10 +411,10 @@ const T = {
     ft:"Смолій Максим",
     s8m:["Ласкаво просимо на сайт","Детальніше","Букет, який запам’ятають","Замовити букет","чернетка","vash-biznes.com.ua"],
     cases:[
-      {key:"shugai",url:"shugai.com.ua",tag:"консультації",name:"Шугай",lead:"Замість списку послуг росте дерево",sol:"Людина знаходить на ньому, де болить саме в неї: у думках, у стосунках, у собі чи в роду. І звідти починає розмову."},
-      {key:"vice-city",url:"smolii.pages.dev/vice-city/",tag:"фан-концепт",name:"Vice City",lead:"Сайт, у який хочеться грати",sol:"Обираєте персонажа, тягнете мапу, берете місію. Про гру розповідає не текст, а сам світ гри."},
-      {key:"brandchef",url:"brandchef.netlify.app",tag:"ресторани",name:"Бренд-шеф",lead:"Послуги вибирають, як страви в меню",sol:"Натискаєте на послугу, пляшка соусу влучає в ціль, і чек збирається сам. Лишається додати його до заявки."},
-      {key:"emal",url:"emal-smolii.netlify.app",tag:"стоматологія",name:"Емаль",lead:"Візит до стоматолога, розписаний по хвилинах",sol:"Найбільше лякає невідоме. Тому ще до запису видно, що буде на кожній хвилині й скільки це коштує."}],
+      {key:"shugai",url:"shugai.com.ua",tag:"консультації",name:"Шугай",lead:"Вдарте в бубен, і сайт відгукнеться",sol:"Людина відпускає ударами зайві думки, знаходить на дереві своє питання й записується на розмову."},
+      {key:"vice-city",url:"smolii.pages.dev/vice-city/",tag:"гра, фан-концепт",name:"Vice City",lead:"Сайт, у який хочеться грати",sol:"Обираєте персонажа, тягнете мапу, берете місію. Про гру розповідає не текст, а сам світ гри."},
+      {key:"brandchef",url:"brandchef.netlify.app",tag:"ресторани",name:"Бренд-шеф",lead:"Гра, після якої просять консультацію",sol:"Власник закладу сам розставляє кухню й бачить, де вона гальмує. А далі залишає заявку."},
+      {key:"emal",url:"emal-smolii.netlify.app",tag:"стоматологія",name:"Емаль",lead:"Натисніть на зуб і побачите ціну",sol:"Пацієнт показує, що турбує, і ще до візиту знає, що робитимуть і скільки це коштує."}],
     wOpen:"Відкрити сайт",
     c11r:[[0,"Лендинг","Одна сторінка до 10 блоків. Для послуги, експерта чи реклами."],[2,"Інтернет-магазин","Каталог із фільтрами, кошик і замовлення у ваш Telegram."],[1,"Бізнес-сайт","До 5 сторінок: послуги або меню, налаштування під пошук Google і карта."]],
     from:"від",
@@ -498,10 +498,10 @@ const T = {
     ft:"Maxym Smolii",
     s8m:["Welcome to our website","Read more","Flowers they’ll remember","Order a bouquet","draft","your-business.com"],
     cases:[
-      {key:"shugai",url:"shugai.com.ua",tag:"consultations",name:"Shugai",lead:"A tree grows where a list of services would be",sol:"Visitors find where it hurts for them: thoughts, relationships, themselves or family. That is where the conversation starts."},
-      {key:"vice-city",url:"smolii.pages.dev/vice-city/",tag:"fan concept",name:"Vice City",lead:"A site you want to play",sol:"Pick a character, drag the map, take a mission. The game’s own world tells the story, not the text."},
-      {key:"brandchef",url:"brandchef.netlify.app",tag:"restaurants",name:"Brand Chef",lead:"Services picked like dishes from a menu",sol:"Tap a service, the sauce bottle hits the target and the bill adds itself up. All that’s left is to attach it to the request."},
-      {key:"emal",url:"emal-smolii.netlify.app",tag:"dentistry",name:"Emal",lead:"A dental visit, planned minute by minute",sol:"The unknown is the scariest part. So before booking you can see what happens each minute and what it costs."}],
+      {key:"shugai",url:"shugai.com.ua",tag:"consulting",name:"Shugai",lead:"Hit the drum and the site answers",sol:"Visitors let go of extra thoughts with each hit, find their question on the tree and book a talk."},
+      {key:"vice-city",url:"smolii.pages.dev/vice-city/",tag:"game, fan concept",name:"Vice City",lead:"A site you want to play",sol:"Pick a character, drag the map, take a mission. The game’s own world tells the story, not the text."},
+      {key:"brandchef",url:"brandchef.netlify.app",tag:"restaurants",name:"Brand Chef",lead:"A game that ends in a request",sol:"Owners arrange the kitchen themselves, see what slows it down and then leave a request."},
+      {key:"emal",url:"emal-smolii.netlify.app",tag:"dentistry",name:"Emal",lead:"Tap a tooth, see the price",sol:"Patients show what hurts and know what will be done and what it costs before the visit."}],
     wOpen:"Open the site",
     c11r:[[0,"Landing page","One page, up to 10 blocks. For a service, an expert or ads."],[2,"Online store","Catalogue with filters, cart and orders to your Telegram."],[1,"Business site","Up to 5 pages: services or a menu, Google search setup and a map."]],
     from:"from",
@@ -555,8 +555,6 @@ function applyLang(){
   function down(i,v=1){ if(!audio()) return; const t=A.currentTime+.002, r=.94+Math.random()*.12; noise(t,3100*r,1.1,.55*v,.022); noise(t+.004,720*r,1.6,1.15*v,.06); tone(t+.003,215*r,.55*v,.085,92); tone(t+.012,N[i],.17*v,.75); tone(t+.012,N[i]*3.98,.035*v,.16); }
   function up(v=1){ if(mute||!A) return; const t=A.currentTime+.002; noise(t,4300,1.4,.2*v,.014); noise(t,1300,1.6,.22*v,.028); }
 
-  /* ті самі звуки для кільця робіт */
-  window.smSnd={tick(){ if(!audio()) return; const t=A.currentTime+.002; noise(t,2600+Math.random()*500,2,.16,.016); noise(t+.002,900,2,.2,.024); },land(i){ if(!audio()) return; const t=A.currentTime+.002; noise(t,720,1.6,.6,.05); tone(t,190,.3,.08,95); tone(t+.01,N[i%6],.13,.8); tone(t+.01,N[i%6]*1.5,.05,.7); }};
   function say(){ const x=X[lang]; Tx.textContent=msg===null?x.hint:msg==="all"?x.all:seen.size<6?`${x.did[msg]}. ${x.left(6-seen.size)}`:x.did[msg]+"."; Mu.setAttribute("aria-label",mute?x.soff:x.son); Mu.setAttribute("aria-pressed",mute); }
   function hop(){ if(calm) return; let n=0; h1.querySelectorAll("[data-i]").forEach(s=>{ const t=T[lang][s.dataset.i]; s.setAttribute("aria-label",t); s.innerHTML=t.split(" ").map(w=>`<span style="display:inline-block;white-space:nowrap;font-size:1em" aria-hidden="true">${[...w].map(c=>`<em style="--n:${n++}">${c}</em>`).join("")}</span>`).join(" "); }); clearTimeout(hop.t); hop.t=setTimeout(plain,1500); }
   function plain(){ h1.querySelectorAll("[data-i]").forEach(s=>{ s.textContent=T[lang][s.dataset.i]; s.removeAttribute("aria-label"); }); }
@@ -615,35 +613,35 @@ let renderWorks=()=>{};
     "vice-city":'<path d="M12.500 9.500C13.500 13 13.300 17 11.500 21M7 21h10"/><path d="M12.500 9.500C10 6.500 6.500 6.500 4 9.500c3-.8 6-.8 8.500 0zM12.500 9.500C12 6 9.500 3.800 6.500 4c2.500 1 4.500 2.800 6 5.500zM12.500 9.500C15 6.500 18.500 6.700 20.500 10c-2.800-1.200-5.500-1.200-8 -.5zM12.500 9.500C12.800 6 15 3.700 18.300 4c-2.600 1-4.500 2.800-5.800 5.500z"/>',
     brandchef:'<path d="M7 14.500V20h10v-5.500"/><path d="M7 14.500a4 4 0 1 1 1.200-7.800 4.200 4.200 0 0 1 7.600 0A4 4 0 1 1 17 14.500M7 17.300h10"/>',
     emal:'<path d="M12 6.200C10 4 5 3.400 4.600 8c-.2 3 1.500 4.500 1.900 7.500.3 2.300.6 5 2 5 1.800 0 1.200-5.500 3.500-5.500s1.700 5.500 3.500 5.500c1.400 0 1.700-2.700 2-5 .4-3 2.100-4.500 1.900-7.500C19 3.400 14 4 12 6.200z"/>'};
-  const POS={shugai:"50% 40%","vice-city":"0% 50%",brandchef:"0% 50%",emal:"0% 100%"};
+  const cap=s=>s[0].toUpperCase()+s.slice(1);
   const S=$("#cases"), R=$("#oR"), X=$("#oT"), O=S.querySelectorAll("ellipse"), calm=matchMedia("(prefers-reduced-motion:reduce)").matches, mod=(a,n)=>((a%n)+n)%n;
-  let ids=null, C=[], F=[], N=[], n=0, st=90, a=0, to=0, v=0, cur=-1, mode=0, sx=0, sa=0, moved=false, lx=0, lt=0, det=0, g={}, sound=false, raf=0;
+  let ids=null, C=[], F=[], N=[], n=0, st=90, a=0, to=0, v=0, cur=-1, mode=0, sx=0, sa=0, moved=false, lx=0, lt=0, g={}, raf=0;
   function size(){ if(!n) return; const m=innerWidth<=900, W=S.clientWidth, vh=innerHeight, nd=m?Math.min(64,W*.17):82; let w,h;
     if(m){ w=Math.min(W,620); h=w*.54; g={rx:Math.min(w*.4,230),ry:nd*.62,cy:h+nd*.62+nd*.42,nd,back:.68,m:1}; } else { w=Math.min(W-nd-64,Math.max(560,(vh-428)*1.9),1040); h=w/1.9; g={rx:w/2+40,ry:(h+58)/2,cy:58+h/2,nd,back:.8,m:0}; }
     const A=m?0:58, Z=m?nd*2.5+8:g.nd/2+62; S.style.cssText=`--w:${w.toFixed(1)}px;--h:${h.toFixed(1)}px;--n:${nd.toFixed(1)}px;--a:${A}px;--z:${Z.toFixed(1)}px`;
     g.ap=n>2?w/2/Math.tan(Math.PI/n):0; O.forEach(e=>{ e.setAttribute("cx",W/2); e.setAttribute("cy",g.cy); e.setAttribute("rx",g.rx); e.setAttribute("ry",g.ry); });
     if(m){ const keep=cur; let mx=0; X.style.removeProperty("--th"); C.forEach((c,i)=>{ fill(i); mx=Math.max(mx,X.offsetHeight); }); X.style.setProperty("--th",mx+"px"); fill(keep<0?0:keep); }
     draw(); }
-  function fill(i){ const c=C[i]; if(!c) return; X.children[0].textContent=c.name+", "+c.tag; X.children[1].textContent=c.lead; X.children[2].textContent=c.sol; const l=X.children[3]; l.href="https://"+c.url; l.textContent=T[lang].wOpen; l.setAttribute("aria-label",T[lang].wOpen+": "+c.name); }
+  function fill(i){ const c=C[i]; if(!c) return; X.children[0].textContent=cap(c.tag); X.children[1].textContent=c.lead; X.children[2].textContent=c.sol; const l=X.children[3]; l.href="https://"+c.url; l.textContent=T[lang].wOpen; l.setAttribute("aria-label",T[lang].wOpen+": "+c.tag); }
   function draw(){ R.style.transform=`translateZ(${-g.ap}px)`;
     for(let i=0;i<n;i++){ const t=a+i*st, r=t*Math.PI/180, c=Math.cos(r), s=Math.sin(r), k=g.back+(1-g.back)*(c+1)/2; F[i].style.transform=`rotateY(${t.toFixed(2)}deg) translateZ(${g.ap+.5}px)`; F[i].style.setProperty("--d",(Math.min(1,Math.abs(s))*.6).toFixed(3)); F[i].style.visibility=c<-.2&&n>2?"hidden":"";
       N[i].style.transform=`translate(${(g.rx*s).toFixed(1)}px,${(g.cy+g.ry*c).toFixed(1)}px) scale(${k.toFixed(3)})`; N[i].style.zIndex=g.m?(c>-.3?4:1):(c>-.6?4:1); }
     O[1].style.strokeDashoffset=(-a*Math.PI/180*(g.rx+g.ry)/2).toFixed(1);
-    const j=mod(Math.round(-a/st),n), d=Math.round(a/15); if(d!==det){ det=d; if(sound&&window.smSnd) smSnd.tick(); }
+    const j=mod(Math.round(-a/st),n);
     if(j!==cur){ cur=j; N.forEach((e,i)=>{ e.classList.toggle("on",i===j); e.setAttribute("aria-pressed",i===j); }); clearTimeout(X._t); if(calm) fill(j); else { X.classList.add("sw"); X._t=setTimeout(()=>{ fill(cur); X.classList.remove("sw"); },190); } } }
-  function run(){ raf=0; if(mode===1) return; const f=to-a; v=v*.78+f*.055; a+=v; if(Math.abs(f)<.05&&Math.abs(v)<.05){ a=to; v=0; draw(); if(sound&&window.smSnd) smSnd.land(cur); sound=false; return; } draw(); raf=requestAnimationFrame(run); }
+  function run(){ raf=0; if(mode===1) return; const f=to-a; v=v*.78+f*.055; a+=v; if(Math.abs(f)<.05&&Math.abs(v)<.05){ a=to; v=0; draw(); return; } draw(); raf=requestAnimationFrame(run); }
   const go=()=>{ if(calm){ a=to; draw(); return; } if(!raf) raf=requestAnimationFrame(run); };
-  function pick(i){ const q=-i*st; to=q+360*Math.round((a-q)/360); if(Math.abs(to-a)>.1){ sound=true; go(); } }
+  function pick(i){ const q=-i*st; to=q+360*Math.round((a-q)/360); if(Math.abs(to-a)>.1)go(); }
   S.addEventListener("pointerdown",e=>{ if(e.button) return; mode=1; sx=lx=e.clientX; lt=e.timeStamp; sa=a; v=0; moved=false; });
-  addEventListener("pointermove",e=>{ if(mode!==1) return; const d=e.clientX-sx; if(!moved&&Math.abs(d)>7){ moved=true; sound=true; S.classList.add("dr"); } if(moved){ const dt=Math.max(1,e.timeStamp-lt); v=v*.6+(e.clientX-lx)/dt*.4; lx=e.clientX; lt=e.timeStamp; a=sa+d*(g.m?.42:.24); draw(); } });
+  addEventListener("pointermove",e=>{ if(mode!==1) return; const d=e.clientX-sx; if(!moved&&Math.abs(d)>7){ moved=true; S.classList.add("dr"); } if(moved){ const dt=Math.max(1,e.timeStamp-lt); v=v*.6+(e.clientX-lx)/dt*.4; lx=e.clientX; lt=e.timeStamp; a=sa+d*(g.m?.42:.24); draw(); } });
   const up=()=>{ if(mode!==1) return; mode=0; S.classList.remove("dr"); if(moved){ to=Math.round((a+v*(g.m?70:60))/st)*st; to=Math.max(sa-st*Math.max(1,Math.round(Math.abs(a-sa)/st)+1),Math.min(sa+st*Math.max(1,Math.round(Math.abs(a-sa)/st)+1),to)); v*=5; go(); } else if(a!==to) go(); }; addEventListener("pointerup",up); addEventListener("pointercancel",up);
   S.addEventListener("click",e=>{ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } },true); S.addEventListener("dragstart",e=>e.preventDefault());
   S.addEventListener("keydown",e=>{ const k=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0; if(k&&n>1){ e.preventDefault(); const j=mod(cur+k,n); pick(j); N[j].focus({preventScroll:true}); } });
   addEventListener("resize",size);
   renderWorks=()=>{ const id=T[lang].cases.map(c=>c.key).join(), same=id===ids; ids=id; C=[...T[lang].cases]; n=C.length; $("#works").hidden=!n; if(!n) return;
-    if(!same){ st=360/n; a=to=v=0; cur=-1; R.innerHTML=C.map((c,i)=>`<a class="o7-f" href="https://${c.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" draggable="false" style="--p:${POS[c.key]||"50% 50%"}"><img src="img/idea/${c.key}.webp" alt="" draggable="false" loading="lazy" decoding="async"></a>`).join(""); F=[...R.children];
-      N.forEach(e=>e.remove()); N=C.map((c,i)=>{ const b=document.createElement("button"); b.type="button"; b.className="o7-n"; b.innerHTML=`<i></i>${IC[c.key]?`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[c.key]}</svg>`:`<b>${esc(c.name[0])}</b>`}<span></span>`; b.onclick=()=>pick(i); S.appendChild(b); return b; }); }
-    N.forEach((b,i)=>b.querySelector("span").textContent=C[i].name); size(); fill(cur<0?0:cur); X.classList.remove("sw"); };
+    if(!same){ st=360/n; a=to=v=0; cur=-1; R.innerHTML=C.map((c,i)=>`<a class="o7-f" href="https://${c.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" draggable="false"><img src="img/first/${c.key}.webp" alt="" draggable="false" loading="lazy" decoding="async"></a>`).join(""); F=[...R.children];
+      N.forEach(e=>e.remove()); N=C.map((c,i)=>{ const b=document.createElement("button"); b.type="button"; b.className="o7-n"; b.innerHTML=`<i></i>${IC[c.key]?`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[c.key]}</svg>`:`<b>${esc(cap(c.tag)[0])}</b>`}<span></span>`; b.onclick=()=>pick(i); S.appendChild(b); return b; }); }
+    N.forEach((b,i)=>b.querySelector("span").textContent=cap(C[i].tag.split(",")[0])); size(); fill(cur<0?0:cur); X.classList.remove("sw"); };
   /* коли блок з'являється вперше, кільце саме робить один оберт */
   if(!calm) new IntersectionObserver((e,o)=>{ if(e[0].isIntersecting&&n>1){ o.disconnect(); if(mode!==1&&a===to&&cur===0){ a=-st*1.5; v=0; go(); } } },{threshold:.55}).observe(S);
 })();
